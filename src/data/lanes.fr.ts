@@ -151,6 +151,33 @@ const fr: Record<string, Text> = {
     titleFact: '7,5 s par image, mesuré',
     method: '1024×1024, chronométré sur la machine',
   },
+  'minimax-h3-image': {
+    kind: "Du texte vers l'image et de l'édition d'images, en six étapes",
+    about:
+      "Le MiniMaxAI/MiniMax-H3-Image de MiniMax, du texte vers l'image et de l'édition d'images avec jusqu'à dix références en six " +
+      'étapes, de 2048×2048 à environ 16,9\u00a0mégapixels, servi par SGLang Diffusion depuis la branche main de SGLang dans un venv à lui ' +
+      "sur 127.0.0.1:30026, avec l'encodeur de texte de MiniMax-H3, celui de la lane vidéo, sous la MiniMax H3 Community License avec " +
+      "les mêmes territoires exclus. Sa licence, la MiniMax-H3-Image Community License, n'est pas accordée dans l'Union européenne, le " +
+      'Royaume-Uni, la Corée du Sud ni les États-Unis.',
+    what: 'pour une image 2048×2048, de bout en bout, 2026-11-11',
+    facts: [
+      '4736×3552 en 81,1\u00a0s et 6272×2688 en 82,3\u00a0s, même essai, 2026-11-11',
+      'Une retouche en 2048×2048 avec une référence de 1024\u00a0pixels en 23,6\u00a0s (37,6\u00a0s avec une référence de 2048\u00a0pixels), 2026-11-11',
+      "Par le cockpit, horloge GPU plafonnée à 2\u00a0000 MHz, 2026-11-19 (v1.50.0)\u00a0: prêt 493\u00a0s après son Load, une image 2048×2048 en 20\u00a0s",
+      'Elle occupe 92,3\u00a0Go à son pic, 2026-11-11\u00a0: elle tourne donc seule sur la machine',
+      "84\u00a0Go de disque à côté de la lane vidéo, 151\u00a0Go sans elle\u00a0: son encodeur de texte est celui de la lane vidéo, les mêmes fichiers",
+      "Sa licence, la MiniMax-H3-Image Community License, n'est pas accordée dans l'UE, au Royaume-Uni, en Corée du Sud ni aux États-Unis (ses territoires exclus\u00a0: définition 5 et clause V.4 de sa LICENSE)",
+      "Ailleurs, l'autorisation écrite de MiniMax est exigée au-delà de 1\u00a0million de dollars US de chiffre d'affaires annuel ou pour un service hébergé pour des tiers, et un produit commercial affiche le nom «\u00a0MiniMax-H3-Image\u00a0»",
+    ],
+    build: 'sur SGLang Diffusion, la main de SGLang au commit 49f1a44ee348 avec la roue sglang[diffusion] 0.5.23, dans un venv à lui',
+    fits64: 'Non\u00a0: un DGX Spark de 64\u00a0Go est refusé.',
+    cockpit: "prêt 493\u00a0s après son Load, 2026-11-19, horloge GPU plafonnée à 2\u00a0000 MHz",
+    // le titre sous 77 caractères (65 plus « | Alzeo ») : sans « mesuré », que la page dit déjà
+    titleFact: '2048×2048 en 15,6\u00a0s',
+    method:
+      "l'étude G8, 2026-11-11, de bout en bout, une image à la fois, au commit SGLang de la lane, dans le conteneur de la recette " +
+      "DGX Spark, et la preuve de la v1.50.0 par le cockpit le 2026-11-19, horloge GPU plafonnée à 2\u00a0000 MHz",
+  },
   'minimax-h3': {
     kind: 'De la vidéo avec le son',
     about:

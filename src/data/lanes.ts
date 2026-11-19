@@ -129,6 +129,31 @@ export const lanes: Lane[] = [
     receipt: { method: '1024×1024, timed on the box', source: 'docs/image-lane.md', href: gh('docs/image-lane.md') },
   },
   {
+    id: 'image-h3', slug: 'minimax-h3-image', name: 'MiniMax-H3-Image', maker: 'MiniMax', logo: '/img/logos/minimax.svg', hue: '#fbbf24',
+    kind: 'Text to image and image editing, in six steps',
+    about:
+      "MiniMax's MiniMaxAI/MiniMax-H3-Image, text to image and image editing with up to ten references in six steps, from 2048×2048 to about " +
+      "16.9 megapixels, served by SGLang Diffusion from SGLang's main branch in a venv of its own on 127.0.0.1:30026, with MiniMax-H3's text " +
+      "encoder, the video lane's, under the MiniMax H3 Community License with the same Excluded Territories. Its licence, the MiniMax-H3-Image " +
+      'Community License, is not granted in the European Union, the United Kingdom, South Korea or the United States.',
+    value: '15.6', unit: 's', what: 'for a 2048×2048 image, end to end, 2026-11-11',
+    facts: [
+      '4736×3552 in 81.1 s and 6272×2688 in 82.3 s, same trial, 2026-11-11',
+      'An edit at 2048×2048 with one 1024-pixel reference in 23.6 s (37.6 s with a 2048-pixel one), 2026-11-11',
+      'Through the cockpit, the GPU clock capped at 2,000 MHz, 2026-11-19 (v1.50.0): ready 493 s after its Load, a 2048×2048 image in 20 s',
+      'Holds 92.3 GB at its peak, 2026-11-11: it runs alone on the box',
+      "84 GB of disk beside the video lane, 151 GB without it: its text encoder is the video lane's, the same files",
+      'Its licence, the MiniMax-H3-Image Community License, is not granted in the EU, the UK, South Korea or the US (its Excluded Territories: definition 5 and clause V.4 of its LICENSE)',
+      'Elsewhere, MiniMax\'s written authorization is needed above USD 1 million of annual revenue or for a service hosted for third parties, and a commercial product displays the name "MiniMax-H3-Image"',
+    ],
+    build: "on SGLang Diffusion, SGLang's main at 49f1a44ee348 with the sglang[diffusion] 0.5.23 wheel, in a venv of its own",
+    fits64: 'No: a 64 GB DGX Spark is refused.',
+    load: { cockpit: 'ready 493 s after its Load, 2026-11-19, the GPU clock capped at 2,000 MHz', prepare: 'image-h3', target: 'image-h3' },
+    titleFact: 'a 2048×2048 image in 15.6 s',
+    local: { port: 30026, view: 'Image' },
+    receipt: { method: "study G8, 2026-11-11, end to end, one image at a time, at the lane's SGLang commit, in the DGX Spark recipe's container, and the v1.50.0 proof through the cockpit on 2026-11-19 with the GPU clock capped at 2,000 MHz", source: 'docs/image-h3-lane.md', href: gh('docs/image-h3-lane.md') },
+  },
+  {
     id: 'video', slug: 'minimax-h3', name: 'MiniMax-H3', maker: 'MiniMax', logo: '/img/logos/minimax.svg', hue: '#fb923c',
     kind: 'Video with sound',
     about: "MiniMax's video model, which makes the sound with the picture, served with the SGLang cookbook's MiniMax-H3 recipe as upstream wrote it.",

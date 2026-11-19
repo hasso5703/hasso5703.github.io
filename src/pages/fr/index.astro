@@ -20,7 +20,7 @@ const guides = getGuides(lang);
 const title = "Alzeo : une seule commande, un serveur d'IA privé sur DGX Spark";
 const description =
   'Installeur open source pour le DGX Spark et toutes les machines GB10 : Qwen3.8 27B entre 65,2 et 68,5 tok/s, un ' +
-  'contexte de 1M, huit autres modèles mesurés, les API OpenAI et Anthropic.';
+  'contexte de 1M, treize autres modèles mesurés, les API OpenAI et Anthropic.';
 
 const faq = [
   {
@@ -129,7 +129,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={SITE.repo}>Ouvrir le dépôt sur GitHub</a>
-          <a class="btn btn-ghost" href="#lanes">Voir les treize lanes</a>
+          <a class="btn btn-ghost" href="#lanes">Voir les quatorze lanes</a>
         </div>
       </div>
       <figure class="phone" data-tour>
@@ -144,9 +144,9 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="section" id="lanes" aria-labelledby="lanes-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="lanes-h">Treize lanes, une machine, une à la fois</h2>
+        <h2 id="lanes-h">Quatorze lanes, une machine, une à la fois</h2>
         <p>
-          Une recette démarre un modèle. Ce dépôt installe treize lanes, chacune un modèle prêt à servir, épinglées et
+          Une recette démarre un modèle. Ce dépôt installe quatorze lanes, chacune un modèle prêt à servir, épinglées et
           mesurées, et les fait se relayer dans le même pool de 128&nbsp;Go&nbsp;: chargez-en une depuis le cockpit, elle
           sert pendant que les autres attendent sur disque.
         </p>
@@ -189,7 +189,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
         </p>
       </div>
       <div class="section-head">
-        <h2 id="why-h">Ce qui permet à treize lanes de vivre sur une seule machine</h2>
+        <h2 id="why-h">Ce qui permet à quatorze lanes de vivre sur une seule machine</h2>
       </div>
       <div class="reasons">
         <div>
@@ -302,7 +302,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
           <li><a href={`/fr/guides/${g.slug}/`}><span class="g-title">{g.h1}</span><span class="muted">{g.description}</span></a></li>
         ))}
       </ul>
-      <p style="margin-top:22px"><a href="/fr/guides/">Tous les guides</a> et <a href="/fr/models/">les treize modèles</a>.</p>
+      <p style="margin-top:22px"><a href="/fr/guides/">Tous les guides</a> et <a href="/fr/models/">les quatorze modèles</a>.</p>
     </div>
   </section>
 

@@ -47,7 +47,7 @@ related:
 | Ollama | The quickest start: one install, models by name | In one owner's test, slower than vLLM on three models of four, and flat under concurrent requests |
 | NVIDIA's playbooks | Official step-by-step guides at build.nvidia.com/spark for Open WebUI, vLLM, SGLang, llama.cpp, LM Studio, NIM and a coding agent | One engine and one model per guide. Memory settings, drafters and updates are yours |
 | An engine you tune | The best speed for one model, when the quantization, the drafter and the memory fraction are right | The GB10 memory trap, and the pins and updates to keep up |
-| This installer | Thirteen measured lanes, pinned and proved, OpenAI and Anthropic APIs, a cockpit, in one command | One lane serves at a time, on NVIDIA DGX OS and a GB10 machine |
+| This installer | Fourteen measured lanes, pinned and proved, OpenAI and Anthropic APIs, a cockpit, in one command | One lane serves at a time, on NVIDIA DGX OS and a GB10 machine |
 
 ## What decides the speed?
 
@@ -67,7 +67,7 @@ Memory. A GB10 has no separate video memory: what the GPU allocates comes from t
 
 ## What does this installer do differently?
 
-It installs thirteen lanes, each pinned (engine images by digest, checkpoints by revision) and measured on the reference box, and lets them take turns in the unified memory: load one from the cockpit, and it serves while the others wait on disk. Every lane answers through a keepalive proxy that speaks the OpenAI and Anthropic APIs, so Claude Code, opencode and the SDKs point at the box instead of a cloud.
+It installs fourteen lanes, each pinned (engine images by digest, checkpoints by revision) and measured on the reference box, and lets them take turns in the unified memory: load one from the cockpit, and it serves while the others wait on disk. Every lane answers through a keepalive proxy that speaks the OpenAI and Anthropic APIs, so Claude Code, opencode and the SDKs point at the box instead of a cloud.
 
 | Lane | Measured |
 |---|---|
@@ -75,7 +75,7 @@ It installs thirteen lanes, each pinned (engine images by digest, checkpoints by
 | Nemotron 3.5 Bolt, with its drafter, on vLLM | 140 tok/s, rewriting code, one request, reasoning off |
 | Qwen3.8 Flash-Next (176B), on SGLang nightly 53295c6 | 47.9 tok/s on code, with FLASH_TIER=context |
 
-[All thirteen lanes, with their methods](/models/).
+[All fourteen lanes, with their methods](/models/).
 
 ## What about NVIDIA's own launcher?
 
