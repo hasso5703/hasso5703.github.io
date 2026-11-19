@@ -219,9 +219,9 @@ export const lanes: Lane[] = [
     value: '90.7', unit: 'tok/s', what: 'one stream, 2026-11-19, GPU clock capped at 2,000 MHz',
     facts: [
       '732.2 tok/s in all at 8 requests at once, 2026-11-19, through the proxy, the GPU clock capped at 2,000 MHz',
-      '3,911.8 tok/s in all at 128 requests at once, vllm bench serve, 2026-11-16, the GPU clock capped at 2,000 MHz',
-      'GSM8K 0.896 on 250 questions, 2026-11-16, the GPU clock capped at 2,000 MHz',
-      "A window of 262,144 tokens, and 99 to 100 % of an agent's next turn served from the prefix cache, 2026-11-16",
+      '3,911.8 tok/s in all at 128 requests at once, vllm bench serve, 2026-11-16, with no memory share set (the lane serves at 0.75), the GPU clock capped at 2,000 MHz',
+      'GSM8K 0.896 on 250 questions, 2026-11-16, with no memory share set, the GPU clock capped at 2,000 MHz',
+      "A window of 262,144 tokens, and 99 to 100 % of an agent's next turn served from the prefix cache, 2026-11-16, with no memory share set",
       'LFM Open License v1.0: no commercial use for a legal entity with an annual revenue of 10 million US dollars or more',
     ],
     build: "Liquid AI's NVFP4 checkpoint, on vLLM's nightly of commit 60bd6dd, pinned by digest",

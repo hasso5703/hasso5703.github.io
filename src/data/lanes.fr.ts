@@ -243,9 +243,9 @@ const fr: Record<string, Text> = {
     what: 'un flux, 2026-11-19, horloge GPU plafonnée à 2\u00a0000 MHz',
     facts: [
       "732,2\u00a0tok/s au total à 8 requêtes simultanées, 2026-11-19, via le proxy, horloge GPU plafonnée à 2\u00a0000 MHz",
-      "3\u00a0911,8\u00a0tok/s au total à 128 requêtes simultanées, vllm bench serve, 2026-11-16, horloge GPU plafonnée à 2\u00a0000 MHz",
-      "GSM8K 0,896 sur 250 questions, 2026-11-16, horloge GPU plafonnée à 2\u00a0000 MHz",
-      "Une fenêtre de 262\u00a0144 jetons, et 99 à 100\u00a0% du tour suivant d'un agent servis depuis le cache de préfixe, 2026-11-16",
+      "3\u00a0911,8\u00a0tok/s au total à 128 requêtes simultanées, vllm bench serve, 2026-11-16, sans part de mémoire fixée (la lane sert à 0,75), horloge GPU plafonnée à 2\u00a0000 MHz",
+      "GSM8K 0,896 sur 250 questions, 2026-11-16, sans part de mémoire fixée, horloge GPU plafonnée à 2\u00a0000 MHz",
+      "Une fenêtre de 262\u00a0144 jetons, et 99 à 100\u00a0% du tour suivant d'un agent servis depuis le cache de préfixe, 2026-11-16, sans part de mémoire fixée",
       "Licence LFM Open License v1.0\u00a0: pas d'usage commercial pour une entité juridique dont le chiffre d'affaires annuel atteint 10\u00a0millions de dollars US ou plus",
     ],
     build: "Le checkpoint NVFP4 de Liquid AI, sur la nightly de vLLM du commit 60bd6dd, épinglée par son empreinte",
