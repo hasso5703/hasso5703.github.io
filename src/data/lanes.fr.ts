@@ -163,6 +163,26 @@ const fr: Record<string, Text> = {
     titleFact: '4 s de vidéo en 126,2 à 127,9 s',
     method: '4 s en 480P, chronométré sur la machine',
   },
+  'nemotron-transcribe': {
+    kind: 'De la parole en texte sur le GPU, sur un port à lui',
+    about:
+      "Le Nemotron-3.5-Transcribe-30B-A4B de NVIDIA, dans le GGUF Q8_0 de mradermacher (35\u00a0Go de poids) avec son " +
+      "projecteur F16, servi par le propre serveur de llama.cpp sur un port à lui, le 30036, qui répond à " +
+      "/v1/audio/transcriptions et au websocket /v1/realtime. Pas de route de chat, et le proxy du port 30001 ne le " +
+      "relie pas\u00a0: les programmes sur la machine l'appellent sur son port avec la clé de la machine.",
+    what: 'en français, 20 extraits, 2026-11-14, horloge GPU plafonnée à 2\u00a0000 MHz',
+    facts: [
+      "Facteur de temps réel 0,096 en français (291\u00a0s d'audio) et 0,099 en anglais (92\u00a0s), 2026-11-14, horloge GPU plafonnée à 2\u00a0000 MHz, soit environ dix fois plus vite que le temps réel",
+      "Quatre requêtes en parallèle, même essai\u00a0: 8 extraits, 124\u00a0s d'audio en 6,0\u00a0s, 20,5 fois le temps réel, horloge GPU plafonnée à 2\u00a0000 MHz",
+      "Prêt en 15\u00a0s une fois ses fichiers sur disque, 81\u00a0Gio disponibles (76 au plus bas), même essai",
+      'WER anglais 0,40\u00a0% sur 10 extraits, WER français 2,76\u00a0% sur les 20 extraits, même essai',
+      'La moitié du WER du meilleur reconnaisseur CPU de la lane de voix (5,6\u00a0% sur les mêmes extraits)',
+    ],
+    build: "GGUF Q8_0 (la version de mradermacher) avec son projecteur F16, sur llama.cpp b12316, l'image de la lane GGUF d'Unsloth, épinglée par son empreinte",
+    fits64: 'Non\u00a0: un DGX Spark de 64\u00a0Go le refuse avant tout téléchargement, 37\u00a0Go de poids ne tiennent pas dessus.',
+    cockpit: '15\u00a0s pour répondre une fois ses fichiers sur disque, après un premier Load qui les récupère (37\u00a0Go)',
+    method: "l'essai du 2026-11-14, horloge GPU plafonnée à 2\u00a0000 MHz, la 27B arrêtée",
+  },
 };
 
 /** A measured value in French form: 65.2 to 68.5 becomes 65,2 à 68,5, and 1,314 becomes 1 314 (U+00A0). */

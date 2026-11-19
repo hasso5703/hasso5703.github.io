@@ -141,4 +141,26 @@ export const lanes: Lane[] = [
     local: { port: 30022, view: 'Video' },
     receipt: { method: '4 s at 480P, timed on the box', source: 'docs/video-lane.md', href: gh('docs/video-lane.md') },
   },
+  {
+    id: 'transcribe', slug: 'nemotron-transcribe', name: 'Nemotron Transcribe', maker: 'NVIDIA', logo: '/img/logos/nvidia.svg', hue: '#2dd4bf',
+    kind: 'Speech to text on the GPU, on a port of its own',
+    about:
+      "NVIDIA's Nemotron-3.5-Transcribe-30B-A4B, in mradermacher's GGUF Q8_0 (35 GB of weights) with its F16 projector, " +
+      "served by llama.cpp's own server on a port of its own, 30036, answering /v1/audio/transcriptions and the " +
+      '/v1/realtime websocket. No chat route, and the proxy on :30001 does not relay it: programs on the box ask it on ' +
+      'its port with the box key.',
+    value: '2.76', unit: '% WER', what: 'French, 20 excerpts, 2026-11-14, GPU clock capped at 2,000 MHz',
+    facts: [
+      'Real time factor 0.096 in French (291 s of audio) and 0.099 in English (92 s), 2026-11-14, the GPU clock capped at 2,000 MHz, about ten times faster than real time',
+      'Four requests in parallel, same trial: 8 excerpts, 124 s of audio in 6.0 s, 20.5 times real time, the GPU clock capped at 2,000 MHz',
+      'Ready in 15 s once its files are on disk, 81 GiB available (76 at the lowest), same trial',
+      'English WER 0.40 % over 10 excerpts, French WER 2.76 % over the 20-excerpt set, same trial',
+      "Half the WER of the speech lane's best CPU recognizer (5.6 % on the same excerpts)",
+    ],
+    build: "GGUF Q8_0 (mradermacher's build) with its F16 projector, on llama.cpp b12316, the Unsloth GGUF lane's image, pinned by digest",
+    fits64: 'No: a 64 GB DGX Spark refuses it before anything is fetched, 37 GB of weights do not hold there.',
+    load: { cockpit: '15 s to answer once its files are on disk, after a first Load that fetches 37 GB', prepare: 'transcribe', target: 'transcribe' },
+    local: { port: 30036, view: 'Lanes' },
+    receipt: { method: 'the trial of 2026-11-14, the GPU clock capped at 2,000 MHz, the 27B stopped', source: 'docs/transcribe-lane.md', href: gh('docs/transcribe-lane.md') },
+  },
 ];
