@@ -205,6 +205,27 @@ const fr: Record<string, Text> = {
     cockpit: 'environ 5\u00a0minutes avant de répondre la première fois, 292\u00a0s le 2026-11-19',
     method: "la lane telle qu'elle sert, 2026-11-19, via le proxy (1\u00a0024 jetons en entrée, 512 au plus en sortie), horloge GPU plafonnée à 2\u00a0000 MHz",
   },
+  'lfm3-1-7b': {
+    kind: 'Un modèle hybride de 1,7B fait pour les agents locaux',
+    about:
+      "Le LFM3 1.7B de Liquid AI, un petit hybride de courtes convolutions et d'attention, post-entraîné pour les " +
+      "harnais d'agents, dans la version NVFP4 de Liquid AI, servi par l'image nightly de vLLM (commit 60bd6dd, aucune " +
+      "release ne le porte encore) comme modèle lfm3-1.7b, derrière le proxy du port 30001, avec toute sa fenêtre de " +
+      "262\u00a0144 jetons. Liquid AI ne le recommande pas pour le code agentique ou le raisonnement complexe en plusieurs " +
+      'étapes.',
+    what: 'un flux, 2026-11-19, horloge GPU plafonnée à 2\u00a0000 MHz',
+    facts: [
+      "732,2\u00a0tok/s au total à 8 requêtes simultanées, 2026-11-19, via le proxy, horloge GPU plafonnée à 2\u00a0000 MHz",
+      "3\u00a0911,8\u00a0tok/s au total à 128 requêtes simultanées, vllm bench serve, 2026-11-16, horloge GPU plafonnée à 2\u00a0000 MHz",
+      "GSM8K 0,896 sur 250 questions, 2026-11-16, horloge GPU plafonnée à 2\u00a0000 MHz",
+      "Une fenêtre de 262\u00a0144 jetons, et 99 à 100\u00a0% du tour suivant d'un agent servis depuis le cache de préfixe, 2026-11-16",
+      "Licence LFM Open License v1.0\u00a0: pas d'usage commercial pour une entité juridique dont le chiffre d'affaires annuel atteint 10\u00a0millions de dollars US ou plus",
+    ],
+    build: "Le checkpoint NVFP4 de Liquid AI, sur la nightly de vLLM du commit 60bd6dd, épinglée par son empreinte",
+    fits64: "Non\u00a0: une machine de 64\u00a0Go ne l'installe pas, aucune part de mémoire n'y a été mesurée.",
+    cockpit: "environ 2\u00a0minutes avant de répondre une fois son image récupérée, 133\u00a0s le 2026-11-19",
+    method: "la campagne «\u00a0base\u00a0» du 2026-11-16 et la lane telle qu'elle sert le 2026-11-19, via le proxy, horloge GPU plafonnée à 2\u00a0000 MHz",
+  },
 };
 
 /** A measured value in French form: 65.2 to 68.5 becomes 65,2 à 68,5, and 1,314 becomes 1 314 (U+00A0). */

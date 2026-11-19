@@ -183,4 +183,25 @@ export const lanes: Lane[] = [
     load: { cockpit: 'about 5 minutes to answer the first time, 292 s on 2026-11-19', prepare: 'lfm25', target: 'lfm25' },
     receipt: { method: 'the lane as it ships, 2026-11-19, through the proxy (1,024 tokens in, at most 512 out), the GPU clock capped at 2,000 MHz', source: 'docs/lfm25-lane.md', href: gh('docs/lfm25-lane.md') },
   },
+  {
+    id: 'lfm3', slug: 'lfm3-1-7b', name: 'LFM3 1.7B', maker: 'Liquid AI', logo: '/img/logos/liquid.svg', hue: '#c084fc',
+    kind: 'A 1.7B hybrid model made for local agents',
+    about:
+      "Liquid AI's LFM3 1.7B, a small hybrid of short convolutions and attention post-trained for agent harnesses, in " +
+      "Liquid AI's NVFP4 build, served by vLLM's own nightly image (commit 60bd6dd, no release carries it yet) as model " +
+      'lfm3-1.7b, behind the proxy on :30001, at its whole window of 262,144 tokens. Liquid AI does not recommend it for ' +
+      'agentic coding or complex multi-step reasoning.',
+    value: '90.7', unit: 'tok/s', what: 'one stream, 2026-11-19, GPU clock capped at 2,000 MHz',
+    facts: [
+      '732.2 tok/s in all at 8 requests at once, 2026-11-19, through the proxy, the GPU clock capped at 2,000 MHz',
+      '3,911.8 tok/s in all at 128 requests at once, vllm bench serve, 2026-11-16, the GPU clock capped at 2,000 MHz',
+      'GSM8K 0.896 on 250 questions, 2026-11-16, the GPU clock capped at 2,000 MHz',
+      "A window of 262,144 tokens, and 99 to 100 % of an agent's next turn served from the prefix cache, 2026-11-16",
+      'LFM Open License v1.0: no commercial use for a legal entity with an annual revenue of 10 million US dollars or more',
+    ],
+    build: "Liquid AI's NVFP4 checkpoint, on vLLM's nightly of commit 60bd6dd, pinned by digest",
+    fits64: 'No: a 64 GB box leaves the lane out, no memory share was measured there.',
+    load: { cockpit: 'about 2 minutes to answer once its image is pulled, 133 s on 2026-11-19', prepare: 'lfm3', target: 'lfm3' },
+    receipt: { method: 'the base campaign of 2026-11-16 and the lane as it ships on 2026-11-19, through the proxy, the GPU clock capped at 2,000 MHz', source: 'docs/lfm3-lane.md', href: gh('docs/lfm3-lane.md') },
+  },
 ];
