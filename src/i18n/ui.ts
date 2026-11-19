@@ -163,7 +163,7 @@ const en = {
       'how much memory the box has, not which brand is on it.',
     tag: (gb: string) => `${gb} GB`,
     calloutLead: '64 GB or 128 GB?',
-    callout: ' A 128 GB box runs all nine lanes. A 64 GB box runs Nemotron 3.5 Bolt and Qwen3.8-27B.',
+    callout: ' A 128 GB box runs all thirteen lanes. A 64 GB box runs Nemotron 3.5 Bolt and Qwen3.8-27B.',
     calloutLink: 'See what fits on 64 GB',
   },
   machine: {
@@ -351,7 +351,7 @@ const fr: UI = {
     tag: (gb: string) => `${gb} Go`,
     calloutLead: '64 Go ou 128 Go ?',
     callout:
-      ' Une machine de 128 Go fait tourner les neuf lanes, des modèles prêts à servir. Une machine de 64 Go fait ' +
+      ' Une machine de 128 Go fait tourner les treize lanes, des modèles prêts à servir. Une machine de 64 Go fait ' +
       'tourner Nemotron 3.5 Bolt et Qwen3.8-27B.',
     calloutLink: 'Voir ce qui tient sur 64 Go',
   },
