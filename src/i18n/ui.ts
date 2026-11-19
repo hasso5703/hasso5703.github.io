@@ -92,11 +92,11 @@ const en = {
   models: {
     title: 'Best models for a DGX Spark, measured: Qwen3.8, Nemotron, Kolibri',
     description:
-      'Nine models measured on a DGX Spark: Qwen3.8 27B at 65.2 to 68.5 tok/s with a 1M context, a 176B on one box, Nemotron 3.5 ' +
+      'Twelve models measured on a DGX Spark: Qwen3.8 27B at 65.2 to 68.5 tok/s with a 1M context, a 176B on one box, Nemotron 3.5 ' +
       'Bolt at 140 tok/s, image, video.',
     listName: 'Models measured on a DGX Spark',
     crumb: 'Models',
-    h1: 'Nine models, measured on a DGX Spark',
+    h1: 'Twelve models, measured on a DGX Spark',
     lead: (box: string) =>
       `Each one is a lane: pinned, proved before it serves, and loaded with one button. Numbers from ${box}, with their method.`,
     cols: ['Model', 'Measured', 'What it is', '64 GB box'],
@@ -277,11 +277,11 @@ const fr: UI = {
   models: {
     title: 'Les meilleurs modèles pour un DGX Spark, mesurés : Qwen3.8, Nemotron, Kolibri',
     description:
-      'Neuf modèles mesurés sur un DGX Spark : Qwen3.8 27B entre 65,2 et 68,5 tok/s avec un contexte de 1M, un 176B ' +
+      'Douze modèles mesurés sur un DGX Spark : Qwen3.8 27B entre 65,2 et 68,5 tok/s avec un contexte de 1M, un 176B ' +
       'sur une seule machine, Nemotron 3.5 Bolt à 140 tok/s, image, vidéo.',
     listName: 'Modèles mesurés sur un DGX Spark',
     crumb: 'Modèles',
-    h1: 'Neuf modèles, mesurés sur un DGX Spark',
+    h1: 'Douze modèles, mesurés sur un DGX Spark',
     lead: (box: string) =>
       `Chacun est une lane, un modèle prêt à servir : épinglé, prouvé avant de servir et chargé d'un seul bouton. ` +
       `Chiffres mesurés sur ${box}, avec leur méthode.`,
