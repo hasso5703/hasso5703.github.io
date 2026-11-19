@@ -198,7 +198,7 @@ export const lanes: Lane[] = [
     value: '102.2', unit: 'tok/s', what: 'one stream, 2026-11-19, GPU clock capped at 2,000 MHz',
     facts: [
       '389.2 tok/s in all at 8 requests at once, 2026-11-19, through the proxy, the GPU clock capped at 2,000 MHz',
-      'GSM8K 0.912 on 250 questions, 2026-11-14, the GPU clock capped at 2,000 MHz, where the 27B lane scores 99.2 % on the same questions',
+      "GSM8K 0.912 on 250 questions, 2026-11-14, without the lane's parsers, the GPU clock capped at 2,000 MHz, where the 27B lane scores 99.2 % on the same questions",
       'A window of 131,072 tokens',
       "opencode succeeded once in five tries on 2026-11-19: the model asks to read a file at an invented absolute path outside opencode's working directory, and opencode refuses it",
       'LFM Open License v1.0: no commercial use for a legal entity with an annual revenue of 10 million US dollars or more',

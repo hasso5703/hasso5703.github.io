@@ -220,7 +220,7 @@ const fr: Record<string, Text> = {
     what: 'un flux, 2026-11-19, horloge GPU plafonnée à 2\u00a0000 MHz',
     facts: [
       "389,2\u00a0tok/s au total à 8 requêtes simultanées, 2026-11-19, via le proxy, horloge GPU plafonnée à 2\u00a0000 MHz",
-      "GSM8K 0,912 sur 250 questions, 2026-11-14, horloge GPU plafonnée à 2\u00a0000 MHz, où la lane 27B atteint 99,2\u00a0% sur les mêmes questions",
+      "GSM8K 0,912 sur 250 questions, 2026-11-14, sans les parsers de la lane, horloge GPU plafonnée à 2\u00a0000 MHz, où la lane 27B atteint 99,2\u00a0% sur les mêmes questions",
       "Une fenêtre de 131\u00a0072 jetons",
       "opencode n'a réussi qu'une fois sur cinq le 2026-11-19\u00a0: le modèle demande à lire un fichier à un chemin absolu inventé, hors du dossier de travail d'opencode, ce qu'opencode refuse",
       "Licence LFM Open License v1.0\u00a0: pas d'usage commercial pour une entité juridique dont le chiffre d'affaires annuel atteint 10\u00a0millions de dollars US ou plus",
