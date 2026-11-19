@@ -183,6 +183,28 @@ const fr: Record<string, Text> = {
     cockpit: '15\u00a0s pour répondre une fois ses fichiers sur disque, après un premier Load qui les récupère (37\u00a0Go)',
     method: "l'essai du 2026-11-14, horloge GPU plafonnée à 2\u00a0000 MHz, la 27B arrêtée",
   },
+  'lfm2-5-24b-a2b': {
+    kind: "Un mélange d'experts hybride de 24B avec son brouillon",
+    about:
+      "Le LFM2.5 24B-A2B de Liquid AI, 24B paramètres dont environ 2B actifs par jeton, dans la version FP8 de Liquid AI " +
+      "avec son propre brouillon DSpark, servi par SGLang dans l'image de la lane 27B comme modèle lfm2.5-24b-a2b, " +
+      "derrière le proxy du port 30001, avec sa fenêtre de 131\u00a0072 jetons. Il réfléchit avant chaque réponse\u00a0: " +
+      "son modèle de chat ouvre la réflexion lui-même et ne lit aucun interrupteur.",
+    what: 'un flux, 2026-11-19, horloge GPU plafonnée à 2\u00a0000 MHz',
+    facts: [
+      "389,2\u00a0tok/s au total à 8 requêtes simultanées, 2026-11-19, via le proxy, horloge GPU plafonnée à 2\u00a0000 MHz",
+      "GSM8K 0,912 sur 250 questions, 2026-11-14, horloge GPU plafonnée à 2\u00a0000 MHz, où la lane 27B atteint 99,2\u00a0% sur les mêmes questions",
+      "Une fenêtre de 131\u00a0072 jetons",
+      "opencode n'a réussi qu'une fois sur cinq le 2026-11-19\u00a0: le modèle demande à lire un fichier à un chemin absolu inventé, hors du dossier de travail d'opencode, ce qu'opencode refuse",
+      "Licence LFM Open License v1.0\u00a0: pas d'usage commercial pour une entité juridique dont le chiffre d'affaires annuel atteint 10\u00a0millions de dollars US ou plus",
+    ],
+    build: "Le checkpoint FP8 de Liquid AI avec son brouillon DSpark, sur SGLang 0.5.22 dans l'image de la lane 27B",
+    fits64:
+      "Non\u00a0: une machine de 64\u00a0Go ne l'installe pas. Son essai a laissé 24\u00a0Gio disponibles au plus bas sur une " +
+      "machine de 128\u00a0Go, et aucune mesure n'a été faite sur une machine de 64\u00a0Go.",
+    cockpit: 'environ 5\u00a0minutes avant de répondre la première fois, 292\u00a0s le 2026-11-19',
+    method: "la lane telle qu'elle sert, 2026-11-19, via le proxy (1\u00a0024 jetons en entrée, 512 au plus en sortie), horloge GPU plafonnée à 2\u00a0000 MHz",
+  },
 };
 
 /** A measured value in French form: 65.2 to 68.5 becomes 65,2 à 68,5, and 1,314 becomes 1 314 (U+00A0). */

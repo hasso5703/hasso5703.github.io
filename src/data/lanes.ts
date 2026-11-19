@@ -163,4 +163,24 @@ export const lanes: Lane[] = [
     local: { port: 30036, view: 'Lanes' },
     receipt: { method: 'the trial of 2026-11-14, the GPU clock capped at 2,000 MHz, the 27B stopped', source: 'docs/transcribe-lane.md', href: gh('docs/transcribe-lane.md') },
   },
+  {
+    id: 'lfm25', slug: 'lfm2-5-24b-a2b', name: 'LFM2.5 24B-A2B', maker: 'Liquid AI', logo: '/img/logos/liquid.svg', hue: '#6366f1',
+    kind: 'A 24B hybrid mixture of experts with its draft',
+    about:
+      "Liquid AI's LFM2.5 24B-A2B, 24B parameters with about 2B active per token, in Liquid AI's FP8 build with its own " +
+      'DSpark draft, served by SGLang in the 27B lane image as model lfm2.5-24b-a2b, behind the proxy on :30001, at its ' +
+      'window of 131,072 tokens. It reasons before every answer: its template opens a thought itself and reads no switch.',
+    value: '102.2', unit: 'tok/s', what: 'one stream, 2026-11-19, GPU clock capped at 2,000 MHz',
+    facts: [
+      '389.2 tok/s in all at 8 requests at once, 2026-11-19, through the proxy, the GPU clock capped at 2,000 MHz',
+      'GSM8K 0.912 on 250 questions, 2026-11-14, the GPU clock capped at 2,000 MHz, where the 27B lane scores 99.2 % on the same questions',
+      'A window of 131,072 tokens',
+      "opencode succeeded once in five tries on 2026-11-19: the model asks to read a file at an invented absolute path outside opencode's working directory, and opencode refuses it",
+      'LFM Open License v1.0: no commercial use for a legal entity with an annual revenue of 10 million US dollars or more',
+    ],
+    build: "Liquid AI's FP8 checkpoint with its DSpark draft, on SGLang 0.5.22 in the 27B lane's image",
+    fits64: 'No: a 64 GB box leaves the lane out. Its trial left 24 GiB available at its lowest on a 128 GB box, and no measurement was made on a 64 GB one.',
+    load: { cockpit: 'about 5 minutes to answer the first time, 292 s on 2026-11-19', prepare: 'lfm25', target: 'lfm25' },
+    receipt: { method: 'the lane as it ships, 2026-11-19, through the proxy (1,024 tokens in, at most 512 out), the GPU clock capped at 2,000 MHz', source: 'docs/lfm25-lane.md', href: gh('docs/lfm25-lane.md') },
+  },
 ];
