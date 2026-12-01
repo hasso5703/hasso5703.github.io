@@ -6,8 +6,8 @@ title: "Reconnaissance et synthèse vocales sur DGX Spark, sur le CPU"
 description: "Qwen3-ASR comprend 30 langues et Kokoro en parle sept, sur le CPU d'un DGX Spark à côté de n'importe quel modèle, derrière des routes audio compatibles OpenAI."
 h1: "Reconnaissance et synthèse vocales sur un DGX Spark"
 published: "2026-10-26"
-installNote: "Installez d'abord la pile avec cette commande, puis lancez ./install-speech.sh depuis le clone, et relancez-le après chaque mise à jour."
-answer: "Lancez <code>./install-speech.sh</code> après l'installation : Qwen3-ASR reconnaît la parole dans 30 langues et Kokoro-82M parle avec 41 voix dans sept langues, derrière des routes audio compatibles OpenAI. Tout tourne sur le CPU seul, et cohabite donc avec la lane (un modèle prêt à servir) qui sert, quelle qu'elle soit."
+installNote: "Une seule commande installe la voix avec le reste, arrêtée. Démarrez-la avec la commande ci-dessous quand vous en avez besoin."
+answer: "Installez la pile, puis lancez <code>sudo systemctl start qwen38-speech.service</code> : Qwen3-ASR reconnaît la parole dans 30 langues et Kokoro-82M parle avec 41 voix dans sept langues, derrière des routes audio compatibles OpenAI. Tout tourne sur le CPU seul, et cohabite donc avec la lane (un modèle prêt à servir) qui sert, quelle qu'elle soit."
 faq:
   - q: "Un DGX Spark peut-il transcrire la parole en local ?"
     a: "Oui. Qwen3-ASR reconnaît la parole dans 30 langues sur le CPU de la machine, derrière une route audio compatible OpenAI, et répond au SDK officiel d'OpenAI sans modification."
@@ -16,7 +16,7 @@ faq:
   - q: "Quels fichiers audio lit-elle ?"
     a: "Tout audio que lit ffmpeg, comme le m4a d'un téléphone ou le webm d'un navigateur. Les longs enregistrements sont coupés en morceaux de 30 s à leurs moments de silence."
   - q: "La voix fait-elle partie de l'installation en une seule commande ?"
-    a: "Pas encore. Elle est facultative : depuis un clone, après ./install.sh, lancez ./install-speech.sh. Cela prend environ 3 minutes, et son fonctionnement est prouvé avant la fin. Les mises à jour par la commande unique la laissent telle quelle : relancez donc ./install-speech.sh après chacune."
+    a: "Oui, depuis la v1.58.0 : elle est installée arrêtée, et --no-speech la laisse de côté. Démarrez-la avec sudo systemctl start qwen38-speech.service, ou avec la machine par SPEECH_BOOT=1 ./install-speech.sh."
 sources:
   - label: "README.md, reconnaissance et synthèse vocales"
     href: "https://github.com/hasso5703/alzeo/blob/main/README.md#speech-qwen3-asr-and-kokoro-on-the-cpu-beside-any-lane"
@@ -30,10 +30,11 @@ related:
 ## Comment installer la voix sur mon Spark ?
 
 ```bash
-./install-speech.sh    # from a clone, after ./install.sh: about 3 minutes, proved before it ends
+sudo systemctl start qwen38-speech.service    # it is installed stopped: 2.5 GB of host memory once running
+SPEECH_BOOT=1 ./install-speech.sh             # or start it now, and with the box
 ```
 
-La voix est facultative et ne fait pas encore partie de l'installation en une seule commande. Elle installe deux moteurs derrière des routes audio compatibles OpenAI sur `127.0.0.1:30024`, sur la machine.
+Depuis la v1.58.0, la commande unique l'installe, arrêtée (`--no-speech` la laisse de côté). Ce sont deux moteurs derrière des routes audio compatibles OpenAI sur `127.0.0.1:30024`, sur la machine.
 
 ## Que reconnaît-elle, et que dit-elle ?
 

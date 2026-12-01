@@ -117,7 +117,7 @@ Les deux lanes Flash-Next se partagent aussi les victoires (des versions différ
 | Nemotron 3.5 Bolt, Super VL | vLLM | la façon dont les fiches de modèle de NVIDIA les servent sur un DGX Spark |
 | Ornith 1.5 122B | vLLM | toute la fenêtre d'un million de jetons, une vitesse qui tient sur tout texte, un démarrage plus court |
 | Qwen-Image 2.1, vidéo MiniMax-H3 | SGLang | la vidéo suit la recette du cookbook de SGLang, vérifiée sur le DGX Spark |
-| Reconnaissance vocale (facultative) | llama.cpp `llama-server`, sur le CPU | aucune mémoire GPU, elle tourne donc à côté de n'importe quelle lane |
+| Reconnaissance vocale | llama.cpp `llama-server`, sur le CPU | aucune mémoire GPU, elle tourne donc à côté de n'importe quelle lane |
 
 ## Quel moteur choisir ?
 

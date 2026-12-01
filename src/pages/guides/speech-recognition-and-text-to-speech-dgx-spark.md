@@ -5,8 +5,8 @@ title: "Speech recognition and text to speech on a DGX Spark, on the CPU"
 description: "Qwen3-ASR hears 30 languages and Kokoro speaks seven, on a DGX Spark's CPU beside any model, behind OpenAI-compatible audio routes."
 h1: "Speech recognition and text to speech on a DGX Spark"
 published: "2026-10-26"
-installNote: "Install the stack with this command first, then run ./install-speech.sh from the clone, and again after each update."
-answer: "Run <code>./install-speech.sh</code> after the install: Qwen3-ASR recognizes speech in 30 languages and Kokoro-82M speaks with 41 voices in seven languages, behind OpenAI-compatible audio routes. It runs on the CPU alone, so it sits beside whichever lane serves."
+installNote: "One command installs speech with the rest, stopped. Start it with the command below when you want it."
+answer: "Install the stack, then run <code>sudo systemctl start qwen38-speech.service</code>: Qwen3-ASR recognizes speech in 30 languages and Kokoro-82M speaks with 41 voices in seven languages, behind OpenAI-compatible audio routes. It runs on the CPU alone, so it sits beside whichever lane serves."
 faq:
   - q: "Can a DGX Spark do speech to text locally?"
     a: "Yes. Qwen3-ASR recognizes speech in 30 languages on the box's CPU, behind an OpenAI-compatible audio route, and answers the official OpenAI SDK as it is."
@@ -15,7 +15,7 @@ faq:
   - q: "Which audio files does it read?"
     a: "Any audio ffmpeg reads, such as a phone's m4a or a browser's webm. Long recordings are cut into pieces of 30 s at their quiet moments."
   - q: "Is speech part of the one command?"
-    a: "Not yet. It is opt-in: from a clone, after ./install.sh, run ./install-speech.sh. It takes about 3 minutes and is proved before it ends. The one command's updates leave it as it is, so run ./install-speech.sh again after each one."
+    a: "Yes, since v1.58.0: it is installed stopped, and --no-speech leaves it out of a run. Start it with sudo systemctl start qwen38-speech.service, or with the box by SPEECH_BOOT=1 ./install-speech.sh."
 sources:
   - label: "README.md, Speech"
     href: "https://github.com/hasso5703/alzeo/blob/main/README.md#speech-qwen3-asr-and-kokoro-on-the-cpu-beside-any-lane"
@@ -29,10 +29,11 @@ related:
 ## How do I install speech on my Spark?
 
 ```bash
-./install-speech.sh    # from a clone, after ./install.sh: about 3 minutes, proved before it ends
+sudo systemctl start qwen38-speech.service    # it is installed stopped: 2.5 GB of host memory once running
+SPEECH_BOOT=1 ./install-speech.sh             # or start it now, and with the box
 ```
 
-Speech is opt-in and not in the one command yet. It installs two engines behind OpenAI-compatible audio routes on `127.0.0.1:30024`, on the box.
+Since v1.58.0 the one command installs it, stopped (`--no-speech` leaves it out). It is two engines behind OpenAI-compatible audio routes on `127.0.0.1:30024`, on the box.
 
 ## What does it recognize, and what does it say?
 
