@@ -253,6 +253,62 @@ const fr: Record<string, Text> = {
     cockpit: "environ 2\u00a0minutes avant de répondre une fois son image récupérée, 133\u00a0s le 2026-11-19",
     method: "la campagne «\u00a0base\u00a0» du 2026-11-16 et la lane telle qu'elle sert le 2026-11-19, via le proxy, horloge GPU plafonnée à 2\u00a0000 MHz",
   },
+  'inkling-2-mini': {
+    kind: "Une fenêtre d'un million de jetons, tenue entière, avec les images",
+    about:
+      "L'Inkling 2 Mini de Thinking Machines, un mélange d'experts à boucles de 26,4B paramètres dont 3,4B actifs par jeton, " +
+      "texte et images en entrée, servi par SGLang depuis l'image que son cookbook donne au modèle, avec la tête de brouillon " +
+      "DSpark de son checkpoint, à sa fenêtre de 1\u00a0048\u00a0576\u00a0jetons.",
+    what: 'médiane gloutonne de deux passages, la propre unité de la lane à sa part de 0,76, 2026-11-24, horloge GPU plafonnée à 2\u00a0000 MHz',
+    facts: [
+      'Un cache KV de 1\u00a0091\u00a0200\u00a0jetons, toute sa fenêtre, à la part de 0,76, 2026-11-24',
+      "Une aiguille trouvée dans un prompt de 960\u00a0037\u00a0jetons, 2026-11-24, horloge GPU plafonnée à 2\u00a0000 MHz",
+      'GSM8K 0,980 sur 250 questions et HumanEval 0,976 sur 164 problèmes, à la part de 0,45 de la recette, du 2026-11-22 au 24',
+      '64,7\u00a0tok/s en médiane gloutonne à la part de 0,45 de la recette, contre 72,3 pour la lane 27B le même soir',
+      '84,4\u00a0Gio de mémoire GPU une fois prête, 2026-11-24',
+    ],
+    build: "Le checkpoint de Thinking Machines avec sa tête de brouillon DSpark, sur la nightly 03fde9cc de SGLang, épinglée par son empreinte",
+    fits64: "Non\u00a0: un DGX Spark de 64\u00a0Go la laisse de côté, sa mémoire n'a été mesurée que sur une machine de 128\u00a0Go.",
+    cockpit: '237\u00a0s avant de répondre le 2026-11-24, après un premier Load qui récupère 75\u00a0Go avec son image',
+    method: "la propre unité de la lane le 2026-11-24 et le conteneur de la recette du 2026-11-22 au 24",
+  },
+  'pplx-embed-v1-0-6b': {
+    kind: 'Vecteurs de textes, sur le CPU à côté de la lane qui sert',
+    about:
+      "Le pplx-embed-v1-0.6b de Perplexity, 0,6B en float32 avec moyenne des jetons, servi par text-embeddings-inference 1.9.4 " +
+      "de Hugging Face sur le CPU, derrière le proxy du port 30001 avec la clé de la machine, sur /v1/embeddings. Il ne touche " +
+      "jamais au GPU\u00a0: son Load n'arrête rien, et rien ne s'arrête pour lui.",
+    what: '16 entrées de 512 jetons, médiane de 3, sur les dix cœurs A725, 2026-11-24',
+    facts: [
+      "1024 dimensions, cosinus 1,0 avec la référence ONNX sur dix textes, 2026-11-24",
+      'Prête en 10\u00a0s, et 2,87\u00a0Gio au pic de son conteneur, même mesure',
+      'Elle tourne à côté de la lane qui sert, sur le CPU seul',
+      'MIT',
+    ],
+    build: "son export ONNX à la révision épinglée, sur l'image CPU arm64 1.9.4 de text-embeddings-inference, épinglée par son empreinte",
+    fits64: 'Non\u00a0: un DGX Spark de 64\u00a0Go la refuse, comme toute lane jamais lancée sur une telle machine.',
+    cockpit: 'son premier Load récupère environ 5\u00a0Go, pendant que la lane qui sert continue de servir',
+    method: "l'image épinglée avec les options moteur de l'unité, hors ligne, 2026-11-24",
+  },
+  'mistral-multimodal-embed-1b': {
+    kind: 'Vecteurs de textes et d\u2019images dans un même espace, sur le CPU à côté de la lane qui sert',
+    about:
+      "Le Multimodal Embed 1B de Mistral (nom de code Clipstral), 1,24B paramètres, donne aux textes et aux images des vecteurs " +
+      "d'un même espace de 1\u00a0024 dimensions\u00a0: une phrase trouve les photos qu'elle décrit. Servi par le serveur de ce projet sur " +
+      "le CPU, derrière le proxy du port 30001 avec la clé de la machine, sous la forme de l'API d'embeddings de Mistral. Aucun moteur ne le sert.",
+    what: 'indexation de photos, 8 par requête, sur les dix cœurs A725, 2026-12-01',
+    facts: [
+      '1\u00a0024 jetons/s en indexant des textes, 0,91\u00a0s pour une photo, prête en 7,3\u00a0s, 2026-12-01',
+      "Ses vecteurs sont ceux du code publié\u00a0: cosinus de 0,9999 ou plus sur 60 images, les mêmes classements, 2026-12-01",
+      "Une requête de 12 mots répond en 0,34\u00a0s au milieu d'une indexation, 2026-12-01",
+      '6,4\u00a0Gio de mémoire au plus haut, 2026-12-01',
+      "Apache-2.0. Documents, contenu chargé d'OCR et code sont hors de son domaine, d'après sa fiche",
+    ],
+    build: "Le checkpoint de Mistral à sa révision épinglée, sur le serveur de ce projet et le torch de l'image de la lane 27B, épinglée par son empreinte",
+    fits64: 'Non\u00a0: un DGX Spark de 64\u00a0Go la refuse, comme toute lane jamais lancée sur une telle machine.',
+    cockpit: "son premier Load récupère environ 2,5\u00a0Go sur une machine qui a la lane 27B, pendant que la lane qui sert continue de servir",
+    method: "l'image de la lane avec les options de son unité, rien d'autre en marche, 2026-12-01",
+  },
 };
 
 /** A measured value in French form: 65.2 to 68.5 becomes 65,2 à 68,5, and 1,314 becomes 1 314 (U+00A0). */

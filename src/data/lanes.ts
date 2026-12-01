@@ -18,7 +18,8 @@ export type Lane = {
   facts: string[];
   build: string;
   fits64: string;
-  load: { cockpit?: string; prepare?: string; target: string; variants?: string };
+  // install: what a lane beside the others is loaded with, where switch-model.sh (target) drives none of its Loads
+  load: { cockpit?: string; prepare?: string; target?: string; install?: string; variants?: string };
   titleFact?: string;
   local?: { port: number; view: string };
   receipt: { method: string; source: string; href: string };
@@ -228,5 +229,64 @@ export const lanes: Lane[] = [
     fits64: 'No: a 64 GB box leaves the lane out, no memory share was measured there.',
     load: { cockpit: 'about 2 minutes to answer once its image is pulled, 133 s on 2026-11-19', prepare: 'lfm3', target: 'lfm3' },
     receipt: { method: 'the base campaign of 2026-11-16 and the lane as it ships on 2026-11-19, through the proxy, the GPU clock capped at 2,000 MHz', source: 'docs/lfm3-lane.md', href: gh('docs/lfm3-lane.md') },
+  },
+  {
+    id: 'inkling', slug: 'inkling-2-mini', name: 'Inkling 2 Mini', maker: 'Thinking Machines', logo: '/img/logos/thinkingmachines.svg', hue: '#94a3b8',
+    kind: 'A window of a million tokens, held whole, with images',
+    about:
+      "Thinking Machines' Inkling 2 Mini, a looped mixture of experts of 26.4B parameters with 3.4B active per token, text " +
+      'and images in, served by SGLang from the image its cookbook gives the model, with the DSpark draft head of its ' +
+      'checkpoint, at its window of 1,048,576 tokens.',
+    value: '62.6', unit: 'tok/s', what: "greedy median of two runs, the lane's own unit at its share of 0.76, 2026-11-24, GPU clock capped at 2,000 MHz",
+    facts: [
+      'A KV cache of 1,091,200 tokens, its whole window, at the share of 0.76, 2026-11-24',
+      'A needle found in a prompt of 960,037 tokens, 2026-11-24, the GPU clock capped at 2,000 MHz',
+      "GSM8K 0.980 on 250 questions and HumanEval 0.976 on 164 problems, at the recipe's share of 0.45, 2026-11-22 to 24",
+      "64.7 tok/s greedy median at the recipe's share of 0.45, against 72.3 for the 27B lane the same evening",
+      '84.4 GiB of GPU memory once ready, 2026-11-24',
+    ],
+    build: "Thinking Machines' checkpoint with its DSpark draft head, on SGLang's nightly 03fde9cc, pinned by digest",
+    fits64: 'No: a 64 GB DGX Spark leaves it out, its memory was measured on a 128 GB box only.',
+    load: { cockpit: '237 s to answer on 2026-11-24, after a first Load that fetches 75 GB with its image', prepare: 'inkling', target: 'inkling' },
+    receipt: { method: "the lane's own unit on 2026-11-24 and the recipe's container of 2026-11-22 to 24", source: 'docs/inkling-lane.md', href: gh('docs/inkling-lane.md') },
+  },
+  {
+    id: 'embeddings', slug: 'pplx-embed-v1-0-6b', name: 'pplx-embed v1 0.6B', maker: 'Perplexity', logo: '/img/logos/perplexity.svg', hue: '#a3e635',
+    kind: 'Embeddings of texts, on the CPU beside whichever lane serves',
+    about:
+      "Perplexity's pplx-embed-v1-0.6b, 0.6B in float32 with mean pooling, served by Hugging Face's text-embeddings-inference " +
+      '1.9.4 on the CPU, behind the proxy on :30001 with the box key, answering /v1/embeddings. It never touches the GPU: ' +
+      'its Load stops nothing, and nothing stops for it.',
+    value: '381', unit: 'tokens/s', what: '16 inputs of 512 tokens, median of 3, on the ten A725 cores, 2026-11-24',
+    facts: [
+      '1024 dimensions, cosine 1.0 with the ONNX reference on ten texts, 2026-11-24',
+      "Ready in 10 s, and 2.87 GiB at its container's peak, same measure",
+      'It runs beside whichever lane serves, on the CPU alone',
+      'MIT',
+    ],
+    build: "its ONNX export at the pinned revision, on text-embeddings-inference's 1.9.4 arm64 CPU image, pinned by digest",
+    fits64: 'No: a 64 GB DGX Spark refuses it, as every lane never run on one.',
+    load: { cockpit: 'its first Load fetches about 5 GB, while whatever serves goes on serving', install: './install.sh --with-embeddings' },
+    receipt: { method: "the pinned image with the unit's engine flags, offline, 2026-11-24", source: 'docs/embed-lane.md', href: gh('docs/embed-lane.md') },
+  },
+  {
+    id: 'clipstral', slug: 'mistral-multimodal-embed-1b', name: 'Mistral Multimodal Embed 1B', maker: 'Mistral AI', logo: '/img/logos/mistral.svg', hue: '#ff8a3d',
+    kind: 'Embeddings of texts and images in one space, on the CPU beside whichever lane serves',
+    about:
+      "Mistral's Multimodal Embed 1B (codename Clipstral), 1.24B parameters, gives texts and images vectors of one space of " +
+      "1,024 dimensions: a sentence finds the photos it describes. Served by this project's own server on the CPU, behind " +
+      'the proxy on :30001 with the box key, in the shape of Mistral\'s own embeddings API. No engine serves it.',
+    value: '1.2', unit: 'photos/s', what: 'indexing photos, 8 a request, on the ten A725 cores, 2026-12-01',
+    facts: [
+      '1,024 tokens/s when indexing texts, 0.91 s for one photo, ready in 7.3 s, 2026-12-01',
+      "Its vectors are the published code's: cosine 0.9999 or more on 60 pictures, the same rankings, 2026-12-01",
+      'A query of 12 words answers in 0.34 s in the middle of an indexing, 2026-12-01',
+      '6.4 GiB of memory at its highest, 2026-12-01',
+      'Apache-2.0. Documents, OCR-heavy content and code are out of its scope, by its card',
+    ],
+    build: "Mistral's checkpoint at its pinned revision, on this project's own server and the torch of the 27B lane's image, pinned by digest",
+    fits64: 'No: a 64 GB DGX Spark refuses it, as every lane never run on one.',
+    load: { cockpit: 'its first Load fetches about 2.5 GB on a box that has the 27B lane, while whatever serves goes on serving', install: './install.sh --with-clipstral' },
+    receipt: { method: "the lane's image with its unit's flags, nothing else running, 2026-12-01", source: 'docs/clipstral-lane.md', href: gh('docs/clipstral-lane.md') },
   },
 ];

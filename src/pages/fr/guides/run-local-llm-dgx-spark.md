@@ -48,7 +48,7 @@ related:
 | Ollama | Le démarrage le plus rapide : une installation, des modèles appelés par leur nom | Dans le test d'un possesseur, plus lent que vLLM sur trois modèles sur quatre, et un débit qui ne monte pas avec les requêtes simultanées |
 | Les playbooks de NVIDIA | Des guides officiels pas à pas sur build.nvidia.com/spark pour Open WebUI, vLLM, SGLang, llama.cpp, LM Studio, NIM et un agent de code | Un moteur et un modèle par guide. Les réglages mémoire, les modèles brouillons et les mises à jour sont à votre charge |
 | Un moteur que vous réglez | La meilleure vitesse pour un modèle, quand la quantification, le modèle brouillon et la fraction de mémoire sont justes | Le piège mémoire du GB10, et les épinglages et mises à jour à suivre |
-| Cet installeur | Quatorze lanes mesurées (des modèles prêts à servir), épinglées et prouvées, les API OpenAI et Anthropic, un cockpit, en une seule commande | Une seule lane sert à la fois, sur NVIDIA DGX OS et une machine GB10 |
+| Cet installeur | Dix-sept lanes mesurées (des modèles prêts à servir), épinglées et prouvées, les API OpenAI et Anthropic, un cockpit, en une seule commande | Une seule lane sert à la fois, sur NVIDIA DGX OS et une machine GB10 |
 
 ## Qu'est-ce qui décide de la vitesse ?
 
@@ -68,7 +68,7 @@ La mémoire. Un GB10 n'a pas de mémoire vidéo séparée : ce qu'alloue le GPU
 
 ## Que fait cet installeur de différent ?
 
-Il installe quatorze lanes, chacune épinglée (les images de moteur par leur empreinte, les checkpoints par leur révision) et mesurée sur la machine de référence, et les fait se relayer dans la mémoire unifiée : chargez-en une depuis le cockpit, elle sert pendant que les autres attendent sur disque. Chaque lane répond à travers un proxy keepalive qui parle les API OpenAI et Anthropic, si bien que Claude Code, opencode et les SDK pointent vers la machine au lieu d'un cloud.
+Il installe dix-sept lanes, chacune épinglée (les images de moteur par leur empreinte, les checkpoints par leur révision) et mesurée sur la machine de référence, et les fait se relayer dans la mémoire unifiée : chargez-en une depuis le cockpit, elle sert pendant que les autres attendent sur disque. Chaque lane répond à travers un proxy keepalive qui parle les API OpenAI et Anthropic, si bien que Claude Code, opencode et les SDK pointent vers la machine au lieu d'un cloud.
 
 | Lane | Mesuré |
 |---|---|
@@ -76,7 +76,7 @@ Il installe quatorze lanes, chacune épinglée (les images de moteur par leur em
 | Nemotron 3.5 Bolt, avec son modèle brouillon, sur vLLM | 140 tok/s en réécriture de code, une requête, raisonnement désactivé |
 | Qwen3.8 Flash-Next (176B), sur SGLang nightly 53295c6 | 47,9 tok/s sur du code, avec FLASH_TIER=context |
 
-[Les quatorze lanes, avec leurs méthodes](/fr/models/).
+[Les dix-sept lanes, avec leurs méthodes](/fr/models/).
 
 ## Et le lanceur de NVIDIA ?
 

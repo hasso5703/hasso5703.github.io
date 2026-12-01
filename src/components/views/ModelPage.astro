@@ -76,8 +76,14 @@ const others = lanes.filter((o) => o.id !== l.id);
 
       <h2>{t.load}</h2>
       <p>{t.loadPick}<strong>{l.name}</strong>{t.loadPress}<strong>Load</strong>{t.loadRest(l.load.cockpit)}</p>
-      <pre class="code"><code>{l.load.prepare ? `./prepare-lane.sh ${l.load.prepare}   # the first time only, builds the lane\n` : ''}./switch-model.sh {l.load.target}   # switches the boot, then prints the commands to run</code></pre>
-      <p><code>switch-model.sh</code>{t.switchNote}</p>
+      {l.load.install ? (
+        <pre class="code"><code>{l.load.install}   # in a terminal: its files, its unit, and its proof</code></pre>
+      ) : (
+        <>
+          <pre class="code"><code>{l.load.prepare ? `./prepare-lane.sh ${l.load.prepare}   # the first time only, builds the lane\n` : ''}./switch-model.sh {l.load.target}   # switches the boot, then prints the commands to run</code></pre>
+          <p><code>switch-model.sh</code>{t.switchNote}</p>
+        </>
+      )}
       {l.load.variants && <p>{t.variants}<code>{l.load.variants}</code>.</p>}
 
       <h2>{t.on64}</h2>
@@ -87,6 +93,11 @@ const others = lanes.filter((o) => o.id !== l.id);
         <>
           <h2>{t.useLocal}</h2>
           <p>{t.localBefore(l.local.view)}<code>127.0.0.1:{l.local.port}</code>{t.localAfter}</p>
+        </>
+      ) : l.load.install ? (
+        <>
+          <h2>{t.useLocal}</h2>
+          <p>{t.embed}<a href={l.receipt.href}>{l.receipt.source}</a>.</p>
         </>
       ) : (
         <>

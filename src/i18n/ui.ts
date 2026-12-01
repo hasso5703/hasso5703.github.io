@@ -92,11 +92,11 @@ const en = {
   models: {
     title: 'Best models for a DGX Spark, measured: Qwen3.8, Nemotron, Kolibri',
     description:
-      'Fourteen models measured on a DGX Spark: Qwen3.8 27B at 65.2 to 68.5 tok/s with a 1M context, a 176B on one box, Nemotron 3.5 ' +
+      'Seventeen models measured on a DGX Spark: Qwen3.8 27B at 65.2 to 68.5 tok/s with a 1M context, a 176B on one box, Nemotron 3.5 ' +
       'Bolt at 140 tok/s, image, video.',
     listName: 'Models measured on a DGX Spark',
     crumb: 'Models',
-    h1: 'Fourteen models, measured on a DGX Spark',
+    h1: 'Seventeen models, measured on a DGX Spark',
     lead: (box: string) =>
       `Each one is a lane: pinned, proved before it serves, and loaded with one button. Numbers from ${box}, with their method.`,
     cols: ['Model', 'Measured', 'What it is', '64 GB box'],
@@ -138,6 +138,7 @@ const en = {
     useLocal: 'Use it',
     localBefore: (view: string) => `From the cockpit: its ${view} view drives the lane. The lane listens on `,
     localAfter: ', on the box itself, and not through the API on port 30001.',
+    embed: "Any client of the OpenAI embeddings API, on port 30001 with the box key, by the model's name. Its requests and their limits: ",
     useTools: 'Use it from your tools',
     toolsBefore:
       'The box serves OpenAI- and Anthropic-compatible APIs on port 30001, with an API key. Claude Code, opencode, ' +
@@ -163,14 +164,14 @@ const en = {
       'how much memory the box has, not which brand is on it.',
     tag: (gb: string) => `${gb} GB`,
     calloutLead: '64 GB or 128 GB?',
-    callout: ' A 128 GB box runs all fourteen lanes. A 64 GB box runs Nemotron 3.5 Bolt and Qwen3.8-27B.',
+    callout: ' A 128 GB box runs all seventeen lanes. A 64 GB box runs Nemotron 3.5 Bolt and Qwen3.8-27B.',
     calloutLink: 'See what fits on 64 GB',
   },
   machine: {
     title: (m: Machine) => `Run local AI models on the ${m.titleName ?? m.short}`,
     runOn: (m: Machine) => `${/^(Acer|ASUS|HP|MSI|NVIDIA)/.test(m.name) ? 'an' : 'a'} ${m.name}`,
     description: (m: Machine, has64: boolean) =>
-      `The ${m.short} as a private AI server in one command: Qwen3.8 27B at 65.2 to 68.5 tok/s and thirteen more models on ` +
+      `The ${m.short} as a private AI server in one command: Qwen3.8 27B at 65.2 to 68.5 tok/s and sixteen more models on ` +
       `128 GB${has64 ? ', Bolt on 64 GB' : ''}.`,
     headline: (m: Machine) => `Run local AI models on the ${m.name}`,
     crumb: 'Machines',
@@ -277,11 +278,11 @@ const fr: UI = {
   models: {
     title: 'Les meilleurs modèles pour un DGX Spark, mesurés : Qwen3.8, Nemotron, Kolibri',
     description:
-      'Quatorze modèles mesurés sur un DGX Spark : Qwen3.8 27B entre 65,2 et 68,5 tok/s avec un contexte de 1M, un 176B ' +
+      'Dix-sept modèles mesurés sur un DGX Spark : Qwen3.8 27B entre 65,2 et 68,5 tok/s avec un contexte de 1M, un 176B ' +
       'sur une seule machine, Nemotron 3.5 Bolt à 140 tok/s, image, vidéo.',
     listName: 'Modèles mesurés sur un DGX Spark',
     crumb: 'Modèles',
-    h1: 'Quatorze modèles, mesurés sur un DGX Spark',
+    h1: 'Dix-sept modèles, mesurés sur un DGX Spark',
     lead: (box: string) =>
       `Chacun est une lane, un modèle prêt à servir : épinglé, prouvé avant de servir et chargé d'un seul bouton. ` +
       `Chiffres mesurés sur ${box}, avec leur méthode.`,
@@ -325,6 +326,7 @@ const fr: UI = {
     useLocal: "L'utiliser",
     localBefore: (view: string) => `Depuis le cockpit : sa vue ${view} pilote la lane. La lane écoute sur `,
     localAfter: ", sur la machine elle-même, et pas par l'API du port 30001.",
+    embed: "N'importe quel client de l'API d'embeddings d'OpenAI, sur le port 30001 avec la clé de la machine, par le nom du modèle. Ses requêtes et leurs limites\u00a0: ",
     useTools: "L'utiliser depuis vos outils",
     toolsBefore:
       'La machine sert des API compatibles OpenAI et Anthropic sur le port 30001, avec une clé API. Claude Code, opencode, ' +
@@ -351,7 +353,7 @@ const fr: UI = {
     tag: (gb: string) => `${gb} Go`,
     calloutLead: '64 Go ou 128 Go ?',
     callout:
-      ' Une machine de 128 Go fait tourner les quatorze lanes, des modèles prêts à servir. Une machine de 64 Go fait ' +
+      ' Une machine de 128 Go fait tourner les dix-sept lanes, des modèles prêts à servir. Une machine de 64 Go fait ' +
       'tourner Nemotron 3.5 Bolt et Qwen3.8-27B.',
     calloutLink: 'Voir ce qui tient sur 64 Go',
   },
@@ -361,7 +363,7 @@ const fr: UI = {
     runOn: (m: Machine) => `un ${m.name}`,
     description: (m: Machine, has64: boolean) =>
       `${Le(m.short)}${m.short} en serveur d'IA privé, en une seule commande : Qwen3.8 27B entre 65,2 et ` +
-      `68,5 tok/s et treize autres modèles sur 128 Go${has64 ? ', Bolt sur 64 Go' : ''}.`,
+      `68,5 tok/s et seize autres modèles sur 128 Go${has64 ? ', Bolt sur 64 Go' : ''}.`,
     headline: (m: Machine) => `Faire tourner des modèles d'IA locaux sur ${le(m.name)}${m.name}`,
     crumb: 'Machines',
     h1: (m: Machine) => `L'IA locale sur ${le(m.name)}${m.name}`,

@@ -25,3 +25,15 @@ runs.
 068c4d17e21e2008a8660637177c061f6dddf36c1bac590d46617f01e48b0ef3 as published), with the same three attributes removed,
 copied from the cockpit's (the repository's `dashboard/static/img/logos/`). The mark belongs to Unsloth AI; the site
 shows it only to say that the Qwen3.8 Flash-Next Unsloth GGUF lane serves Unsloth's GGUF quantization of Qwen's model.
+
+`thinkingmachines.svg` is no maker's mark: a plain badge of Thinking Machines' initials, drawn for the project (an
+outlined square and the letters TM, in the page's own colour), for the Inkling 2 Mini lane. Lobe Icons has no Thinking
+Machines icon (1.106.0, its latest on 2026-11-24), and the model's repository at the lane's pinned revision ships no
+logo. The name belongs to its owner, and the site shows it only to say which model the lane runs.
+
+`perplexity.svg` and `mistral.svg` are the same set's colour Perplexity and Mistral icons (`icons/perplexity-color.svg`
+and `icons/mistral-color.svg` of 1.106.0, sha256
+8353f3ab20822f1a933224b0ea32cc39f0c32d5740f4af8c254b0f418e0a3a70 and
+722f74b289d95486b43662fe24fa883b333701296f618406cd0ed502299170b6 as published), the same three attributes removed: the
+embeddings lane serves Perplexity's pplx-embed-v1-0.6b, and the Clipstral lane Mistral AI's Multimodal Embed 1B. The marks
+belong to their owners, and the site shows them only to say which model a lane runs.
