@@ -43,8 +43,8 @@ related:
 ## How do I ask for a vector?
 
 ```bash
-curl http://127.0.0.1:30001/v1/embeddings -H "Authorization: Bearer $(cat ~/.config/qwen38/api-key)" \
-  -H 'Content-Type: application/json' \
+curl http://127.0.0.1:30001/v1/embeddings -H 'Content-Type: application/json' \
+  -H @<(printf 'Authorization: Bearer %s\n' "$(cat ~/.config/qwen38/api-key)") \
   -d '{"model": "pplx-embed-v1-0.6b", "input": ["a first text", "a second one"]}'
 ```
 
