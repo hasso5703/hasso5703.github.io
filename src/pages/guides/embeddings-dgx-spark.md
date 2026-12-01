@@ -5,6 +5,8 @@ title: "Text and image embeddings on a DGX Spark, beside your LLM"
 description: "pplx-embed v1 0.6B and Mistral Multimodal Embed 1B on a DGX Spark's CPU, beside the LLM that serves: 1,024 tokens/s, 0.91 s a photo, one OpenAI-shaped route."
 h1: "How do I serve embeddings on a DGX Spark?"
 published: "2026-12-01"
+checked: "2026-12-01"
+checkedVersion: "v1.60.0"
 installNote: "One command installs both embeddings lanes, stopped. Each downloads its model at its first Load in the cockpit."
 answer: "Install the stack, then Load an embeddings lane in the cockpit: <strong>pplx-embed v1 0.6B</strong> for texts alone, <strong>Mistral Multimodal Embed 1B</strong> for texts and images in one space. Both run on the CPU, so the model on the GPU goes on serving, and both answer <code>/v1/embeddings</code> on the same port and with the same key as the chat."
 faq:

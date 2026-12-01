@@ -6,6 +6,8 @@ title: "Vecteurs de textes et d'images sur DGX Spark, à côté de votre LLM"
 description: "pplx-embed v1 0.6B et Mistral Multimodal Embed 1B sur le CPU d'un DGX Spark, à côté du LLM qui sert : 1 024 jetons/s, 0,91 s par photo, une seule route."
 h1: "Comment servir des embeddings sur un DGX Spark ?"
 published: "2026-12-01"
+checked: "2026-12-01"
+checkedVersion: "v1.60.0"
 installNote: "Une seule commande installe les deux lanes d'embeddings, arrêtées. Chacune télécharge son modèle à son premier Load dans le cockpit."
 answer: "Installez la pile, puis chargez une lane d'embeddings dans le cockpit : <strong>pplx-embed v1 0.6B</strong> pour les textes seuls, <strong>Mistral Multimodal Embed 1B</strong> pour des textes et des images dans un même espace. Les deux tournent sur le CPU, donc le modèle du GPU continue de servir, et les deux répondent sur <code>/v1/embeddings</code>, au même port et avec la même clé que le chat."
 faq:
