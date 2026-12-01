@@ -261,7 +261,8 @@ const fr: Record<string, Text> = {
       "DSpark de son checkpoint, à sa fenêtre de 1\u00a0048\u00a0576\u00a0jetons.",
     what: 'médiane gloutonne de deux passages, la propre unité de la lane à sa part de 0,76, 2026-11-24, horloge GPU plafonnée à 2\u00a0000 MHz',
     facts: [
-      'Un cache KV de 1\u00a0091\u00a0200\u00a0jetons, toute sa fenêtre, à la part de 0,76, 2026-11-24',
+      "Prête en 127 à 142\u00a0s, avec un cache KV de 1\u00a0197\u00a0056\u00a0jetons, plus que toute sa fenêtre, avec les réglages qu'elle a depuis la v1.60.0, 2026-12-01",
+      '48 agents à la fois pendant 30\u00a0min\u00a0: 161,8\u00a0tok/s en tout et aucun tour raté, 2026-12-01, horloge GPU plafonnée à 2\u00a0000 MHz',
       "Une aiguille trouvée dans un prompt de 960\u00a0037\u00a0jetons, 2026-11-24, horloge GPU plafonnée à 2\u00a0000 MHz",
       'GSM8K 0,980 sur 250 questions et HumanEval 0,976 sur 164 problèmes, à la part de 0,45 de la recette, du 2026-11-22 au 24',
       '64,7\u00a0tok/s en médiane gloutonne à la part de 0,45 de la recette, contre 72,3 pour la lane 27B le même soir',
@@ -269,8 +270,8 @@ const fr: Record<string, Text> = {
     ],
     build: "Le checkpoint de Thinking Machines avec sa tête de brouillon DSpark, sur la nightly 03fde9cc de SGLang, épinglée par son empreinte",
     fits64: "Non\u00a0: un DGX Spark de 64\u00a0Go la laisse de côté, sa mémoire n'a été mesurée que sur une machine de 128\u00a0Go.",
-    cockpit: '237\u00a0s avant de répondre le 2026-11-24, après un premier Load qui récupère 75\u00a0Go avec son image',
-    method: "la propre unité de la lane le 2026-11-24 et le conteneur de la recette du 2026-11-22 au 24",
+    cockpit: '127 à 142\u00a0s avant de répondre le 2026-12-01, après un premier Load qui récupère 75\u00a0Go avec son image',
+    method: "la propre unité de la lane le 2026-11-24, ses réglages de la v1.60.0 en conteneur le 2026-12-01 et le conteneur de la recette du 2026-11-22 au 24",
   },
   'pplx-embed-v1-0-6b': {
     kind: 'Vecteurs de textes, sur le CPU à côté de la lane qui sert',
