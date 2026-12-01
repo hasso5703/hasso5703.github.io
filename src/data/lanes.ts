@@ -239,7 +239,7 @@ export const lanes: Lane[] = [
       'checkpoint, at its window of 1,048,576 tokens.',
     value: '62.6', unit: 'tok/s', what: "greedy median of two runs, the lane's own unit at its share of 0.76, 2026-11-24, GPU clock capped at 2,000 MHz",
     facts: [
-      'Ready in 127 to 142 s, with a KV cache of 1,197,056 tokens, more than its whole window, under the flags it has since v1.60.0, 2026-12-01',
+      'Ready 163 to 226 s after its start, with a KV cache of 1,197,056 tokens, more than its whole window, under the flags it has since v1.60.0, 2026-12-01',
       '48 agents at once for 30 min: 161.8 tok/s in all and no failed turn, 2026-12-01, the GPU clock capped at 2,000 MHz',
       'A needle found in a prompt of 960,037 tokens, 2026-11-24, the GPU clock capped at 2,000 MHz',
       "GSM8K 0.980 on 250 questions and HumanEval 0.976 on 164 problems, at the recipe's share of 0.45, 2026-11-22 to 24",
@@ -248,7 +248,7 @@ export const lanes: Lane[] = [
     ],
     build: "Thinking Machines' checkpoint with its DSpark draft head, on SGLang's nightly 03fde9cc, pinned by digest",
     fits64: 'No: a 64 GB DGX Spark leaves it out, its memory was measured on a 128 GB box only.',
-    load: { cockpit: '127 to 142 s to answer on 2026-12-01, after a first Load that fetches 75 GB with its image', prepare: 'inkling', target: 'inkling' },
+    load: { cockpit: '163 to 226 s to answer on 2026-12-01, after a first Load that fetches 75 GB with its image', prepare: 'inkling', target: 'inkling' },
     receipt: { method: "the lane's own unit on 2026-11-24, its flags of v1.60.0 in a container on 2026-12-01 and the recipe's container of 2026-11-22 to 24", source: 'docs/inkling-lane.md', href: gh('docs/inkling-lane.md') },
   },
   {
