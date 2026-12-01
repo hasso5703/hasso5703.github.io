@@ -279,7 +279,7 @@ export const lanes: Lane[] = [
       'the proxy on :30001 with the box key, in the shape of Mistral\'s own embeddings API. No engine serves it.',
     value: '1.2', unit: 'photos/s', what: 'indexing photos, 8 a request, on the ten A725 cores, 2026-12-01',
     facts: [
-      '1,024 tokens/s when indexing texts, 0.91 s for one photo, ready in 7.3 s, 2026-12-01',
+      '1,024 tokens/s when indexing texts, 0.91 s for one photo, ready in 7 to 9 s, 2026-12-01',
       "Its vectors are the published code's: cosine 0.9999 or more on 60 pictures, the same rankings, 2026-12-01",
       'A query of 12 words answers in 0.34 s in the middle of an indexing, 2026-12-01',
       '6.4 GiB of memory at its highest, 2026-12-01',

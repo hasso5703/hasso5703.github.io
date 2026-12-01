@@ -299,7 +299,7 @@ const fr: Record<string, Text> = {
       "le CPU, derrière le proxy du port 30001 avec la clé de la machine, sous la forme de l'API d'embeddings de Mistral. Aucun moteur ne le sert.",
     what: 'indexation de photos, 8 par requête, sur les dix cœurs A725, 2026-12-01',
     facts: [
-      '1\u00a0024 jetons/s en indexant des textes, 0,91\u00a0s pour une photo, prête en 7,3\u00a0s, 2026-12-01',
+      '1\u00a0024 jetons/s en indexant des textes, 0,91\u00a0s pour une photo, prête en 7 à 9\u00a0s, 2026-12-01',
       "Ses vecteurs sont ceux du code publié\u00a0: cosinus de 0,9999 ou plus sur 60 images, les mêmes classements, 2026-12-01",
       "Une requête de 12 mots répond en 0,34\u00a0s au milieu d'une indexation, 2026-12-01",
       '6,4\u00a0Gio de mémoire au plus haut, 2026-12-01',

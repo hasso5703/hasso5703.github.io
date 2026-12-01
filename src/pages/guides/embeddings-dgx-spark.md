@@ -56,7 +56,7 @@ On Mistral's lane, a short text passes between two layers of what is being compu
 
 ## Does it take memory from the model that serves?
 
-It takes none from a model already loaded, and some from one loaded after it: a GB10 has one memory, and a text lane sizes its KV cache by what is free when it starts. Qwen3.8 27B got 895,242 tokens loaded alone and 771,373 loaded while both embeddings lanes ran. Load the text lane first when its context matters.
+It takes none from a model already loaded, and some from one loaded after it: a GB10 has one memory, and an SGLang lane sizes its KV cache by what is free when it starts. Qwen3.8 27B got 895,242 tokens loaded alone and 771,373 loaded while both embeddings lanes ran. Load the text lane first when its context matters. The two hold about 2.9 and 5.0 GiB, and each starts with 11 or 12 GiB of memory available at least, so it never takes the last room of the lane that serves.
 
 ## Are the vectors the published ones?
 
