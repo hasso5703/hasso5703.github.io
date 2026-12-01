@@ -59,7 +59,7 @@ Sur la lane de Mistral, un texte court passe entre deux couches de ce qui est en
 
 ## Prennent-elles de la mémoire au modèle qui sert ?
 
-Rien à un modèle déjà chargé, et une part à celui qu'on charge après elles : un GB10 n'a qu'une mémoire, et une lane SGLang taille son cache KV sur ce qui est libre à son démarrage. Qwen3.8 27B a obtenu 895 242 jetons chargé seul, et 771 373 chargé pendant que les deux lanes d'embeddings tournaient. Chargez d'abord la lane texte quand son contexte compte. Elles tiennent environ 2,9 et 5,0 Gio, et chacune démarre avec 11 ou 12 Gio de mémoire disponible au moins, donc elle ne prend jamais la dernière place de la lane qui sert.
+Rien à un modèle déjà chargé, et une part à celui qu'on charge après elles : un GB10 n'a qu'une mémoire, et une lane SGLang taille son cache KV sur ce qui est libre à son démarrage. Qwen3.8 27B a obtenu 895 242 jetons chargé seul, et 771 373 chargé pendant que les deux lanes d'embeddings tournaient. Chargez d'abord la lane texte quand son contexte compte. Elles tiennent environ 2,9 et 5,0 Gio. Chacune démarre avec 11 ou 12 Gio de mémoire disponible au moins, et refuse sinon. Celle de Mistral ne démarre pas à côté des lanes qui en laissent le moins : Flash-Next sur SGLang, Nemotron 3.5 Super VL et Kolibri-1 FP8.
 
 ## Les vecteurs sont-ils ceux qui sont publiés ?
 
