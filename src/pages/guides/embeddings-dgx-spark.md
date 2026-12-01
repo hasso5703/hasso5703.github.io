@@ -54,6 +54,10 @@ The answer has OpenAI's shape, so the official OpenAI SDK and LiteLLM work as th
 
 On Mistral's lane, a short text passes between two layers of what is being computed: a query takes 0.34 s in the middle of an indexing, where it waited 3.5 s for a batch to end.
 
+## Does it take memory from the model that serves?
+
+It takes none from a model already loaded, and some from one loaded after it: a GB10 has one memory, and a text lane sizes its KV cache by what is free when it starts. Qwen3.8 27B got 895,242 tokens loaded alone and 771,373 loaded while both embeddings lanes ran. Load the text lane first when its context matters.
+
 ## Are the vectors the published ones?
 
 Yes. pplx-embed runs on Hugging Face's text-embeddings-inference, at cosine 1.0 with the model's own ONNX export on ten texts. Mistral's model is served by Alzeo's own server, because no engine serves it: compared with the published code, texts are equal to the last bit in float32, and images are at cosine 1.000000.

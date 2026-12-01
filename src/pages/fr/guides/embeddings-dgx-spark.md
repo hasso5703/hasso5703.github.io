@@ -55,6 +55,10 @@ La réponse a la forme d'OpenAI : le SDK officiel d'OpenAI et LiteLLM marchent 
 
 Sur la lane de Mistral, un texte court passe entre deux couches de ce qui est en cours de calcul : une requête prend 0,34 s au milieu d'une indexation, là où elle attendait 3,5 s la fin d'un lot.
 
+## Prennent-elles de la mémoire au modèle qui sert ?
+
+Rien à un modèle déjà chargé, et une part à celui qu'on charge après elles : un GB10 n'a qu'une mémoire, et une lane texte taille son cache KV sur ce qui est libre à son démarrage. Qwen3.8 27B a obtenu 895 242 jetons chargé seul, et 771 373 chargé pendant que les deux lanes d'embeddings tournaient. Chargez d'abord la lane texte quand son contexte compte.
+
 ## Les vecteurs sont-ils ceux qui sont publiés ?
 
 Oui. pplx-embed tourne sur text-embeddings-inference de Hugging Face, à un cosinus de 1,0 avec l'export ONNX du modèle sur dix textes. Le modèle de Mistral est servi par le serveur d'Alzeo, parce qu'aucun moteur ne le sert : comparé au code publié, les textes sont égaux au dernier bit en float32, et les images ont un cosinus de 1,000000.
