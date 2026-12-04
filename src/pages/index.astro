@@ -12,8 +12,8 @@ const guides = Object.values(import.meta.glob<{ frontmatter: Fm }>('./guides/*.m
 
 const title = 'Alzeo: one command, a private AI server on DGX Spark';
 const description =
-  'Open-source installer for the DGX Spark and every GB10 machine: Qwen3.8 27B at 65.2 to 68.5 tok/s, a 1M context, ' +
-  'sixteen more measured models, OpenAI and Anthropic APIs.';
+  'Open-source installer for the DGX Spark and every GB10 machine: Qwen4-35B-A3B at 118 tok/s with a 1M context, ' +
+  'seventeen more measured models, OpenAI and Anthropic APIs.';
 
 const faq = [
   {
@@ -104,6 +104,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="stage">
     <div class="wrap hero">
       <div>
+        <p class="news"><a href="/models/qwen4-35b-a3b/">New: Qwen4-35B-A3B in one click, 118 tok/s on code and reasoning, the whole window of a million tokens</a></p>
         <h1>One command turns a DGX Spark into a private AI server</h1>
         <p class="lead">{SITE.sentence}</p>
         <p class="privacy">{SITE.privacy}</p>
@@ -116,7 +117,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={SITE.repo}>Open the repo on GitHub</a>
-          <a class="btn btn-ghost" href="#lanes">See the seventeen lanes</a>
+          <a class="btn btn-ghost" href="#lanes">See the eighteen lanes</a>
         </div>
       </div>
       <figure class="phone" data-tour>
@@ -131,9 +132,9 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="section" id="lanes" aria-labelledby="lanes-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="lanes-h">Seventeen lanes, one box</h2>
+        <h2 id="lanes-h">Eighteen lanes, one box</h2>
         <p>
-          A recipe starts one model. This repo installs seventeen, pinned and measured. Fifteen take turns in the same
+          A recipe starts one model. This repo installs eighteen, pinned and measured. Sixteen take turns in the same
           128 GB pool: load one from the cockpit, and it serves while the others wait on disk. Two, for embeddings, run on
           the CPU beside whichever serves.
         </p>
@@ -174,7 +175,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
         </p>
       </div>
       <div class="section-head">
-        <h2 id="why-h">What lets seventeen lanes live on one box</h2>
+        <h2 id="why-h">What lets eighteen lanes live on one box</h2>
       </div>
       <div class="reasons">
         <div>
@@ -287,7 +288,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
           <li><a href={`/guides/${g.slug}/`}><span class="g-title">{g.h1}</span><span class="muted">{g.description}</span></a></li>
         ))}
       </ul>
-      <p style="margin-top:22px"><a href="/guides/">All guides</a> and <a href="/models/">all seventeen models</a>.</p>
+      <p style="margin-top:22px"><a href="/guides/">All guides</a> and <a href="/models/">all eighteen models</a>.</p>
     </div>
   </section>
 

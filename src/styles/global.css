@@ -334,6 +334,9 @@ table.data .dot { display: inline-block; width: 9px; height: 9px; border-radius:
 .m-maker { font-size: 13.5px; color: var(--ink-3); }
 .m-name { font-weight: 660; font-size: 17px; letter-spacing: -0.012em; }
 .tags { display: flex; gap: 6px; margin-top: 4px; }
+.news { margin: 0 0 14px; }
+.news a { display: inline-block; font-size: 14px; font-weight: 600; line-height: 1.4; padding: 6px 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--brand) 60%, transparent); background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--ink); text-decoration: none; }
+.news a:hover { background: color-mix(in srgb, var(--brand) 22%, transparent); }
 .tag { font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 3px 9px; border: 1px solid var(--rule); color: var(--ink-2); }
 .tag.t64 { border-color: color-mix(in srgb, #84cc16 55%, var(--rule)); }
 .callout {

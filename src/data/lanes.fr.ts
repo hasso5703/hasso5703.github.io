@@ -19,6 +19,27 @@ type Text = {
 const NO_64 = 'Non : il lui faut un DGX Spark de 128 Go.';
 
 const fr: Record<string, Text> = {
+  'qwen4-35b-a3b': {
+    kind: "Le niveau de Claude Opus 4.8 sur les benchmarks d'agents, une fenêtre d'un million de jetons",
+    about:
+      "Le Qwen4-35B-A3B de Qwen (Apache-2.0, publié le 2026-12-04), un mélange d'experts de 35B paramètres dont 3B actifs par " +
+      "jeton, à côté d'une table d'embeddings n-grammes de 20B, texte, images et vidéo en entrée, servi par SGLang depuis " +
+      "l'image que son cookbook donne à Qwen4, dans la version NVFP4 de RadixArk avec le brouillon DFlash2 de RadixArk, son " +
+      "cache KV en FP8 tenant toute la fenêtre de 1\u00a0048\u00a0576\u00a0jetons.",
+    what: 'un flux, médiane du code et du raisonnement (bench.sh, huit passages), la propre unité de la lane, 2026-12-04, horloge GPU libre',
+    facts: [
+      'Par sorte de texte, médianes de quatre passages\u00a0: 127,2\u00a0tok/s en raisonnement, 106,5 en code, 136,7 en maths à la température 0,6, 50,5 en prose libre, 2026-12-04, horloge GPU libre',
+      '64,1, 132,1, 182,4 et 220,1\u00a0tok/s en tout à 1, 4, 8 et 16 requêtes (1\u00a0024\u00a0jetons en entrée, 512 en sortie), le même jour',
+      "Prête 219\u00a0s après son démarrage une fois ses noyaux compilés, avec un cache KV de 1\u00a0309\u00a0760\u00a0jetons et 41 requêtes à la fois, le même jour",
+      "Un prompt de 100\u00a0000\u00a0jetons prérempli en 24,3\u00a0s, et une aiguille trouvée à 900\u00a0000\u00a0jetons, 2026-12-04",
+      "Sur les benchmarks d'agents d'Artificial Analysis\u00a0: 21,2\u00a0% sur Terminal-Bench 4.1 contre 21,7\u00a0% pour Claude Opus 4.8, 57,9\u00a0% sur AutomationBench-AA contre 45,6\u00a0%, un Elo de 1485 sur AA-Briefcase contre 1320, lus le 2026-12-04",
+      'GSM8K 0,976 sur 250 questions, 2026-12-04',
+    ],
+    build: "Le checkpoint NVFP4 de RadixArk avec le brouillon DFlash2 de RadixArk, sur l'image qwen4 de SGLang, épinglée par son empreinte",
+    fits64: "Non\u00a0: un DGX Spark de 64\u00a0Go la laisse de côté, sa mémoire n'a été mesurée que sur une machine de 128\u00a0Go.",
+    cockpit: 'environ 9 à 10\u00a0min la première fois, 219\u00a0s une fois ses noyaux compilés, après un premier Load qui récupère 64\u00a0Go avec son image',
+    method: "l'unité de la lane telle que la v1.62.0 l'installe, chargée comme le cockpit la charge, 2026-12-04, horloge GPU libre, et les pages des modèles d'Artificial Analysis, lues le même jour",
+  },
   'qwen3-8-27b': {
     kind: 'Texte et code, une fenêtre de 1M de jetons',
     about:

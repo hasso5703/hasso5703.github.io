@@ -56,7 +56,7 @@ const others = lanes.filter((o) => o.id !== l.id);
   <div class="wrap">
     <header class="page-head">
       <p class="crumbs"><a href={to('/')}>{SITE.name}</a> / <a href={to('/models/')}>{t.crumb}</a> / {l.name}</p>
-      <h1>{t.headline(l.name)}</h1>
+      <h1>{t.headline(l.name.replace(/(\w)-(\w)/g, '$1\u2011$2'))}</h1>
       <p class="lead">{t.lead(l.kind, l.maker, l.build[0].toUpperCase() + l.build.slice(1))}</p>
     </header>
     <div class="prose">

@@ -19,8 +19,8 @@ const guides = getGuides(lang);
 
 const title = "Alzeo : une seule commande, un serveur d'IA privé sur DGX Spark";
 const description =
-  'Installeur open source pour le DGX Spark et toutes les machines GB10 : Qwen3.8 27B entre 65,2 et 68,5 tok/s, un ' +
-  'contexte de 1M, seize autres modèles mesurés, les API OpenAI et Anthropic.';
+  'Installeur open source pour le DGX Spark et toutes les machines GB10 : Qwen4-35B-A3B à 118 tok/s avec un ' +
+  'contexte de 1M, dix-sept autres modèles mesurés, les API OpenAI et Anthropic.';
 
 const faq = [
   {
@@ -115,6 +115,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="stage">
     <div class="wrap hero">
       <div>
+        <p class="news"><a href="/fr/models/qwen4-35b-a3b/">Nouveau&nbsp;: Qwen4-35B-A3B en un clic, 118&nbsp;tok/s en code et en raisonnement, toute la fenêtre d'un million de jetons</a></p>
         <h1>Une seule commande fait d'un DGX Spark un serveur d'IA privé</h1>
         <p class="lead">{text.sentence}</p>
         <p class="privacy">{text.privacy}</p>
@@ -129,7 +130,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={SITE.repo}>Ouvrir le dépôt sur GitHub</a>
-          <a class="btn btn-ghost" href="#lanes">Voir les dix-sept lanes</a>
+          <a class="btn btn-ghost" href="#lanes">Voir les dix-huit lanes</a>
         </div>
       </div>
       <figure class="phone" data-tour>
@@ -144,10 +145,10 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="section" id="lanes" aria-labelledby="lanes-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="lanes-h">Dix-sept lanes, une machine</h2>
+        <h2 id="lanes-h">Dix-huit lanes, une machine</h2>
         <p>
-          Une recette démarre un modèle. Ce dépôt installe dix-sept lanes, chacune un modèle prêt à servir, épinglées et
-          mesurées. Quinze se relaient dans le même pool de 128&nbsp;Go&nbsp;: chargez-en une depuis le cockpit, elle
+          Une recette démarre un modèle. Ce dépôt installe dix-huit lanes, chacune un modèle prêt à servir, épinglées et
+          mesurées. Seize se relaient dans le même pool de 128&nbsp;Go&nbsp;: chargez-en une depuis le cockpit, elle
           sert pendant que les autres attendent sur disque. Deux, pour les embeddings, tournent sur le CPU à côté de celle
           qui sert.
         </p>
@@ -190,7 +191,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
         </p>
       </div>
       <div class="section-head">
-        <h2 id="why-h">Ce qui permet à dix-sept lanes de vivre sur une seule machine</h2>
+        <h2 id="why-h">Ce qui permet à dix-huit lanes de vivre sur une seule machine</h2>
       </div>
       <div class="reasons">
         <div>
@@ -303,7 +304,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
           <li><a href={`/fr/guides/${g.slug}/`}><span class="g-title">{g.h1}</span><span class="muted">{g.description}</span></a></li>
         ))}
       </ul>
-      <p style="margin-top:22px"><a href="/fr/guides/">Tous les guides</a> et <a href="/fr/models/">les dix-sept modèles</a>.</p>
+      <p style="margin-top:22px"><a href="/fr/guides/">Tous les guides</a> et <a href="/fr/models/">les dix-huit modèles</a>.</p>
     </div>
   </section>
 

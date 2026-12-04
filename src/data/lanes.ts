@@ -27,6 +27,28 @@ export type Lane = {
 
 export const lanes: Lane[] = [
   {
+    id: 'qwen4-35b', slug: 'qwen4-35b-a3b', name: 'Qwen4 35B-A3B', maker: 'Qwen', logo: '/img/logos/qwen.svg', hue: '#6d5dfc',
+    kind: "Claude Opus 4.8's level on agent benchmarks, a window of a million tokens",
+    about:
+      "Qwen's Qwen4-35B-A3B (Apache-2.0, released on 2026-12-04), a mixture of experts of 35B parameters with 3B active per " +
+      'token beside a 20B n-gram embedding table, text, images and video in, served by SGLang from the image its cookbook ' +
+      "gives Qwen4, in RadixArk's NVFP4 build with RadixArk's DFlash2 draft, its KV cache in FP8 holding the whole window of " +
+      '1,048,576 tokens.',
+    value: '118', unit: 'tok/s', what: "one stream, median of code and reasoning (bench.sh, eight runs), the lane's unit, 2026-12-04, GPU clock free",
+    facts: [
+      'By kind of text, medians of four runs: 127.2 tok/s on reasoning, 106.5 on code, 136.7 on math at temperature 0.6, 50.5 on free prose, 2026-12-04, GPU clock free',
+      '64.1, 132.1, 182.4 and 220.1 tok/s in all at 1, 4, 8 and 16 requests (1,024 tokens in, 512 out), the same day',
+      'Ready 219 s after its start once its kernels are built, with a KV cache of 1,309,760 tokens and 41 requests at a time, the same day',
+      'A prompt of 100,000 tokens prefilled in 24.3 s, and a needle found at 900,000 tokens, 2026-12-04',
+      "On Artificial Analysis's agent benchmarks: 21.2% on Terminal-Bench 4.1 against 21.7% for Claude Opus 4.8, 57.9% on AutomationBench-AA against 45.6%, an Elo of 1485 on AA-Briefcase against 1320, read on 2026-12-04",
+      'GSM8K 0.976 on 250 questions, 2026-12-04',
+    ],
+    build: "RadixArk's NVFP4 checkpoint with RadixArk's DFlash2 draft, on SGLang's qwen4 image, pinned by digest",
+    fits64: 'No: a 64 GB DGX Spark leaves it out, its memory was measured on a 128 GB box only.',
+    load: { cockpit: 'about 9 to 10 min the first time, 219 s once its kernels are built, after a first Load that fetches 64 GB with its image', prepare: 'qwen4-35b', target: 'qwen4-35b' },
+    receipt: { method: "the lane's unit as v1.62.0 installs it, loaded as the cockpit loads it, 2026-12-04, GPU clock free, and Artificial Analysis's model pages, read the same day", source: 'docs/qwen4-35b-lane.md', href: gh('docs/qwen4-35b-lane.md') },
+  },
+  {
     id: '27b', slug: 'qwen3-8-27b', name: 'Qwen3.8 27B', maker: 'Qwen', logo: '/img/logos/qwen.svg', hue: '#8c6cff',
     kind: 'Text and code, a 1M-token window',
     about: "Qwen's 27B in NVFP4 (RadixArk's build), served by SGLang 0.5.22 with a DFlash2 drafter, with a window of a million tokens.",

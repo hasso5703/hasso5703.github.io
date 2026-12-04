@@ -11,8 +11,8 @@ export const SITE = {
     '(ASUS, Dell, HP, Lenovo, MSI, GIGABYTE, Acer), into a private AI server in one command: measured ' +
     'model lanes, OpenAI and Anthropic APIs, and a local cockpit.',
   privacy: 'No prompt, image or video leaves the box.',
-  version: 'v1.60.0',            // the last release
-  versionDate: '2026-12-01',
+  version: 'v1.62.0',            // the last release
+  versionDate: '2026-12-04',
   checkedVersion: 'v1.46.2',     // what the pages and guides with no date of their own were read against, on `updated`
   firstRelease: '2026-08-15',
   updated: '2026-11-10',
