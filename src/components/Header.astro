@@ -6,9 +6,9 @@ const { path, lang = 'en', alternate = true } = Astro.props;
 const t = ui[lang].header;
 const to = (p: string) => localePath(p, lang);
 const here = (p: string) => (path === to(p) ? 'page' : undefined);
-// The switcher links to the same page in each language; a page that exists in one language only (the 404) offers
-// the other language's home.
-const langHref = (l: Lang) => (l === lang ? path : localePath(alternate ? path : '/', l));
+// The switcher links to the same page in each language; a page that exists in one language only (the 404, served at
+// whatever address was not found) offers each language's home, its own language's included.
+const langHref = (l: Lang) => localePath(alternate ? path : '/', l);
 ---
 <header class="site-head">
   <div class="wrap">
