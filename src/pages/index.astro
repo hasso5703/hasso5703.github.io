@@ -14,7 +14,7 @@ const guides = Object.values(import.meta.glob<{ frontmatter: Fm }>('./guides/*.m
 const title = 'Alzeo: one command, a private AI server on DGX Spark';
 const description =
   'Open-source installer for the DGX Spark and every GB10 machine: Qwen4-35B-A3B at 118 tok/s with a 1M context, ' +
-  'seventeen more measured models, OpenAI and Anthropic APIs.';
+  'eighteen more measured models, OpenAI and Anthropic APIs.';
 
 const faq = [
   {
@@ -120,7 +120,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={SITE.repo}>Open the repo on GitHub</a>
-          <a class="btn btn-ghost" href="#lanes">See the eighteen lanes</a>
+          <a class="btn btn-ghost" href="#lanes">See the nineteen lanes</a>
         </div>
       </div>
       <Tour />
@@ -130,11 +130,12 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="section" id="lanes" aria-labelledby="lanes-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="lanes-h">Eighteen lanes, one box</h2>
+        <h2 id="lanes-h">Nineteen lanes, one box</h2>
         <p>
-          A recipe starts one model. This repo installs eighteen, pinned and measured. Sixteen take turns in the same
-          128 GB pool: load one from the cockpit, and it serves while the others wait on disk. Two, for embeddings, run on
-          the CPU beside whichever serves.
+          A recipe starts one model. This repo installs nineteen lanes, nineteen models pinned and measured, each with its
+          page here. Sixteen take turns in the same 128 GB pool: load one from the cockpit, and it serves while the others
+          wait on disk. Two, for embeddings, run on the CPU beside whichever serves, and OvisOCR3 reads documents on the GPU
+          beside it when the box holds both. The speech lane, on the CPU, comes with them.
         </p>
       </div>
       <LanePool />
@@ -165,7 +166,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="section" aria-labelledby="why-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="why-h">What lets eighteen lanes live on one box</h2>
+        <h2 id="why-h">What lets nineteen lanes live on one box</h2>
       </div>
       <div class="trap">
         <h3>The GB10 unified-memory trap</h3>
@@ -286,7 +287,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
           <li><a href={`/guides/${g.slug}/`}><span class="g-title">{g.h1}</span><span class="muted">{g.description}</span></a></li>
         ))}
       </ul>
-      <p style="margin-top:22px"><a href="/guides/">All guides</a> and <a href="/models/">all eighteen models</a>.</p>
+      <p style="margin-top:22px"><a href="/guides/">All guides</a> and <a href="/models/">all nineteen lanes</a>.</p>
     </div>
   </section>
 

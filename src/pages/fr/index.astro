@@ -22,7 +22,7 @@ const guides = getGuides(lang);
 const title = "Alzeo : une seule commande, un serveur d'IA privé sur DGX Spark";
 const description =
   'Installeur open source pour le DGX Spark et toutes les machines GB10 : Qwen4-35B-A3B à 118 tok/s avec un ' +
-  'contexte de 1M, dix-sept autres modèles mesurés, les API OpenAI et Anthropic.';
+  'contexte de 1M, dix-huit autres modèles mesurés, les API OpenAI et Anthropic.';
 
 const faq = [
   {
@@ -134,7 +134,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={SITE.repo}>Ouvrir le dépôt sur GitHub</a>
-          <a class="btn btn-ghost" href="#lanes">Voir les dix-huit lanes</a>
+          <a class="btn btn-ghost" href="#lanes">Voir les dix-neuf lanes</a>
         </div>
       </div>
       <Tour lang="fr" />
@@ -144,12 +144,13 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="section" id="lanes" aria-labelledby="lanes-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="lanes-h">Dix-huit lanes, une machine</h2>
+        <h2 id="lanes-h">Dix-neuf lanes, une machine</h2>
         <p>
-          Une recette démarre un modèle. Ce dépôt installe dix-huit lanes, chacune un modèle prêt à servir, épinglées et
-          mesurées. Seize se relaient dans le même pool de 128&nbsp;Go&nbsp;: chargez-en une depuis le cockpit, elle
-          sert pendant que les autres attendent sur disque. Deux, pour les embeddings, tournent sur le CPU à côté de celle
-          qui sert.
+          Une recette démarre un modèle. Ce dépôt installe dix-neuf lanes, dix-neuf modèles prêts à servir, épinglés et
+          mesurés, chacun avec sa page ici. Seize se relaient dans le même pool de 128&nbsp;Go&nbsp;: chargez-en une depuis
+          le cockpit, elle sert pendant que les autres attendent sur disque. Deux, pour les embeddings, tournent sur le CPU à
+          côté de celle qui sert, et OvisOCR3 lit des documents sur le GPU à côté d'elle quand la machine tient les deux. La
+          lane de la voix, sur le CPU, vient avec elles.
         </p>
       </div>
       <LanePool lang={lang} />
@@ -181,7 +182,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="section" aria-labelledby="why-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="why-h">Ce qui permet à dix-huit lanes de vivre sur une seule machine</h2>
+        <h2 id="why-h">Ce qui permet à dix-neuf lanes de vivre sur une seule machine</h2>
       </div>
       <div class="trap">
         <h3>Le piège de la mémoire unifiée du GB10</h3>
@@ -303,7 +304,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
           <li><a href={`/fr/guides/${g.slug}/`}><span class="g-title">{g.h1}</span><span class="muted">{g.description}</span></a></li>
         ))}
       </ul>
-      <p style="margin-top:22px"><a href="/fr/guides/">Tous les guides</a> et <a href="/fr/models/">les dix-huit modèles</a>.</p>
+      <p style="margin-top:22px"><a href="/fr/guides/">Tous les guides</a> et <a href="/fr/models/">les dix-neuf lanes</a>.</p>
     </div>
   </section>
 

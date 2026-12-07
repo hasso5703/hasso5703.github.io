@@ -117,11 +117,11 @@ const en = {
   models: {
     title: 'Best models for a DGX Spark, measured: Qwen3.8, Nemotron, Kolibri',
     description:
-      'Eighteen models measured on a DGX Spark: Qwen4-35B-A3B at 118 tok/s with a 1M context, Qwen3.8 27B, a 176B on one box, Nemotron 3.5 ' +
+      'Nineteen models measured on a DGX Spark: Qwen4-35B-A3B at 118 tok/s with a 1M context, Qwen3.8 27B, a 176B on one box, Nemotron 3.5 ' +
       'Bolt at 140 tok/s, image, video.',
     listName: 'Models measured on a DGX Spark',
     crumb: 'Models',
-    h1: 'Eighteen models, measured on a DGX Spark',
+    h1: 'Nineteen models, measured on a DGX Spark',
     lead: (box: string) =>
       `Each one is a lane: pinned, proved before it serves, and loaded with one button. Numbers from ${box}, with their method.`,
     cols: ['Model', 'Measured', 'What it is', '64 GB box'],
@@ -194,14 +194,14 @@ const en = {
       'how much memory the box has, not which brand is on it.',
     tag: (gb: string) => `${gb} GB`,
     calloutLead: '64 GB or 128 GB?',
-    callout: ' A 128 GB box runs all eighteen lanes. A 64 GB box runs Nemotron 3.5 Bolt and Qwen3.8-27B.',
+    callout: ' A 128 GB box runs all nineteen lanes. A 64 GB box runs Nemotron 3.5 Bolt and Qwen3.8-27B.',
     calloutLink: 'See what fits on 64 GB',
   },
   machine: {
     title: (m: Machine) => `Run local AI models on the ${m.titleName ?? m.short}`,
     runOn: (m: Machine) => `${/^(Acer|ASUS|HP|MSI|NVIDIA)/.test(m.name) ? 'an' : 'a'} ${m.name}`,
     description: (m: Machine, has64: boolean) =>
-      `The ${m.short} as a private AI server in one command: Qwen3.8 27B at 74.1 to 77.4 tok/s and sixteen more models on ` +
+      `The ${m.short} as a private AI server in one command: Qwen4 35B-A3B at 118 tok/s and eighteen more lanes on ` +
       `128 GB${has64 ? ', Bolt on 64 GB' : ''}.`,
     headline: (m: Machine) => `Run local AI models on the ${m.name}`,
     crumb: 'Machines',
@@ -331,11 +331,11 @@ const fr: UI = {
   models: {
     title: 'Les meilleurs modèles pour un DGX Spark, mesurés : Qwen3.8, Nemotron, Kolibri',
     description:
-      'Dix-huit modèles mesurés sur un DGX Spark : Qwen4-35B-A3B à 118 tok/s avec un contexte de 1M, Qwen3.8 27B, un 176B ' +
+      'Dix-neuf modèles mesurés sur un DGX Spark : Qwen4-35B-A3B à 118 tok/s avec un contexte de 1M, Qwen3.8 27B, un 176B ' +
       'sur une seule machine, Nemotron 3.5 Bolt à 140 tok/s, image, vidéo.',
     listName: 'Modèles mesurés sur un DGX Spark',
     crumb: 'Modèles',
-    h1: 'Dix-huit modèles, mesurés sur un DGX Spark',
+    h1: 'Dix-neuf modèles, mesurés sur un DGX Spark',
     lead: (box: string) =>
       `Chacun est une lane, un modèle prêt à servir : épinglé, prouvé avant de servir et chargé d'un seul bouton. ` +
       `Chiffres mesurés sur ${box}, avec leur méthode.`,
@@ -410,7 +410,7 @@ const fr: UI = {
     tag: (gb: string) => `${gb} Go`,
     calloutLead: '64 Go ou 128 Go ?',
     callout:
-      ' Une machine de 128 Go fait tourner les dix-huit lanes, des modèles prêts à servir. Une machine de 64 Go fait ' +
+      ' Une machine de 128 Go fait tourner les dix-neuf lanes, des modèles prêts à servir. Une machine de 64 Go fait ' +
       'tourner Nemotron 3.5 Bolt et Qwen3.8-27B.',
     calloutLink: 'Voir ce qui tient sur 64 Go',
   },
@@ -419,8 +419,8 @@ const fr: UI = {
       `Faire tourner des modèles d'IA locaux sur ${le(m.titleName ?? m.short)}${m.titleName ?? m.short}`,
     runOn: (m: Machine) => `un ${m.name}`,
     description: (m: Machine, has64: boolean) =>
-      `${Le(m.short)}${m.short} en serveur d'IA privé, en une seule commande : Qwen3.8 27B entre 74,1 et ` +
-      `77,4 tok/s et seize autres modèles sur 128 Go${has64 ? ', Bolt sur 64 Go' : ''}.`,
+      `${Le(m.short)}${m.short} en serveur d'IA privé, en une seule commande : Qwen4 35B-A3B à 118 tok/s et dix-huit ` +
+      `autres lanes sur 128 Go${has64 ? ', Bolt sur 64 Go' : ''}.`,
     headline: (m: Machine) => `Faire tourner des modèles d'IA locaux sur ${le(m.name)}${m.name}`,
     crumb: 'Machines',
     h1: (m: Machine) => `L'IA locale sur ${le(m.name)}${m.name}`,
