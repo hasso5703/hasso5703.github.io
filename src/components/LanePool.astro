@@ -29,9 +29,9 @@ const first = lanes[0];
     ))}
   </div>
 
-  <div class="lane-view" id="lane-panel" role="tabpanel" aria-labelledby={`tab-${first.id}`} style={`--hue:${first.hue}`} aria-live="polite">
+  <div class="lane-view" id="lane-panel" role="tabpanel" aria-labelledby={`tab-${first.id}`} style={`--hue:${first.hue}`} tabindex="0">
     <div class="pool">
-      <div class="poolbar" aria-hidden="true"><span class="fill filling"></span><span class="label" data-f="barname">{first.name}</span></div>
+      <div class="poolbar" aria-hidden="true"><span class="fill filling"></span></div>
       <p class="pool-caption">{t.pool.before}<b data-f="name">{first.name}</b>{t.pool.after}</p>
     </div>
     <p class="metric"><span class:list={['v', first.value.length > 7 && 'long']} data-f="value">{first.value}</span><span class="u" data-f="unit">{first.unit}</span></p>
@@ -73,7 +73,6 @@ const first = lanes[0];
       panel.style.setProperty('--hue', lane.hue);
       panel.setAttribute('aria-labelledby', `tab-${lane.id}`);
       f('name').textContent = lane.name;
-      f('barname').textContent = lane.name;
       const v = f('value');
       v.textContent = lane.value;
       v.classList.toggle('long', lane.value.length > 7);
