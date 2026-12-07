@@ -52,12 +52,15 @@ const jsonld = [
   },
 ];
 const others = lanes.filter((o) => o.id !== l.id);
+// The heading's hyphenated words (35B-A3B, Flash-Next) do not break at their hyphen unless the line is narrower than
+// the word: CSS keeps them whole (.nobr), so the heading keeps its plain hyphens for find and copy. Odd items are those words.
+const h1 = t.headline(l.name).split(/(\S*\w-\w\S*)/);
 ---
 <Base title={title} description={description} path={path} jsonld={jsonld} type="article" lang={lang}>
   <div class="wrap">
     <header class="page-head">
       <Crumbs lang={lang} items={[{ label: SITE.name, href: to('/') }, { label: t.crumb, href: to('/models/') }, { label: l.name }]} />
-      <h1>{t.headline(l.name.replace(/(\w)-(\w)/g, '$1\u2011$2'))}</h1>
+      <h1>{h1.map((w, i) => (i % 2 ? <span class="nobr">{w}</span> : w))}</h1>
       <p class="lead">{t.lead(l.kind, l.maker, l.build[0].toUpperCase() + l.build.slice(1))}</p>
     </header>
     <div class="prose">
