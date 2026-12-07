@@ -7,12 +7,12 @@ description: "Ollama, les playbooks NVIDIA, un moteur à régler ou un installeu
 h1: "Comment faire tourner un LLM local sur un DGX Spark"
 published: "2026-10-26"
 rank: 1
-answer: "Quatre façons, de la plus rapide à mettre en route à la plus rapide à l'usage : Ollama, les playbooks de NVIDIA, un moteur que vous réglez vous-même, ou un installeur qui l'épingle et le règle pour vous. La vitesse dépend moins du moteur que de la quantification, du modèle brouillon et des réglages mémoire : sans décodage spéculatif, un 32B dense lit tous ses poids à chaque jeton (le tableau d'Ollama lui-même : 9,411 tok/s pour qwen3 32B), alors que ce projet mesure Qwen3.8 27B entre <strong>65,2 et 68,5 tok/s</strong> avec NVFP4 et un modèle brouillon DFlash2."
+answer: "Quatre façons, de la plus rapide à mettre en route à la plus rapide à l'usage : Ollama, les playbooks de NVIDIA, un moteur que vous réglez vous-même, ou un installeur qui l'épingle et le règle pour vous. La vitesse dépend moins du moteur que de la quantification, du modèle brouillon et des réglages mémoire : sans décodage spéculatif, un 32B dense lit tous ses poids à chaque jeton (le tableau d'Ollama lui-même : 9,411 tok/s pour qwen3 32B), alors que ce projet mesure Qwen3.8 27B entre <strong>74,1 et 77,4 tok/s</strong> avec NVFP4 et un modèle brouillon DFlash2, horloge GPU plafonnée à 2 000 MHz."
 faq:
   - q: "Quelle est la façon la plus simple de faire tourner un LLM sur un DGX Spark ?"
     a: "Ollama : une installation, un modèle appelé par son nom, et les playbooks de NVIDIA s'en servent pour Open WebUI et pour un agent de code. Dans le test d'un possesseur, avec le même banc de mesure pour chaque moteur, il était plus lent que vLLM en requête seule sur trois modèles sur quatre, et à 8 requêtes simultanées son débit total restait à peu près à son chiffre sur un seul flux."
   - q: "Un DGX Spark est-il assez rapide pour des LLM locaux ?"
-    a: "Cela dépend de la configuration plus que de la puce. Un modèle dense en 4 bits sans décodage spéculatif est limité par la bande passante mémoire (9,411 tok/s pour qwen3 32B dans le tableau d'Ollama). Avec NVFP4 et un modèle brouillon, ce projet mesure Qwen3.8 27B entre 65,2 et 68,5 tok/s (médiane gloutonne), et les mélanges d'experts vont plus loin : Nemotron 3.5 Bolt à 140 tok/s en réécriture de code."
+    a: "Cela dépend de la configuration plus que de la puce. Un modèle dense en 4 bits sans décodage spéculatif est limité par la bande passante mémoire (9,411 tok/s pour qwen3 32B dans le tableau d'Ollama). Avec NVFP4 et un modèle brouillon, ce projet mesure Qwen3.8 27B entre 74,1 et 77,4 tok/s (médiane gloutonne, horloge GPU plafonnée à 2 000 MHz), et les mélanges d'experts vont plus loin : Nemotron 3.5 Bolt à 140 tok/s en réécriture de code."
   - q: "Quel moteur est le plus rapide sur un DGX Spark ?"
     a: "Aucun sur toutes les tâches. Sur le même Qwen3.8-27B, SGLang avec un modèle brouillon par blocs menait sur le code, et de simples têtes MTP tenaient mieux sur la prose libre. Ce que vous générez et le modèle brouillon comptent plus que le moteur."
   - q: "Un DGX Spark peut-il faire tourner plusieurs modèles à la fois ?"
@@ -54,7 +54,7 @@ related:
 
 Sur un GB10, le décodage d'un seul flux est limité par la bande passante mémoire : la puce annonce 273 Go/s, environ 225 Go/s sont mesurables, et chaque étape de décodage d'un modèle dense lit tous ses poids. Deux leviers font bouger le résultat : les octets que lit chaque étape (la quantification) et les jetons que chaque étape accepte (le décodage spéculatif, où un modèle brouillon propose des jetons que le modèle vérifie, si bien que la sortie ne change pas).
 
-Voilà pourquoi la même machine donne des chiffres si différents. [Le tableau Spark d'Ollama lui-même](https://ollama.com/blog/nvidia-spark-performance) donne le qwen3 32B dense à 9,411 tok/s en q4_K_M, contre 58,27 pour le mélange d'experts gpt-oss 20B. Avec des poids NVFP4 et un modèle brouillon DFlash2 calibré, ce projet mesure Qwen3.8 27B à une médiane gloutonne de 65,2 à 68,5 tok/s sur `./bench.sh` (deux passages, 2026-11-05).
+Voilà pourquoi la même machine donne des chiffres si différents. [Le tableau Spark d'Ollama lui-même](https://ollama.com/blog/nvidia-spark-performance) donne le qwen3 32B dense à 9,411 tok/s en q4_K_M, contre 58,27 pour le mélange d'experts gpt-oss 20B. Avec des poids NVFP4 et un modèle brouillon DFlash2 calibré, ce projet mesure Qwen3.8 27B à une médiane gloutonne de 74,1 à 77,4 tok/s sur `./bench.sh` (deux passages, 2026-12-02, sur SGLang 1.0.0, horloge GPU plafonnée à 2 000 MHz).
 
 ## Comment les moteurs se comparent-ils sur le même modèle ?
 
@@ -72,7 +72,7 @@ Il installe dix-huit lanes, chacune épinglée (les images de moteur par leur em
 
 | Lane | Mesuré |
 |---|---|
-| Qwen3.8 27B NVFP4 · RadixArk, avec un modèle brouillon DFlash2, sur SGLang 0.5.22 | 65,2 à 68,5 tok/s, médiane gloutonne sur deux passages, une requête, avec une fenêtre de 1M de jetons |
+| Qwen3.8 27B NVFP4 · RadixArk, avec un modèle brouillon DFlash2, sur SGLang 1.0.0 | 74,1 à 77,4 tok/s, médiane gloutonne sur deux passages, une requête, horloge GPU plafonnée à 2 000 MHz, avec une fenêtre de 1M de jetons |
 | Nemotron 3.5 Bolt, avec son modèle brouillon, sur vLLM | 140 tok/s en réécriture de code, une requête, raisonnement désactivé |
 | Qwen3.8 Flash-Next (176B), sur SGLang nightly 53295c6 | 47,9 tok/s sur du code, avec FLASH_TIER=context |
 

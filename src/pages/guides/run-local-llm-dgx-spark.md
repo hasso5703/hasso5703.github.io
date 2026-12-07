@@ -6,12 +6,12 @@ description: "Ollama, NVIDIA's playbooks, an engine you tune or a one-command in
 h1: "How to run a local LLM on a DGX Spark"
 published: "2026-10-26"
 rank: 1
-answer: "Four ways, from the quickest to start to the fastest to run: Ollama, NVIDIA's playbooks, an engine you tune yourself, or an installer that pins and tunes it for you. The speed depends less on the engine than on the quantization, the drafter and the memory settings: without speculative decoding a dense 32B reads all its weights at every token (Ollama's own table: 9.411 tok/s for qwen3 32B), while this project measures Qwen3.8 27B at <strong>65.2 to 68.5 tok/s</strong> with NVFP4 and a DFlash2 drafter."
+answer: "Four ways, from the quickest to start to the fastest to run: Ollama, NVIDIA's playbooks, an engine you tune yourself, or an installer that pins and tunes it for you. The speed depends less on the engine than on the quantization, the drafter and the memory settings: without speculative decoding a dense 32B reads all its weights at every token (Ollama's own table: 9.411 tok/s for qwen3 32B), while this project measures Qwen3.8 27B at <strong>74.1 to 77.4 tok/s</strong> with NVFP4 and a DFlash2 drafter, the GPU clock capped at 2,000 MHz."
 faq:
   - q: "What is the easiest way to run an LLM on a DGX Spark?"
     a: "Ollama: one install and a model by name, and NVIDIA's playbooks use it for Open WebUI and a coding agent. In one owner's same-harness test it was slower than vLLM alone on three models of four, and at 8 concurrent requests its total stayed at about its single-stream figure."
   - q: "Is a DGX Spark fast enough for local LLMs?"
-    a: "It depends on the setup more than on the chip. A dense model at 4 bits without speculative decoding is bound by memory bandwidth (9.411 tok/s for qwen3 32B in Ollama's table). With NVFP4 and a drafter, this project measures Qwen3.8 27B at 65.2 to 68.5 tok/s (greedy median), and mixtures of experts go further: Nemotron 3.5 Bolt at 140 tok/s rewriting code."
+    a: "It depends on the setup more than on the chip. A dense model at 4 bits without speculative decoding is bound by memory bandwidth (9.411 tok/s for qwen3 32B in Ollama's table). With NVFP4 and a drafter, this project measures Qwen3.8 27B at 74.1 to 77.4 tok/s (greedy median, the GPU clock capped at 2,000 MHz), and mixtures of experts go further: Nemotron 3.5 Bolt at 140 tok/s rewriting code."
   - q: "Which engine is fastest on a DGX Spark?"
     a: "None on every job. On the same Qwen3.8-27B, SGLang with a block drafter led on code, and plain MTP heads held up better on free prose. What you generate and the drafter matter more than the engine."
   - q: "Can a DGX Spark run several models at once?"
@@ -53,7 +53,7 @@ related:
 
 Single-stream decode on a GB10 is bound by memory bandwidth: the chip advertises 273 GB/s, about 225 GB/s is measurable, and each decode step of a dense model reads all its weights. Two levers move the result: the bytes each step reads (the quantization) and the tokens each step accepts (speculative decoding, where a drafter proposes tokens and the model verifies them, so the output does not change).
 
-That is why the same box gives such different numbers. [Ollama's own Spark table](https://ollama.com/blog/nvidia-spark-performance) lists the dense qwen3 32B at 9.411 tok/s at q4_K_M, against 58.27 for the mixture of experts gpt-oss 20B. With NVFP4 weights and a calibrated DFlash2 drafter, this project measures Qwen3.8 27B at a 65.2 to 68.5 tok/s greedy median on `./bench.sh` (two runs, 2026-11-05).
+That is why the same box gives such different numbers. [Ollama's own Spark table](https://ollama.com/blog/nvidia-spark-performance) lists the dense qwen3 32B at 9.411 tok/s at q4_K_M, against 58.27 for the mixture of experts gpt-oss 20B. With NVFP4 weights and a calibrated DFlash2 drafter, this project measures Qwen3.8 27B at a 74.1 to 77.4 tok/s greedy median on `./bench.sh` (two runs, 2026-12-02, on SGLang 1.0.0, the GPU clock capped at 2,000 MHz).
 
 ## How do the engines compare on the same model?
 
@@ -71,7 +71,7 @@ It installs eighteen lanes, each pinned (engine images by digest, checkpoints by
 
 | Lane | Measured |
 |---|---|
-| Qwen3.8 27B NVFP4 · RadixArk, with a DFlash2 drafter, on SGLang 0.5.22 | 65.2 to 68.5 tok/s, greedy median in two runs, one request, with a 1M-token window |
+| Qwen3.8 27B NVFP4 · RadixArk, with a DFlash2 drafter, on SGLang 1.0.0 | 74.1 to 77.4 tok/s, greedy median in two runs, one request, the GPU clock capped at 2,000 MHz, with a 1M-token window |
 | Nemotron 3.5 Bolt, with its drafter, on vLLM | 140 tok/s, rewriting code, one request, reasoning off |
 | Qwen3.8 Flash-Next (176B), on SGLang nightly 53295c6 | 47.9 tok/s on code, with FLASH_TIER=context |
 

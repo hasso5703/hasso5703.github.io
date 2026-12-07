@@ -65,7 +65,7 @@ Non. Ses mesures portent sur SGLang, vLLM et llama.cpp, sur une seule machine de
 
 Sur cette puce, le décodage d'un seul flux est limité par la bande passante mémoire : le GB10 annonce 273 Go/s, environ 225 Go/s sont mesurables, et chaque étape de décodage d'un modèle dense lit tous ses poids. [Le tableau Spark d'Ollama lui-même](https://ollama.com/blog/nvidia-spark-performance) montre le phénomène : qwen3 32B en q4_K_M décode à 9,411 tok/s, alors que les mélanges d'experts gpt-oss 20B et 120B, en MXFP4, atteignent 58,27 et 41,14, mesurés avec Ollama v0.12.6 sur le firmware 580.95.05 en octobre 2025.
 
-Un moyen de dépasser cette limite sur un modèle dense est le décodage spéculatif : un modèle brouillon propose plusieurs jetons et le modèle les vérifie en une seule étape, si bien qu'une lecture des poids donne plus d'un jeton. C'est ainsi que la lane Qwen3.8 27B de ce projet, un modèle dense prêt à servir, atteint une médiane gloutonne de 65,2 à 68,5 tok/s sur ses sondes `./bench.sh`. Comparez aussi ce qui est comparable : sur la machine de référence, la prose libre tournait plus lentement que le code avec chaque moteur et chaque modèle brouillon essayés, environ 2 fois plus lentement avec un modèle brouillon par blocs.
+Un moyen de dépasser cette limite sur un modèle dense est le décodage spéculatif : un modèle brouillon propose plusieurs jetons et le modèle les vérifie en une seule étape, si bien qu'une lecture des poids donne plus d'un jeton. C'est ainsi que la lane Qwen3.8 27B de ce projet, un modèle dense prêt à servir, atteint une médiane gloutonne de 74,1 à 77,4 tok/s sur ses sondes `./bench.sh`, horloge GPU plafonnée à 2 000 MHz. Comparez aussi ce qui est comparable : sur la machine de référence, la prose libre tournait plus lentement que le code avec chaque moteur et chaque modèle brouillon essayés, environ 2 fois plus lentement avec un modèle brouillon par blocs.
 
 ## Que vérifier en premier ?
 
@@ -97,7 +97,7 @@ Aucun des chiffres ci-dessus ne vient de ce projet. Il a mesuré llama.cpp, qui 
 | Raisonnement (FR) | 27,5 | 41 à 44 |
 | Prose libre EN / FR / DE | 17,7 / 18,2 / 18,0 | 22 / 20 / 17 |
 
-Ses lanes sur la machine de référence comprennent Qwen3.8 27B sur SGLang 0.5.22, à une médiane gloutonne de 65,2 à 68,5 tok/s et à 80,6 tok/s au total à 4 requêtes sur des prompts de 8 192 jetons, Nemotron 3.5 Bolt sur vLLM, à 140 tok/s en réécriture de code et à 201,2 tok/s au total sur 16 flux, et Kolibri-1 sur vLLM, à 48,0 tok/s avec un flux et à 202,0 avec 16. Ce sont d'autres modèles que ceux des possesseurs : ils montrent ce que livre chaque lane, pas ce que ferait Ollama avec les mêmes modèles.
+Ses lanes sur la machine de référence comprennent Qwen3.8 27B sur SGLang 1.0.0, à une médiane gloutonne de 74,1 à 77,4 tok/s et à 120,2 tok/s au total à 4 requêtes sur des prompts de 1 024 jetons (horloge GPU plafonnée à 2 000 MHz), Nemotron 3.5 Bolt sur vLLM, à 140 tok/s en réécriture de code et à 201,2 tok/s au total sur 16 flux, et Kolibri-1 sur vLLM, à 48,0 tok/s avec un flux et à 202,0 avec 16. Ce sont d'autres modèles que ceux des possesseurs : ils montrent ce que livre chaque lane, pas ce que ferait Ollama avec les mêmes modèles.
 
 ## Faut-il quitter Ollama ?
 

@@ -43,19 +43,19 @@ const fr: Record<string, Text> = {
   'qwen3-8-27b': {
     kind: 'Texte et code, une fenêtre de 1M de jetons',
     about:
-      'Le 27B de Qwen en NVFP4 (la version de RadixArk), servi par SGLang 0.5.22 avec un modèle brouillon DFlash2, et ' +
+      'Le 27B de Qwen en NVFP4 (la version de RadixArk), servi par SGLang 1.0.0 avec un modèle brouillon DFlash2, et ' +
       "une fenêtre d'un million de jetons.",
-    what: 'médiane gloutonne sur deux passages, une requête (2026-11-05)',
+    what: 'médiane gloutonne sur deux passages, une requête, horloge GPU plafonnée à 2 000 MHz (2026-12-02)',
     facts: [
-      '44,0 tok/s pour une requête seule et 80,6 au total à 4 requêtes, sur des prompts de 8 192 jetons',
+      '120,2 tok/s au total à 4 requêtes et 155,6 à 8 sur des prompts de 1 024 jetons, le même jour',
       "Une fenêtre d'un million de jetons",
-      'GSM8K 99,2 % sur 250 problèmes',
+      'GSM8K 99,2 % sur 250 problèmes, sur SGLang 1.0.0 (2026-12-02)',
     ],
-    build: 'NVFP4 (RadixArk) avec un modèle brouillon DFlash2, sur SGLang 0.5.22',
+    build: 'NVFP4 (RadixArk) avec un modèle brouillon DFlash2, sur SGLang 1.0.0',
     fits64:
       'Oui, sans la fenêtre de 1M : deux requêtes à la fois, 59 625 jetons de KV (un prompt de 54 855 jetons au ' +
       'plus), 67,2 tok/s en médiane gloutonne, mesurés avec un budget de 64 Go sur la machine de référence.',
-    method: './bench.sh et le benchmark officiel de SGLang, 2026-11-05 (v1.44.0)',
+    method: './bench.sh, deux passages, et 4 et 8 requêtes de 1 024 jetons en entrée et 512 en sortie, sur la lane que sert la v1.61.0, 2026-12-02, horloge GPU plafonnée à 2 000 MHz',
   },
   'qwen3-8-flash-next-176b': {
     kind: "Un mélange d'experts de 176B sur une seule machine",
@@ -246,7 +246,7 @@ const fr: Record<string, Text> = {
       "opencode n'a réussi qu'une fois sur cinq le 2026-11-19\u00a0: le modèle demande à lire un fichier à un chemin absolu inventé, hors du dossier de travail d'opencode, ce qu'opencode refuse",
       "Licence LFM Open License v1.0\u00a0: pas d'usage commercial pour une entité juridique dont le chiffre d'affaires annuel atteint 10\u00a0millions de dollars US ou plus",
     ],
-    build: "Le checkpoint FP8 de Liquid AI avec son brouillon DSpark, sur SGLang 0.5.22 dans l'image de la lane 27B",
+    build: "Le checkpoint FP8 de Liquid AI avec son brouillon DSpark, sur SGLang 1.0.0 dans l'image de la lane 27B depuis la v1.61.0 (ses chiffres ici ont été mesurés sur la 0.5.22)",
     fits64:
       "Non\u00a0: une machine de 64\u00a0Go ne l'installe pas. Son essai a laissé 24\u00a0Gio disponibles au plus bas sur une " +
       "machine de 128\u00a0Go, et aucune mesure n'a été faite sur une machine de 64\u00a0Go.",

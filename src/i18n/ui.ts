@@ -196,7 +196,7 @@ const en = {
     title: (m: Machine) => `Run local AI models on the ${m.titleName ?? m.short}`,
     runOn: (m: Machine) => `${/^(Acer|ASUS|HP|MSI|NVIDIA)/.test(m.name) ? 'an' : 'a'} ${m.name}`,
     description: (m: Machine, has64: boolean) =>
-      `The ${m.short} as a private AI server in one command: Qwen3.8 27B at 65.2 to 68.5 tok/s and sixteen more models on ` +
+      `The ${m.short} as a private AI server in one command: Qwen3.8 27B at 74.1 to 77.4 tok/s and sixteen more models on ` +
       `128 GB${has64 ? ', Bolt on 64 GB' : ''}.`,
     headline: (m: Machine) => `Run local AI models on the ${m.name}`,
     crumb: 'Machines',
@@ -410,8 +410,8 @@ const fr: UI = {
       `Faire tourner des modèles d'IA locaux sur ${le(m.titleName ?? m.short)}${m.titleName ?? m.short}`,
     runOn: (m: Machine) => `un ${m.name}`,
     description: (m: Machine, has64: boolean) =>
-      `${Le(m.short)}${m.short} en serveur d'IA privé, en une seule commande : Qwen3.8 27B entre 65,2 et ` +
-      `68,5 tok/s et seize autres modèles sur 128 Go${has64 ? ', Bolt sur 64 Go' : ''}.`,
+      `${Le(m.short)}${m.short} en serveur d'IA privé, en une seule commande : Qwen3.8 27B entre 74,1 et ` +
+      `77,4 tok/s et seize autres modèles sur 128 Go${has64 ? ', Bolt sur 64 Go' : ''}.`,
     headline: (m: Machine) => `Faire tourner des modèles d'IA locaux sur ${le(m.name)}${m.name}`,
     crumb: 'Machines',
     h1: (m: Machine) => `L'IA locale sur ${le(m.name)}${m.name}`,
