@@ -6,12 +6,12 @@ description: "A new 128 GB DGX Spark serves Qwen4 35B-A3B at its whole 1,048,576
 h1: "Can a DGX Spark run a 1M-token context?"
 published: "2026-10-26"
 updated: "2026-12-07"
-answer: "Yes, on a 128 GB box. Since v1.63.0 a new box serves Qwen4 35B-A3B at its <strong>whole window of 1,048,576 tokens</strong>, with a KV cache of 1,309,760 tokens. The 27B, a Load away, serves a <strong>1,010,000-token window</strong> (YaRN, its default since v1.12.1), and the Nemotron 3.5 Super VL and Ornith 1.5 122B lanes serve <strong>1,048,576</strong> tokens. On the 27B the KV pool decided at boot is the real limit, <strong>832,993 to 922,094 tokens</strong> over sixteen boots, and the installer fits the client limits to the pool your boot got."
+answer: "Yes, on a 128 GB box. Since v1.63.0 a new box serves Qwen4 35B-A3B at its <strong>whole window of 1,048,576 tokens</strong>, with a KV cache of 1,309,760 tokens. The 27B, a Load away, serves a <strong>1,010,000-token window</strong> (YaRN, its default since v1.12.1), and the Nemotron 3.5 Super VL and Ornith 1.5 122B lanes serve <strong>1,048,576</strong> tokens. On the 27B, SGLang 1.0.0 (since v1.61.0) gave a KV pool of <strong>1,102,114 tokens</strong> on the reference box, above its window, where SGLang 0.5.22 gave 832,993 to 922,094 over sixteen boots; the installer fits the client limits to the pool your boot got."
 faq:
   - q: "Is the 1M context on by default on a DGX Spark?"
     a: "Yes, on a 128 GB box. Since v1.63.0 a new box serves Qwen4 35B-A3B at its whole window of 1,048,576 tokens, and since v1.12.1 the 27B serves a 1,010,000-token window. CONTEXT_MODE=native ./install.sh serves the 27B's 262,144 window instead."
-  - q: "Can one prompt fill the whole 1,010,000-token window on the 27B?"
-    a: "No. The KV pool decided at boot ranged from 832,993 to 922,094 tokens over sixteen boots, and the proxy refuses a prompt past 92% of it. The pool your boot got is the real limit, and the installer fits opencode's limits to it."
+  - q: "On the 27B, is the limit the 1,010,000-token window or the KV pool?"
+    a: "Both, each its own. On SGLang 1.0.0, which the 27B serves since v1.61.0, the KV pool measured 1,102,114 tokens on the reference box (2026-12-02), above the window: one request is bound by the window, and the requests in flight together by the pool. On SGLang 0.5.22 the pool ranged from 832,993 to 922,094 tokens over sixteen boots, under the window, and was the limit. The pool still changes from boot to boot, the proxy refuses a prompt past 92% of it, and the installer fits opencode's limits to the pool your boot got."
   - q: "Does a 64 GB DGX Spark run a 1M context?"
     a: "No. On a 64 GB box the installer refuses CONTEXT_MODE=1m and the lanes with a 1M window (Qwen4 35B-A3B, Nemotron 3.5 Super VL, Ornith 1.5 122B, Inkling 2 Mini), as they need a 128 GB DGX Spark. Its 27B serves without the 1M window, with 59,625 tokens of KV, so one prompt of up to 54,855 tokens."
   - q: "Why does the flash lane stay at 262,144 tokens?"
@@ -51,7 +51,7 @@ These lanes, on a 128 GB box:
 | Lane | Window (tokens) | KV cache measured | How it is served |
 |---|---|---|---|
 | Qwen4 35B-A3B, NVFP4 · RadixArk (what a new box serves, since v1.63.0) | 1,048,576 | 1,309,760 tokens, 2026-12-04 | SGLang, its qwen4 image, the model's whole window, the KV cache in FP8 |
-| Qwen3.8 27B, NVFP4 · RadixArk or abliterated NVFP4 · edp1096 | 1,010,000 | 832,993 to 922,094 tokens over sixteen boots | SGLang, YaRN patched into the configs |
+| Qwen3.8 27B, NVFP4 · RadixArk or abliterated NVFP4 · edp1096 | 1,010,000 | 1,102,114 tokens on SGLang 1.0.0, 2026-12-02 (832,993 to 922,094 over sixteen boots on 0.5.22) | SGLang 1.0.0, YaRN patched into the configs |
 | Nemotron 3.5 Super VL, 120B with 12B active | 1,048,576 | 1,166,215 to 1,382,265 tokens over two boots | vLLM, the model's whole window, 4 requests at a time |
 | Ornith 1.5 122B | 1,048,576 | 1,301,680 tokens, fixed | vLLM, YaRN at factor 4 over its native 262,144 |
 
@@ -63,11 +63,11 @@ The window comes from YaRN static scaling, factor 4.0 over the checkpoint's orig
 
 The keepalive proxy becomes load-bearing. A cold 690K-token prefill can keep the wire silent for tens of minutes, so the proxy sends protocol-correct keepalives every 10 s at SSE event boundaries, closes the upstream when the client leaves, and reports an explicit error only after 3600 s of true silence. Agent clients must use the proxy port (30001 by default). The engine port is for curl and benchmarks.
 
-## Why is the KV pool smaller than the 1M window?
+## Is the KV pool smaller than the 1M window?
 
-The pool is what the 0.76 fraction leaves after the weights, a share the GB10 unified-memory trap keeps in check, and it changes from one boot to the next. Over sixteen 27B boots on the reference box it ranged from 832,993 to 922,094 tokens, under the 1,010,000 window. The proxy refuses a prompt past 92% of the pool, and prompt and answer together must fit in it, so with `CONTEXT_MODE=1m` the limit is the pool, not the window. The cockpit's Lanes view shows yours.
+The pool is what the 0.76 fraction leaves after the weights, a share the GB10 unified-memory trap keeps in check, and it changes from one boot to the next. On SGLang 0.5.22, over sixteen 27B boots on the reference box, it ranged from 832,993 to 922,094 tokens, under the 1,010,000 window, and it was the limit. On SGLang 1.0.0, which the lane serves since v1.61.0, the same unit measured 1,102,114 tokens (2026-12-02), above the window: one request is bound by the window, and the requests in flight together by the pool. The proxy refuses a prompt past 92% of the pool, and prompt and answer together must fit in it. The cockpit's Lanes view shows yours.
 
-So the installer fits the clients to your boot. opencode's generated config starts from 700,000 tokens of context and 200,000 of output. Its worst case, compaction at 680,000 plus one 43,863-token agent step and 200,000 of output, is 923,863 tokens, above every pool measured. At the end of every 1m install, once the engine is up, `oc-fit-limits.py` reads the pool your boot got and rewrites the limits to fit it, up or down. Since v1.18.2 the cockpit does the same fit after a switch and a Start, and its button re-fits after a reboot. Claude Code gets the same fit through `claude-local`, installed beside `oc`: its context budget is opencode's context plus 23,000, and its answer budget is opencode's.
+So the installer fits the clients to your boot. opencode's generated config starts from 700,000 tokens of context and 200,000 of output. Its worst case, compaction at 680,000 plus one 43,863-token agent step and 200,000 of output, is 923,863 tokens, above every pool measured on SGLang 0.5.22 and under the 1,102,114 measured on 1.0.0. At the end of every 1m install, once the engine is up, `oc-fit-limits.py` reads the pool your boot got, and the window, and rewrites the limits to fit them, up or down. Since v1.18.2 the cockpit does the same fit after a switch and a Start, and its button re-fits after a reboot. Claude Code gets the same fit through `claude-local`, installed beside `oc`: its context budget is opencode's context plus 23,000, and its answer budget is opencode's.
 
 Several agents at once share one pool. Past it, every turn computes its whole prompt again, so keep the sum of their contexts under the pool.
 

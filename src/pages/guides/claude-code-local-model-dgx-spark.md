@@ -79,7 +79,7 @@ CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL=1   CLAUDE_CODE_AUTO_MODE_S
 
 ## What changes with the 1M-token window?
 
-With the 27B's 1M mode, the limit is the KV pool, not the window. The proxy refuses a prompt past 92% of the pool, and the pool is decided at boot (832,993 to 922,094 tokens over sixteen 27B boots on the reference box). Sized on the smallest pool, use `700000` with the default output, or `529000` with `CLAUDE_CODE_EXTRA_BODY='{"max_tokens":250000}'`. Set to the window, a session grows past what the proxy accepts and is refused mid-conversation rather than compacted.
+With the 27B's 1M mode, the window and the KV pool both bound a session. The proxy refuses a prompt past 92% of the pool, prompt and answer together must fit in it, and the pool is decided at boot (1,102,114 tokens on SGLang 1.0.0 on 2026-12-02, and 832,993 to 922,094 over sixteen 27B boots on SGLang 0.5.22, on the reference box). Sized on the smallest pool, use `700000` with the default output, or `529000` with `CLAUDE_CODE_EXTRA_BODY='{"max_tokens":250000}'`. Set to the window, a session grows past what the proxy accepts and is refused mid-conversation rather than compacted.
 
 ## ToolSearch works since v1.40.3
 

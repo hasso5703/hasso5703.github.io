@@ -80,7 +80,7 @@ CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL=1   CLAUDE_CODE_AUTO_MODE_S
 
 ## Qu'est-ce qui change avec la fenêtre de 1M de jetons ?
 
-Avec le mode 1M de la 27B, la limite est le pool KV, pas la fenêtre. Le proxy refuse un prompt qui dépasse 92 % du pool, et le pool est décidé au démarrage (de 832 993 à 922 094 jetons sur seize démarrages de la 27B sur la machine de référence). En dimensionnant sur le plus petit pool, utilisez `700000` avec la sortie par défaut, ou `529000` avec `CLAUDE_CODE_EXTRA_BODY='{"max_tokens":250000}'`. Avec un réglage sur la fenêtre, une session grossit au-delà de ce que le proxy accepte et se voit refusée en pleine conversation au lieu d'être compactée.
+Avec le mode 1M de la 27B, la fenêtre et le pool KV bornent tous deux une session. Le proxy refuse un prompt qui dépasse 92 % du pool, le prompt et la réponse doivent y tenir ensemble, et le pool est décidé au démarrage (1 102 114 jetons sous SGLang 1.0.0 le 2026-12-02, et de 832 993 à 922 094 sur seize démarrages de la 27B sous SGLang 0.5.22, sur la machine de référence). En dimensionnant sur le plus petit pool, utilisez `700000` avec la sortie par défaut, ou `529000` avec `CLAUDE_CODE_EXTRA_BODY='{"max_tokens":250000}'`. Avec un réglage sur la fenêtre, une session grossit au-delà de ce que le proxy accepte et se voit refusée en pleine conversation au lieu d'être compactée.
 
 ## ToolSearch fonctionne depuis la v1.40.3
 
