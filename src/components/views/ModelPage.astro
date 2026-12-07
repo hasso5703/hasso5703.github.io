@@ -99,6 +99,11 @@ const h1 = t.headline(l.name).split(/(\S*\w-\w\S*)/);
           <h2>{t.useLocal}</h2>
           <p><Words text={t.localBefore(l.local.view)} lang={lang} /><code>127.0.0.1:{l.local.port}</code>{t.localAfter}</p>
         </>
+      ) : l.api ? (
+        <>
+          <h2>{t.useLocal}</h2>
+          <p>{t.apiBefore(l.api.view)}<code>{l.api.route}</code>{t.apiAfter}<a href={l.receipt.href}>{l.receipt.source}</a>.</p>
+        </>
       ) : l.load.install ? (
         <>
           <h2>{t.useLocal}</h2>

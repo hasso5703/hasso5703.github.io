@@ -22,6 +22,10 @@ export type Lane = {
   load: { cockpit?: string; prepare?: string; target?: string; install?: string; variants?: string };
   titleFact?: string;
   local?: { port: number; view: string };
+  // A lane reached through the proxy by an API of its own, not chat (the OCR lane): the cockpit's view for it and its route.
+  api?: { view: string; route: string };
+  // A lane that runs beside the one that holds the pool: what the pool's caption says of it, after its name.
+  beside?: string;
   receipt: { method: string; source: string; href: string };
 };
 
@@ -290,6 +294,7 @@ export const lanes: Lane[] = [
     build: "its ONNX export at the pinned revision, on text-embeddings-inference's 1.9.4 arm64 CPU image, pinned by digest",
     fits64: 'No: a 64 GB DGX Spark refuses it, as every lane never run on one.',
     load: { cockpit: 'its first Load fetches about 5 GB, while whatever serves goes on serving', install: './install.sh --with-embeddings' },
+    beside: ' runs on the CPU beside whichever lane holds the 128 GB of unified memory: its Load stops nothing, and nothing stops for it.',
     receipt: { method: "the pinned image with the unit's engine flags, offline, 2026-11-24", source: 'docs/embed-lane.md', href: gh('docs/embed-lane.md') },
   },
   {
@@ -310,6 +315,31 @@ export const lanes: Lane[] = [
     build: "Mistral's checkpoint at its pinned revision, on this project's own server and the torch of the 27B lane's image, pinned by digest",
     fits64: 'No: a 64 GB DGX Spark refuses it, as every lane never run on one.',
     load: { cockpit: 'its first Load fetches about 2.5 GB on a box that has the 27B lane, while whatever serves goes on serving', install: './install.sh --with-clipstral' },
+    beside: ' runs on the CPU beside whichever lane holds the 128 GB of unified memory: its Load stops nothing.',
     receipt: { method: "the lane's image with its unit's flags, nothing else running, 2026-12-01", source: 'docs/clipstral-lane.md', href: gh('docs/clipstral-lane.md') },
+  },
+  {
+    id: 'ocr', slug: 'ovisocr3', name: 'OvisOCR3', maker: 'ATH-MaaS', logo: '/img/logos/ovis.svg', hue: '#e7b77a',
+    kind: 'Documents read on the GPU, beside the lane that serves',
+    about:
+      "ATH-MaaS's OvisOCR3, 0.8B parameters built on Qwen3.5 (Apache-2.0), reads a page as Markdown: its text in reading order, " +
+      'its tables, its formulas in LaTeX, each block placed on the page, and the values of fields named in advance. It reads ' +
+      "PDFs, scans and photos, served by SGLang 1.0.0 on the GPU behind this project's own front on a port of its own (30032), " +
+      "in the cockpit's OCR view and on Mistral's /v1/ocr, which the proxy on :30001 relays with the box key. It reads beside " +
+      'the lane that serves when the box holds both, with a share of the memory of its own, and in its turn otherwise.',
+    value: '0.67', unit: 'pages/s', what: 'alone, eight pages at a time as the lane reads them, on a bench of 40 pages, the GPU clock capped at 2,000 MHz, 2026-12-02',
+    facts: [
+      '0.22 pages a second, eight at a time, beside the 27B under 24 agents of 4 turns, with no error, 2026-12-02; the 27B went from 103.4 to 41.7 tok/s while it read',
+      'On the bench of 40 pages (30 clean, 10 degraded scans): 0.01 % of characters wrong on clean text and 0.02 % on scans, every invoice and table cell exact, formulas at 0.9535, 2026-12-02',
+      '10.7 GiB once ready beside the 27B, 12.4 GiB at its peak reading eight pages at once, ready in 77 s, 2026-12-02',
+      'PDFs and pictures (PNG, JPEG, WebP, TIFF), 1,000 pages and 64 MiB a document at the most; Office files are not read',
+      'Apache-2.0',
+    ],
+    build: "ATH-MaaS's checkpoint at its pinned revision, on SGLang 1.0.0's image (the 27B lane's), pinned by digest, behind this project's own front",
+    fits64: 'No: a 64 GB DGX Spark refuses it, as every lane never run on one.',
+    load: { cockpit: "its first Load fetches the model (1.7 GB), its PDF reader and, on a box without the 27B lane's image, SGLang's image (16.8 GB to download); it starts in 77 s", install: './install.sh --with-ocr' },
+    api: { view: 'OCR', route: '/v1/ocr' },
+    beside: ' reads on the GPU beside the lane that holds the 128 GB of unified memory, with a share of its own, when the box holds both; otherwise its Load stops that lane first, and says why.',
+    receipt: { method: "the lane beside the 27B as v1.61.0 serves it, under 24 agents of 4 turns, 2026-12-02, and alone on a bench of 40 pages, the GPU clock capped at 2,000 MHz, the same day", source: 'docs/ocr-lane.md', href: gh('docs/ocr-lane.md') },
   },
 ];

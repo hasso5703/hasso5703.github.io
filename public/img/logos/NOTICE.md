@@ -31,6 +31,11 @@ outlined square and the letters TM, in the page's own colour), for the Inkling 2
 Machines icon (1.106.0, its latest on 2026-11-24), and the model's repository at the lane's pinned revision ships no
 logo. The name belongs to its owner, and the site shows it only to say which model the lane runs.
 
+`ovis.svg` is no maker's mark either: a plain badge of the model's name, the letters Ov of OvisOCR3, drawn for the
+project's cockpit like the Thinking Machines one, for the OvisOCR3 lane, and copied from the cockpit's (the repository's
+`dashboard/static/img/logos/`). Lobe Icons has no icon of its publisher, ATH-MaaS on Hugging Face, nor of Ovis (1.107.0,
+its latest on 2026-12-02). The name belongs to its owner, and the site shows it only to say which model the lane runs.
+
 `perplexity.svg` and `mistral.svg` are the same set's colour Perplexity and Mistral icons (`icons/perplexity-color.svg`
 and `icons/mistral-color.svg` of 1.106.0, sha256
 8353f3ab20822f1a933224b0ea32cc39f0c32d5740f4af8c254b0f418e0a3a70 and

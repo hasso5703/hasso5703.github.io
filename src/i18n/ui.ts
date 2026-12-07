@@ -164,6 +164,11 @@ const en = {
     localBefore: (view: string) => `From the cockpit: its ${view} view drives the lane. The lane listens on `,
     localAfter: ', on the box itself, and not through the API on port 30001.',
     embed: "Any client of the OpenAI embeddings API, on port 30001 with the box key, by the model's name. Its requests and their limits: ",
+    // the OCR lane: its view, then Mistral's OCR API through the proxy
+    apiBefore: (view: string) =>
+      `From the cockpit: its ${view} view reads the documents dropped, picked, pasted or photographed in it. Any client of ` +
+      "Mistral's OCR API, on port 30001 with the box key, on ",
+    apiAfter: '. Its requests and their limits: ',
     useTools: 'Use it from your tools',
     toolsBefore:
       'The box serves OpenAI- and Anthropic-compatible APIs on port 30001, with an API key. Claude Code, opencode, ' +
@@ -375,6 +380,10 @@ const fr: UI = {
     localBefore: (view: string) => `Depuis le cockpit : sa vue ${view} pilote la lane. La lane écoute sur `,
     localAfter: ", sur la machine elle-même, et pas par l'API du port 30001.",
     embed: "N'importe quel client de l'API d'embeddings d'OpenAI, sur le port 30001 avec la clé de la machine, par le nom du modèle. Ses requêtes et leurs limites\u00a0: ",
+    apiBefore: (view: string) =>
+      `Depuis le cockpit\u00a0: sa vue ${view} lit les documents qu'on y dépose, choisit, colle ou photographie. N'importe quel ` +
+      "client de l'API OCR de Mistral, sur le port 30001 avec la clé de la machine, sur ",
+    apiAfter: '. Ses requêtes et leurs limites\u00a0: ',
     useTools: "L'utiliser depuis vos outils",
     toolsBefore:
       'La machine sert des API compatibles OpenAI et Anthropic sur le port 30001, avec une clé API. Claude Code, opencode, ' +

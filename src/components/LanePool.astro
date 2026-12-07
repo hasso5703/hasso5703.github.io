@@ -33,7 +33,7 @@ const first = lanes[0];
   <div class="lane-view" id="lane-panel" role="tabpanel" aria-labelledby={`tab-${first.id}`} style={`--hue:${first.hue}`} tabindex="0">
     <div class="pool">
       <div class="poolbar" aria-hidden="true"><span class="fill filling"></span></div>
-      <p class="pool-caption">{t.pool.before}<b data-f="name">{first.name}</b>{t.pool.after}</p>
+      <p class="pool-caption" data-pre={t.pool.before} data-post={t.pool.after}><span data-f="pre">{first.beside ? '' : t.pool.before}</span><b data-f="name">{first.name}</b><span data-f="post"><Words text={first.beside ?? t.pool.after} lang={lang} /></span></p>
     </div>
     <p class="metric"><span class:list={['v', first.value.length > 7 && 'long']} data-f="value">{first.value}</span><span class="u" data-f="unit">{first.unit}</span></p>
     <p class="metric-what" data-f="what"><Words text={first.what} lang={lang} /></p>
@@ -52,7 +52,7 @@ const first = lanes[0];
 <script>
   import { splitEn } from '../i18n/en-words';
   type Lane = {
-    id: string; name: string; hue: string; value: string; unit: string; what: string; facts: string[]; build: string;
+    id: string; name: string; hue: string; value: string; unit: string; what: string; facts: string[]; build: string; beside?: string;
     receipt: { method: string; source: string; href: string };
   };
   const root = document.querySelector<HTMLElement>('[data-pool]');
@@ -61,6 +61,9 @@ const first = lanes[0];
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
     const panel = root.querySelector<HTMLElement>('#lane-panel')!;
     const fill = panel.querySelector<HTMLElement>('.fill')!;
+    // The caption around the lane's name: the pool held by it, or, for a lane beside the one that holds it, its own words.
+    const caption = panel.querySelector<HTMLElement>('.pool-caption')!.dataset;
+    const pre = caption.pre ?? '', post = caption.post ?? '';
     const f = (k: string) => panel.querySelector<HTMLElement>(`[data-f="${k}"]`)!;
     // A French page marks the cockpit's English words lang="en", as the server-rendered lane does (Words.astro).
     const french = document.documentElement.lang === 'fr';
@@ -79,6 +82,8 @@ const first = lanes[0];
       panel.style.setProperty('--hue', lane.hue);
       panel.setAttribute('aria-labelledby', `tab-${lane.id}`);
       f('name').textContent = lane.name;
+      f('pre').textContent = lane.beside ? '' : pre;
+      f('post').replaceChildren(...words(lane.beside ?? post));
       const v = f('value');
       v.textContent = lane.value;
       v.classList.toggle('long', lane.value.length > 7);

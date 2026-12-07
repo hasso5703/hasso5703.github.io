@@ -13,6 +13,7 @@ type Text = {
   fits64: string;
   cockpit?: string;
   titleFact?: string;
+  beside?: string;
   method: string;
 };
 
@@ -310,6 +311,7 @@ const fr: Record<string, Text> = {
     build: "son export ONNX à la révision épinglée, sur l'image CPU arm64 1.9.4 de text-embeddings-inference, épinglée par son empreinte",
     fits64: 'Non\u00a0: un DGX Spark de 64\u00a0Go la refuse, comme toute lane jamais lancée sur une telle machine.',
     cockpit: 'son premier Load récupère environ 5\u00a0Go, pendant que la lane qui sert continue de servir',
+    beside: " tourne sur le CPU à côté de la lane qui occupe les 128\u00a0Go de mémoire unifiée\u00a0: son Load n'arrête rien, et rien ne s'arrête pour lui.",
     method: "l'image épinglée avec les options moteur de l'unité, hors ligne, 2026-11-24",
   },
   'mistral-multimodal-embed-1b': {
@@ -329,7 +331,31 @@ const fr: Record<string, Text> = {
     build: "Le checkpoint de Mistral à sa révision épinglée, sur le serveur de ce projet et le torch de l'image de la lane 27B, épinglée par son empreinte",
     fits64: 'Non\u00a0: un DGX Spark de 64\u00a0Go la refuse, comme toute lane jamais lancée sur une telle machine.',
     cockpit: "son premier Load récupère environ 2,5\u00a0Go sur une machine qui a la lane 27B, pendant que la lane qui sert continue de servir",
+    beside: " tourne sur le CPU à côté de la lane qui occupe les 128\u00a0Go de mémoire unifiée\u00a0: son Load n'arrête rien.",
     method: "l'image de la lane avec les options de son unité, rien d'autre en marche, 2026-12-01",
+  },
+  ovisocr3: {
+    kind: 'Des documents lus sur le GPU, à côté de la lane qui sert',
+    about:
+      "L'OvisOCR3 d'ATH-MaaS, 0,8B paramètres construits sur Qwen3.5 (Apache-2.0), lit une page en Markdown\u00a0: son texte dans " +
+      "l'ordre de lecture, ses tableaux, ses formules en LaTeX, chaque bloc placé sur la page, et les valeurs de champs nommés à " +
+      "l'avance. Il lit les PDF, les scans et les photos, servi par SGLang 1.0.0 sur le GPU derrière le serveur frontal de ce projet, " +
+      "sur un port à lui (30032), dans la vue OCR du cockpit et sur la route /v1/ocr de Mistral, que le proxy du port 30001 relaie " +
+      "avec la clé de la machine. Il lit à côté de la lane qui sert quand la machine tient les deux, avec une part de la mémoire à " +
+      'lui, et à son tour sinon.',
+    what: 'seul, huit pages à la fois comme la lane les lit, sur un banc de 40 pages, horloge GPU plafonnée à 2\u00a0000 MHz, 2026-12-02',
+    facts: [
+      "0,22 page par seconde, huit à la fois, à côté de la 27B sous 24 agents de 4 tours, sans erreur, 2026-12-02\u00a0; la 27B est passée de 103,4 à 41,7\u00a0tok/s pendant qu'il lisait",
+      'Sur le banc de 40 pages (30 propres, 10 scans dégradés)\u00a0: 0,01\u00a0% de caractères faux sur le texte propre et 0,02\u00a0% sur les scans, chaque facture et chaque cellule de tableau exactes, les formules à 0,9535, 2026-12-02',
+      '10,7\u00a0Gio une fois prêt à côté de la 27B, 12,4\u00a0Gio à son pic en lisant huit pages à la fois, prêt en 77\u00a0s, 2026-12-02',
+      "PDF et images (PNG, JPEG, WebP, TIFF), 1\u00a0000 pages et 64\u00a0Mio par document au plus\u00a0; les fichiers Office ne sont pas lus",
+      'Apache-2.0',
+    ],
+    build: "Le checkpoint d'ATH-MaaS à sa révision épinglée, sur l'image de SGLang 1.0.0 (celle de la lane 27B), épinglée par son empreinte, derrière le serveur frontal de ce projet",
+    fits64: 'Non\u00a0: un DGX Spark de 64\u00a0Go le refuse, comme toute lane jamais lancée sur une telle machine.',
+    cockpit: "son premier Load récupère le modèle (1,7\u00a0Go), son lecteur de PDF et, sur une machine sans l'image de la lane 27B, l'image de SGLang (16,8\u00a0Go à télécharger)\u00a0; il démarre en 77\u00a0s",
+    beside: " lit sur le GPU à côté de la lane qui occupe les 128\u00a0Go de mémoire unifiée, avec une part à lui, quand la machine tient les deux\u00a0; sinon son Load arrête d'abord cette lane, et dit pourquoi.",
+    method: "la lane à côté de la 27B telle que la sert la v1.61.0, sous 24 agents de 4 tours, 2026-12-02, et seule sur un banc de 40 pages, horloge GPU plafonnée à 2\u00a0000 MHz, le même jour",
   },
 };
 
@@ -341,7 +367,7 @@ function french(l: Lane): Lane {
   const t = fr[l.slug];
   // A lane added to lanes.ts without its French text stops the build here, before a page shows English in French.
   if (!t) throw new Error(`lanes.fr.ts: no French text for the lane ${l.slug}`);
-  if (Boolean(l.load.cockpit) !== Boolean(t.cockpit) || Boolean(l.titleFact) !== Boolean(t.titleFact)) {
+  if (Boolean(l.load.cockpit) !== Boolean(t.cockpit) || Boolean(l.titleFact) !== Boolean(t.titleFact) || Boolean(l.beside) !== Boolean(t.beside)) {
     throw new Error(`lanes.fr.ts: the lane ${l.slug} has not the same optional texts as in lanes.ts`);
   }
   return {
@@ -355,6 +381,7 @@ function french(l: Lane): Lane {
     fits64: t.fits64,
     load: { ...l.load, ...(t.cockpit ? { cockpit: t.cockpit } : {}) },
     ...(t.titleFact ? { titleFact: t.titleFact } : {}),
+    ...(t.beside ? { beside: t.beside } : {}),
     receipt: { ...l.receipt, method: t.method },
   };
 }
