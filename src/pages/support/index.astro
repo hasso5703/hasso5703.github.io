@@ -63,13 +63,13 @@ const jsonld = [
 
       <h2>What helps, a minute each</h2>
       <div class="table-wrap">
-        <table class="data">
-          <thead><tr><th scope="col">What</th><th scope="col">Why it counts</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><a href={SITE.repo}>Star the repository</a></th><td>A star helps other owners find the project.</td></tr>
-            <tr><th scope="row">Post what your box measured</th><td>Your machine, your model and your numbers, in <a href={SITE.forum}>the NVIDIA forum thread</a> or in <a href={SITE.discussions}>Discussions</a>. A second machine's numbers say what ours cannot.</td></tr>
-            <tr><th scope="row"><a href={SITE.repo + '/issues'}>Report what breaks</a></th><td>An issue with the command you ran and what it printed. That is the shortest way to a fix.</td></tr>
-            <tr><th scope="row">Tell another owner</th><td>A link to <a href="/">{SITE.url.replace('https://', '')}</a> where DGX Spark owners talk: a forum, a chat, a team channel.</td></tr>
+        <table class="data" role="table">
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What</th><th scope="col" role="columnheader">Why it counts</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader"><a href={SITE.repo}>Star the repository</a></th><td role="cell" data-label="Why it counts">A star helps other owners find the project.</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Post what your box measured</th><td role="cell" data-label="Why it counts">Your machine, your model and your numbers, in <a href={SITE.forum}>the NVIDIA forum thread</a> or in <a href={SITE.discussions}>Discussions</a>. A second machine's numbers say what ours cannot.</td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><a href={SITE.repo + '/issues'}>Report what breaks</a></th><td role="cell" data-label="Why it counts">An issue with the command you ran and what it printed. That is the shortest way to a fix.</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Tell another owner</th><td role="cell" data-label="Why it counts">A link to <a href="/">{SITE.url.replace('https://', '')}</a> where DGX Spark owners talk: a forum, a chat, a team channel.</td></tr>
           </tbody>
         </table>
       </div>

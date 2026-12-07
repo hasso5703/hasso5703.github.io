@@ -157,15 +157,15 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
 
       <h3 style="margin-top:56px;margin-bottom:18px">Chaque lane, mesurée sur {text.referenceBox}</h3>
       <div class="table-wrap">
-        <table class="data">
-          <thead><tr><th scope="col">Lane</th><th scope="col">Chiffre phare</th><th scope="col">Autres mesures</th><th scope="col">Méthode</th></tr></thead>
-          <tbody>
+        <table class="data" role="table">
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lane</th><th scope="col" role="columnheader">Chiffre phare</th><th scope="col" role="columnheader">Autres mesures</th><th scope="col" role="columnheader">Méthode</th></tr></thead>
+          <tbody role="rowgroup">
             {lanes.map((l) => (
-              <tr>
-                <th scope="row"><span class="dot" style={`background:${l.hue}`}></span><a href={`/fr/models/${l.slug}/`}>{l.name}</a><div class="muted" style="font-weight:400;font-size:14px">{l.build}</div></th>
-                <td class="n">{l.value}{' '}{l.unit}<div class="muted" style="font-weight:400;font-size:14px;white-space:normal">{l.what}</div></td>
-                <td>{l.facts.join('. ')}.</td>
-                <td><a href={l.receipt.href}>{l.receipt.source}</a></td>
+              <tr role="row">
+                <th scope="row" role="rowheader"><span class="dot" style={`background:${l.hue}`}></span><a href={`/fr/models/${l.slug}/`}>{l.name}</a><div class="muted" style="font-weight:400;font-size:14px">{l.build}</div></th>
+                <td role="cell" data-label="Chiffre phare" class="n">{l.value}{' '}{l.unit}<div class="muted" style="font-weight:400;font-size:14px;white-space:normal">{l.what}</div></td>
+                <td role="cell" data-label="Autres mesures">{l.facts.join('. ')}.</td>
+                <td role="cell" data-label="Méthode"><a href={l.receipt.href}>{l.receipt.source}</a></td>
               </tr>
             ))}
           </tbody>

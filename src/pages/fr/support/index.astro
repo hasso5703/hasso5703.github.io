@@ -68,13 +68,13 @@ const jsonld = [
 
       <h2>Ce qui aide, une minute chacun</h2>
       <div class="table-wrap">
-        <table class="data">
-          <thead><tr><th scope="col">Quoi</th><th scope="col">Pourquoi cela compte</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><a href={SITE.repo}>Mettre une étoile au dépôt</a></th><td>Une étoile aide les autres possesseurs à trouver le projet.</td></tr>
-            <tr><th scope="row">Publier ce que votre machine a mesuré</th><td>Votre machine, votre modèle et vos chiffres, dans <a href={SITE.forum}>le fil du forum NVIDIA</a> ou dans les <a href={SITE.discussions}>Discussions</a>. Les chiffres d'une seconde machine disent ce que les nôtres ne peuvent pas dire.</td></tr>
-            <tr><th scope="row"><a href={SITE.repo + '/issues'}>Signaler ce qui casse</a></th><td>Une issue avec la commande lancée et ce qu'elle a affiché. C'est le plus court chemin vers un correctif.</td></tr>
-            <tr><th scope="row">En parler à un autre possesseur</th><td>Un lien vers <a href="/fr/">{SITE.url.replace('https://', '')}</a> là où les possesseurs de DGX Spark se parlent&nbsp;: un forum, une messagerie, un canal d'équipe.</td></tr>
+        <table class="data" role="table">
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Quoi</th><th scope="col" role="columnheader">Pourquoi cela compte</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader"><a href={SITE.repo}>Mettre une étoile au dépôt</a></th><td role="cell" data-label="Pourquoi cela compte">Une étoile aide les autres possesseurs à trouver le projet.</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Publier ce que votre machine a mesuré</th><td role="cell" data-label="Pourquoi cela compte">Votre machine, votre modèle et vos chiffres, dans <a href={SITE.forum}>le fil du forum NVIDIA</a> ou dans les <a href={SITE.discussions}>Discussions</a>. Les chiffres d'une seconde machine disent ce que les nôtres ne peuvent pas dire.</td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><a href={SITE.repo + '/issues'}>Signaler ce qui casse</a></th><td role="cell" data-label="Pourquoi cela compte">Une issue avec la commande lancée et ce qu'elle a affiché. C'est le plus court chemin vers un correctif.</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">En parler à un autre possesseur</th><td role="cell" data-label="Pourquoi cela compte">Un lien vers <a href="/fr/">{SITE.url.replace('https://', '')}</a> là où les possesseurs de DGX Spark se parlent&nbsp;: un forum, une messagerie, un canal d'équipe.</td></tr>
           </tbody>
         </table>
       </div>

@@ -423,9 +423,18 @@ table.data .dot { display: inline-block; width: 9px; height: 9px; border-radius:
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .trap { background: var(--stage-2); } }
 
 /* tables of numbers become one block per row on a phone */
+/* The column names stay in the page for a screen reader (hidden to the eye only), and each cell shows its column's name
+   (data-label, set where the table is built) as a label the screen reader does not read twice. The tables carry their
+   roles in the markup, as a table whose cells are blocks loses them in Safari. */
 @media (max-width: 640px) {
-  table.data thead { display: none; }
+  .table-wrap { position: relative; }
+  table.data thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
   table.data, table.data tbody, table.data tr, table.data th, table.data td { display: block; width: 100%; }
+  table.data td[data-label]::before {
+    content: attr(data-label) ': '; content: attr(data-label) ': ' / '';
+    font-size: 13.5px; font-weight: 600; color: var(--ink-3);
+  }
+  :lang(fr) table.data td[data-label]::before { content: attr(data-label) '\a0: '; content: attr(data-label) '\a0: ' / ''; }
   table.data tr { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
   table.data tbody tr:last-child { border-bottom: 0; }
   table.data th, table.data td { padding: 2px 0; border: 0; }

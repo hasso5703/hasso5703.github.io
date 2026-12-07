@@ -40,15 +40,15 @@ const jsonld = [
       <p class="lead">{t.lead(box)}</p>
     </header>
     <div class="table-wrap">
-      <table class="data">
-        <thead><tr>{t.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
-        <tbody>
+      <table class="data" role="table">
+        <thead role="rowgroup"><tr role="row">{t.cols.map((c) => <th scope="col" role="columnheader">{c}</th>)}</tr></thead>
+        <tbody role="rowgroup">
           {lanes.map((l) => (
-            <tr>
-              <th scope="row"><span class="dot" style={`background:${l.hue}`}></span><a href={model(l.slug)}>{l.name}</a><div class="muted" style="font-weight:400;font-size:14px">{l.maker}</div></th>
-              <td class="n">{l.value}{sp}{l.unit}<div class="muted" style="font-weight:400;font-size:14px;white-space:normal">{l.what}</div></td>
-              <td>{l.kind}</td>
-              <td>{fitsOn64(l.slug) ? t.yes : t.no}</td>
+            <tr role="row">
+              <th scope="row" role="rowheader"><span class="dot" style={`background:${l.hue}`}></span><a href={model(l.slug)}>{l.name}</a><div class="muted" style="font-weight:400;font-size:14px">{l.maker}</div></th>
+              <td role="cell" data-label={t.cols[1]} class="n">{l.value}{sp}{l.unit}<div class="muted" style="font-weight:400;font-size:14px;white-space:normal">{l.what}</div></td>
+              <td role="cell" data-label={t.cols[2]}>{l.kind}</td>
+              <td role="cell" data-label={t.cols[3]}>{fitsOn64(l.slug) ? t.yes : t.no}</td>
             </tr>
           ))}
         </tbody>
