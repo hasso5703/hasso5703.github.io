@@ -1,13 +1,17 @@
 ---
-// Questions answered in the page and in its FAQPage data, word for word the same (answer engines check both).
-interface Props { items: { q: string; a: string }[] }
-const { items } = Astro.props;
+// Questions answered in the page and in its FAQPage data, word for word the same (answer engines check both). On a
+// French page the cockpit's English words are marked lang="en" in the page only (src/i18n/en-words.ts).
+import Words from './Words.astro';
+import { markEnHtml } from '../i18n/en-words';
+import type { Lang } from '../i18n/ui';
+interface Props { items: { q: string; a: string }[]; lang?: Lang }
+const { items, lang = 'en' } = Astro.props;
 ---
 <div class="faq">
   {items.map((it) => (
     <details>
-      <summary>{it.q}</summary>
-      <div class="a"><p set:html={it.a} /></div>
+      <summary><Words text={it.q} lang={lang} /></summary>
+      <div class="a"><p set:html={lang === 'fr' ? markEnHtml(it.a) : it.a} /></div>
     </details>
   ))}
 </div>

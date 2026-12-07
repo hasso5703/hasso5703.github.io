@@ -2,6 +2,7 @@
 // The models page, in English (/models/) or in French (/fr/models/): one template over the lanes.
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
+import Words from '../../components/Words.astro';
 import { SITE } from '../../data/site';
 import { siteText } from '../../data/site.fr';
 import { getLanes, fitsOn64 } from '../../data/lanes.fr';
@@ -47,8 +48,8 @@ const jsonld = [
           {lanes.map((l) => (
             <tr role="row">
               <th scope="row" role="rowheader"><span class="dot" style={`background:${l.hue}`}></span><a href={model(l.slug)}>{l.name}</a><div class="muted" style="font-weight:400;font-size:14px">{l.maker}</div></th>
-              <td role="cell" data-label={t.cols[1]} class="n">{l.value}{sp}{l.unit}<div class="muted" style="font-weight:400;font-size:14px;white-space:normal">{l.what}</div></td>
-              <td role="cell" data-label={t.cols[2]}>{l.kind}</td>
+              <td role="cell" data-label={t.cols[1]} class="n">{l.value}{sp}{l.unit}<div class="muted" style="font-weight:400;font-size:14px;white-space:normal"><Words text={l.what} lang={lang} /></div></td>
+              <td role="cell" data-label={t.cols[2]}><Words text={l.kind} lang={lang} /></td>
               <td role="cell" data-label={t.cols[3]}>{fitsOn64(l.slug) ? t.yes : t.no}</td>
             </tr>
           ))}

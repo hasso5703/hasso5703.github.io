@@ -2,6 +2,7 @@
 // A machine's page, in English (/machines/<slug>/) or in French (/fr/machines/<slug>/): one template over the machines.
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
+import Words from '../../components/Words.astro';
 import Command from '../../components/Command.astro';
 import { SITE, gh } from '../../data/site';
 import { siteText } from '../../data/site.fr';
@@ -66,7 +67,7 @@ const jsonld = [
             {lanes.map((l) => (
               <tr role="row">
                 <th scope="row" role="rowheader"><span class="dot" style={`background:${l.hue}`}></span>{l.name}</th>
-                <td role="cell" data-label={t.cols[1]}><span class="num" style="font-weight:640">{l.value}{sp}{l.unit}</span>, {l.what}</td>
+                <td role="cell" data-label={t.cols[1]}><span class="num" style="font-weight:640">{l.value}{sp}{l.unit}</span>, <Words text={l.what} lang={lang} /></td>
               </tr>
             ))}
           </tbody>
@@ -76,7 +77,7 @@ const jsonld = [
       {has64 && (
         <>
           <h2>{t.with64}</h2>
-          <p>{t.with64Text}<a href={to('/dgx-spark-64gb/')}>{t.with64Link}</a>.</p>
+          <p><Words text={t.with64Text} lang={lang} /><a href={to('/dgx-spark-64gb/')}>{t.with64Link}</a>.</p>
         </>
       )}
 

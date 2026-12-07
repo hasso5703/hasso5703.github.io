@@ -4,6 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import Command from '../../components/Command.astro';
 import LanePool from '../../components/LanePool.astro';
+import Words from '../../components/Words.astro';
 import Faq from '../../components/Faq.astro';
 import { SITE, gh } from '../../data/site';
 import { siteText } from '../../data/site.fr';
@@ -163,8 +164,8 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
             {lanes.map((l) => (
               <tr role="row">
                 <th scope="row" role="rowheader"><span class="dot" style={`background:${l.hue}`}></span><a href={`/fr/models/${l.slug}/`}>{l.name}</a><div class="muted" style="font-weight:400;font-size:14px">{l.build}</div></th>
-                <td role="cell" data-label="Chiffre phare" class="n">{l.value}{' '}{l.unit}<div class="muted" style="font-weight:400;font-size:14px;white-space:normal">{l.what}</div></td>
-                <td role="cell" data-label="Autres mesures">{l.facts.join('. ')}.</td>
+                <td role="cell" data-label="Chiffre phare" class="n">{l.value}{' '}{l.unit}<div class="muted" style="font-weight:400;font-size:14px;white-space:normal"><Words text={l.what} lang={lang} /></div></td>
+                <td role="cell" data-label="Autres mesures"><Words text={l.facts.join('. ')} lang={lang} />.</td>
                 <td role="cell" data-label="Méthode"><a href={l.receipt.href}>{l.receipt.source}</a></td>
               </tr>
             ))}
@@ -246,7 +247,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
         ))}
       </ul>
       <div class="callout">
-        <p><strong>Vous avez acheté un Spark de 64&nbsp;Go&nbsp;?</strong> Il installe ce qui tient et sert Nemotron 3.5 Bolt de NVIDIA à 110,8&nbsp;tok/s, mesuré avec un budget de 64&nbsp;Go, avec Qwen3.8-27B à un clic sur Load.</p>
+        <p><strong>Vous avez acheté un Spark de 64&nbsp;Go&nbsp;?</strong> Il installe ce qui tient et sert Nemotron 3.5 Bolt de NVIDIA à 110,8&nbsp;tok/s, mesuré avec un budget de 64&nbsp;Go, avec Qwen3.8-27B à un clic sur <span lang="en">Load</span>.</p>
         <a class="btn" href="/fr/dgx-spark-64gb/">Voir ce qui tient sur 64&nbsp;Go</a>
       </div>
     </div>
@@ -261,7 +262,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
       <div class="shots">
         <figure>
           <img src="/img/cockpit-now.webp" alt="La vue Now du cockpit&nbsp;: un pool de mémoire unifiée et ce qui l'occupe, et les lanes dans leur rack avec les logos de leurs fabricants, celle qui sert bordée de vert" loading="lazy" width="1600" height="1000" />
-          <figcaption>La vue Now&nbsp;: le pool, ce qui l'occupe, et le rack des lanes.</figcaption>
+          <figcaption>La vue <span lang="en">Now</span>&nbsp;: le pool, ce qui l'occupe, et le rack des lanes.</figcaption>
         </figure>
         <div class="side">
           <figure>
@@ -311,7 +312,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="section" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="section-head"><h2 id="faq-h">Les questions des possesseurs</h2></div>
-      <Faq items={faq} />
+      <Faq items={faq} lang="fr" />
     </div>
   </section>
 

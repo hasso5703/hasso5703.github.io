@@ -42,8 +42,8 @@ Oui. Relancer l'installeur retient le modèle installé, le mode de contexte, le
 
 ## Et les lanes que je n'ai jamais utilisées ?
 
-La mise à jour d'une machine ajoute les lanes qu'elle n'a pas encore, à la demande : une lane que la machine n'a jamais eue reçoit ses unités, et son premier Load depuis le cockpit la prépare, sous votre compte, sans sudo. Une lane déjà présente sur la machine est mise à jour en entier.
+La mise à jour d'une machine ajoute les lanes qu'elle n'a pas encore, à la demande : une lane que la machine n'a jamais eue reçoit ses unités, et son premier <span lang="en">Load</span> depuis le cockpit la prépare, sous votre compte, sans sudo. Une lane déjà présente sur la machine est mise à jour en entier.
 
 ## Comment savoir qu'une mise à jour est sortie ?
 
-La vue Settings du cockpit indique si une version plus récente est sortie et vous donne la commande qui met à jour la pile. Chaque version a ses notes sur [la page des versions sur GitHub](https://github.com/hasso5703/alzeo/releases).
+La vue <span lang="en">Settings</span> du cockpit indique si une version plus récente est sortie et vous donne la commande qui met à jour la pile. Chaque version a ses notes sur [la page des versions sur GitHub](https://github.com/hasso5703/alzeo/releases).

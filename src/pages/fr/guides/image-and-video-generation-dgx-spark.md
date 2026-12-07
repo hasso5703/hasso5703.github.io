@@ -60,7 +60,7 @@ Dans ComfyUI, un autre possesseur a mesuré FLUX.1-dev à 32,61 s à chaud et 1
 
 ## Que fait la lane d'images ?
 
-Cette lane, un modèle prêt à servir, fait de la génération d'images à partir de texte, de l'édition d'images et des images transparentes (RGBA). Son Turbo, la distillation en huit étapes du même modèle par Qwen, est un second checkpoint de la lane : environ quatre fois et demie plus rapide, et proche de la base sur les photographies, les portraits, les illustrations et le texte court. Une installation sans option met la lane sur la machine, et son premier Load construit son environnement d'exécution et récupère son checkpoint : 46 Go (34 Go de checkpoint, 12 Go d'environnement d'exécution et de sa construction). Le Turbo récupère 32,5 Go à la première bascule vers lui.
+Cette lane, un modèle prêt à servir, fait de la génération d'images à partir de texte, de l'édition d'images et des images transparentes (RGBA). Son Turbo, la distillation en huit étapes du même modèle par Qwen, est un second checkpoint de la lane : environ quatre fois et demie plus rapide, et proche de la base sur les photographies, les portraits, les illustrations et le texte court. Une installation sans option met la lane sur la machine, et son premier <span lang="en">Load</span> construit son environnement d'exécution et récupère son checkpoint : 46 Go (34 Go de checkpoint, 12 Go d'environnement d'exécution et de sa construction). Le Turbo récupère 32,5 Go à la première bascule vers lui.
 
 ## Quelle est la vitesse de génération vidéo ?
 
@@ -72,11 +72,11 @@ MiniMax-H3, servi avec la recette du cookbook de SGLang, fait de la vidéo à pa
 | Dont débruitage | 598,6 à 599,3 s | 102,5 à 104,1 s |
 | Dont décodage vidéo | 22,8 à 23,0 s | 22,8 à 23,0 s |
 
-Son premier Load demande environ 174 Go d'espace disque libre : 145 Go de checkpoint et d'adaptateur Turbo, 12 Go d'environnement d'exécution et de sa construction, 17 Go pour les caches propres à l'environnement d'exécution.
+Son premier <span lang="en">Load</span> demande environ 174 Go d'espace disque libre : 145 Go de checkpoint et d'adaptateur Turbo, 12 Go d'environnement d'exécution et de sa construction, 17 Go pour les caches propres à l'environnement d'exécution.
 
 ## Comment les utiliser ?
 
-Depuis le cockpit : dans sa vue Lanes, choisissez Qwen-Image 2.1 ou MiniMax-H3 et appuyez sur **Load**, une seule action qui change la lane lancée au démarrage, arrête la lane qui sert et démarre celle-ci. Ensuite, les vues Image et Video les pilotent. Les lanes écoutent sur `127.0.0.1:30020` et `127.0.0.1:30022`, sur la machine elle-même, et pas à travers l'API du port 30001.
+Depuis le cockpit : dans sa vue <span lang="en">Lanes</span>, choisissez Qwen-Image 2.1 ou MiniMax-H3 et appuyez sur **<span lang="en">Load</span>**, une seule action qui change la lane lancée au démarrage, arrête la lane qui sert et démarre celle-ci. Ensuite, les vues Image et <span lang="en">Video</span> les pilotent. Les lanes écoutent sur `127.0.0.1:30020` et `127.0.0.1:30022`, sur la machine elle-même, et pas à travers l'API du port 30001.
 
 Depuis un terminal, dans le dossier du dépôt sur la machine :
 

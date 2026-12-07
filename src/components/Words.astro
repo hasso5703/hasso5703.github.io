@@ -1,0 +1,9 @@
+---
+// A text of the page, its cockpit words marked lang="en" on a French page (src/i18n/en-words.ts).
+import { splitEn } from '../i18n/en-words';
+import type { Lang } from '../i18n/ui';
+interface Props { text: string; lang?: Lang }
+const { text, lang = 'en' } = Astro.props;
+const parts = lang === 'fr' ? splitEn(text) : [text];
+---
+{parts.map((p, i) => (i % 2 ? <span lang="en">{p}</span> : p))}

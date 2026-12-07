@@ -36,7 +36,7 @@ related:
 
 - Une configuration de fournisseur prête à l'emploi, pointée sur le proxy keepalive du port 30001.
 - Un lanceur `oc` qui lève le plafond caché d'opencode de 32 000 jetons en sortie.
-- Des limites ajustées au pool que la lane obtient au démarrage, par l'installeur, puis à nouveau à chaque Load dans le cockpit.
+- Des limites ajustées au pool que la lane obtient au démarrage, par l'installeur, puis à nouveau à chaque <span lang="en">Load</span> dans le cockpit.
 - Des variantes d'effort de raisonnement.
 - Un gabarit de conversation (chat template) corrigé pour les clients agentiques.
 

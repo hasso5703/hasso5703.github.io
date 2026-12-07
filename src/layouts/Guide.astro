@@ -4,6 +4,7 @@
 // (src/pages/fr/guides/) says `lang: fr` in its frontmatter.
 import Base from './Base.astro';
 import Crumbs from '../components/Crumbs.astro';
+import { markEnHtml } from '../i18n/en-words';
 import Command from '../components/Command.astro';
 import Faq from '../components/Faq.astro';
 import { SITE } from '../data/site';
@@ -55,7 +56,7 @@ const jsonld = [
       <h1>{fm.h1}</h1>
     </header>
     <div class="prose guide">
-      <p class="answer" set:html={fm.answer} />
+      <p class="answer" set:html={lang === 'fr' ? markEnHtml(fm.answer) : fm.answer} />
       <slot />
     </div>
     {fm.install !== false && (
@@ -68,7 +69,7 @@ const jsonld = [
     {fm.faq?.length ? (
       <section class="section" style="padding-top:72px" aria-labelledby="faq-h">
         <div class="section-head"><h2 id="faq-h">{t.questions}</h2></div>
-        <Faq items={fm.faq} />
+        <Faq items={fm.faq} lang={lang} />
       </section>
     ) : null}
     <section style="padding-bottom:96px">

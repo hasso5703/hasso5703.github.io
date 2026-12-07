@@ -2,6 +2,7 @@
 import { getLanes } from '../data/lanes.fr';
 import { siteText } from '../data/site.fr';
 import { ui, type Lang } from '../i18n/ui';
+import Words from './Words.astro';
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
 const lanes = getLanes(lang);
@@ -35,8 +36,8 @@ const first = lanes[0];
       <p class="pool-caption">{t.pool.before}<b data-f="name">{first.name}</b>{t.pool.after}</p>
     </div>
     <p class="metric"><span class:list={['v', first.value.length > 7 && 'long']} data-f="value">{first.value}</span><span class="u" data-f="unit">{first.unit}</span></p>
-    <p class="metric-what" data-f="what">{first.what}</p>
-    <ul class="lane-facts" data-f="facts">{first.facts.map((f) => <li>{f}</li>)}</ul>
+    <p class="metric-what" data-f="what"><Words text={first.what} lang={lang} /></p>
+    <ul class="lane-facts" data-f="facts">{first.facts.map((f) => <li><Words text={f} lang={lang} /></li>)}</ul>
     <p class="lane-build" data-f="build">{first.build[0].toUpperCase() + first.build.slice(1)}.</p>
     <dl class="receipt">
       <dt>{t.receipt.measuredOn}</dt><dd>{t.receipt.reference(box)}</dd>
@@ -49,6 +50,7 @@ const first = lanes[0];
 <script type="application/json" id="lanes-data" set:html={JSON.stringify(lanes)} />
 
 <script>
+  import { splitEn } from '../i18n/en-words';
   type Lane = {
     id: string; name: string; hue: string; value: string; unit: string; what: string; facts: string[]; build: string;
     receipt: { method: string; source: string; href: string };
@@ -60,6 +62,10 @@ const first = lanes[0];
     const panel = root.querySelector<HTMLElement>('#lane-panel')!;
     const fill = panel.querySelector<HTMLElement>('.fill')!;
     const f = (k: string) => panel.querySelector<HTMLElement>(`[data-f="${k}"]`)!;
+    // A French page marks the cockpit's English words lang="en", as the server-rendered lane does (Words.astro).
+    const french = document.documentElement.lang === 'fr';
+    const words = (text: string) =>
+      (french ? splitEn(text) : [text]).map((p, i) => (i % 2 ? Object.assign(document.createElement('span'), { lang: 'en', textContent: p }) : p));
 
     const show = (id: string, focus = false) => {
       const lane = data.find((l) => l.id === id);
@@ -77,8 +83,8 @@ const first = lanes[0];
       v.textContent = lane.value;
       v.classList.toggle('long', lane.value.length > 7);
       f('unit').textContent = lane.unit;
-      f('what').textContent = lane.what;
-      f('facts').replaceChildren(...lane.facts.map((x) => Object.assign(document.createElement('li'), { textContent: x })));
+      f('what').replaceChildren(...words(lane.what));
+      f('facts').replaceChildren(...lane.facts.map((x) => { const li = document.createElement('li'); li.append(...words(x)); return li; }));
       f('build').textContent = lane.build[0].toUpperCase() + lane.build.slice(1) + '.';
       f('method').textContent = lane.receipt.method;
       const src = f('source') as HTMLAnchorElement;

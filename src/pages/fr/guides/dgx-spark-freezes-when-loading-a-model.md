@@ -105,4 +105,4 @@ Oui, et la lane Qwen3.8 Flash-Next FP4-Local l'a montré. À chacun de ses douze
 
 ## Et sur un DGX Spark de 64 Go ?
 
-Sur un DGX Spark de 64 Go, l'installeur lit la classe de la machine dans son MemTotal et n'installe que ce qui lui convient. Une lane qui exige une machine de 128 Go est refusée avant qu'un seul octet soit téléchargé, dans l'installeur, dans `switch-model.sh` et dans le Load du cockpit.
+Sur un DGX Spark de 64 Go, l'installeur lit la classe de la machine dans son MemTotal et n'installe que ce qui lui convient. Une lane qui exige une machine de 128 Go est refusée avant qu'un seul octet soit téléchargé, dans l'installeur, dans `switch-model.sh` et dans le <span lang="en">Load</span> du cockpit.
