@@ -6,6 +6,7 @@ title: "Génération d'images et de vidéos sur DGX Spark, mesurée"
 description: "Sur DGX Spark, Qwen-Image 2.1 fait une image 1024×1024 en 7,5 s avec son Turbo, et MiniMax-H3 4 s de vidéo sonore en deux minutes environ."
 h1: "Génération d'images et de vidéos sur un DGX Spark"
 published: "2026-10-26"
+updated: "2026-12-07"
 answer: "Cet installeur sert Qwen-Image 2.1 sur SGLang Diffusion : une image 1024×1024 prend 34,3 s en 40 étapes et <strong>7,5 s</strong> avec son Turbo en huit étapes. MiniMax-H3 fait 4 s de vidéo 480P avec sa bande sonore en 126,2 à 127,9 s avec son adaptateur Turbo, et en 622,8 à 632,5 s en 50 étapes sans lui. Les deux tournent sur un DGX Spark de 128 Go et se pilotent depuis le cockpit."
 faq:
   - q: "Combien de temps un DGX Spark met-il pour faire une image ?"

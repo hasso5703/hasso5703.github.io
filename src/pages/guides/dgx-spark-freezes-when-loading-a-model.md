@@ -5,6 +5,7 @@ title: "DGX Spark freezes when loading a model: the unified-memory trap"
 description: "SGLang misses 25-40 GB of transient allocations on a DGX Spark, and a pool pushed to zero freezes it. Why it happens, how to see it coming and how to avoid it."
 h1: "Why does my DGX Spark freeze when a model loads?"
 published: "2026-10-26"
+updated: "2026-12-07"
 answer: "On a GB10, SGLang's memory accounting does not see <strong>25-40 GB</strong> of transient allocations (the flashinfer fp8 autotuner and CUDA graph capture), so a memory fraction set too high can drive host available memory to zero and take SSH down with it until a power cycle. The installer pins the 27B at <strong>0.76</strong> in its default 1M mode, with the autotuner disabled (0.80 was measured crashing under 3 concurrent requests), which leaves <strong>21.30 GiB</strong> of GPU-side headroom after graph capture, and adds a start guard and a 3 GiB memory floor."
 faq:
   - q: "Why does SSH stop answering on my DGX Spark while a model loads?"

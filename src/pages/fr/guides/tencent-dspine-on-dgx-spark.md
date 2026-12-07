@@ -6,6 +6,7 @@ title: "Tencent DSpine sur DGX Spark : mesuré face à DFlash2"
 description: "Le modèle brouillon DSpine de Tencent sur DGX Spark (GB10) : 60,4 tok/s contre 67,3 pour DFlash2 sur la même machine, et des jetons parasites en échantillonné."
 h1: "Tencent DSpine vaut-il la peine sur un DGX Spark ?"
 published: "2026-11-10"
+updated: "2026-12-07"
 answer: "Pas aujourd'hui. Sur un DGX Spark (GB10, 128 Go), le modèle brouillon DSpine de Tencent pour Qwen3.8-27B a mesuré <strong>60,4 tok/s</strong> sur des prompts courts en glouton, contre <strong>67,3</strong> pour le modèle brouillon DFlash2 qu'Alzeo sert sur la même machine (le passage du milieu sur trois, de chaque côté). Avec l'échantillonnage, 23 réponses sur 24 portaient des <code>!</code> parasites à la place de vrais jetons : sur ce matériel, c'est donc glouton seulement. Mesuré le 2026-11-09 sur une seule machine de référence."
 faq:
   - q: "DSpine tourne-t-il sur un DGX Spark ?"

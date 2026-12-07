@@ -6,6 +6,7 @@ title: "NVFP4 de Qwen3.8-27B sur DGX Spark : NVIDIA contre RadixArk"
 description: "Deux NVFP4 de Qwen3.8-27B sur un DGX Spark, même moteur et mêmes réglages : même vitesse, même mémoire, MMLU 437 contre 446 sur 500. Aucun n'est meilleur."
 h1: "Quel NVFP4 de Qwen3.8-27B faire tourner sur un DGX Spark ?"
 published: "2026-11-11"
+updated: "2026-12-07"
 answer: "L'un ou l'autre : sur la même machine, avec le même moteur et les mêmes réglages, les deux se valent. Celui de NVIDIA a décodé seul à 66,4 et 69,6 tok/s contre 64,8 et 69,1 pour celui de RadixArk, a laissé la même mémoire libre et le même pool KV, et a obtenu 246, 437 et 156 contre 248, 446 et 157 sur GSM8K, MMLU et HumanEval, des écarts qu'un seul passage ne distingue pas du bruit. Celui de NVIDIA est <strong>un peu plus proche de la référence FP8</strong> jeton par jeton (7 % de divergence en moins), ce que les bancs ne montrent pas. Alzeo garde celui de RadixArk, que sa lane 27B sert déjà."
 faq:
   - q: "Le NVFP4 de Qwen3.8-27B de NVIDIA est-il meilleur que celui de RadixArk sur un DGX Spark ?"

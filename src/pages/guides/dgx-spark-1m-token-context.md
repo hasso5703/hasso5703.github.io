@@ -5,6 +5,7 @@ title: "DGX Spark 1M-token context: which models serve it, what it costs"
 description: "A new 128 GB DGX Spark serves Qwen4 35B-A3B at its whole 1,048,576-token window, the 27B 1,010,000. The KV pool, the other 1M lanes, prefill times, how to switch."
 h1: "Can a DGX Spark run a 1M-token context?"
 published: "2026-10-26"
+updated: "2026-12-07"
 answer: "Yes, on a 128 GB box. Since v1.63.0 a new box serves Qwen4 35B-A3B at its <strong>whole window of 1,048,576 tokens</strong>, with a KV cache of 1,309,760 tokens. The 27B, a Load away, serves a <strong>1,010,000-token window</strong> (YaRN, its default since v1.12.1), and the Nemotron 3.5 Super VL and Ornith 1.5 122B lanes serve <strong>1,048,576</strong> tokens. On the 27B the KV pool decided at boot is the real limit, <strong>832,993 to 922,094 tokens</strong> over sixteen boots, and the installer fits the client limits to the pool your boot got."
 faq:
   - q: "Is the 1M context on by default on a DGX Spark?"

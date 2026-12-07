@@ -6,6 +6,7 @@ title: "SGLang vs vLLM vs llama.cpp : mesurés sur un même DGX Spark"
 description: "SGLang, vLLM et llama.cpp sur DGX Spark : le modèle brouillon et le contenu pèsent plus que le moteur. Code : SGLang + DSpark 28-32 tok/s, llama.cpp 25-26."
 h1: "Quel moteur d'inférence faire tourner sur un DGX Spark ?"
 published: "2026-10-26"
+updated: "2026-12-07"
 answer: "Sur un DGX Spark, le modèle brouillon et ce que vous générez comptent plus que le moteur : avec le même checkpoint Qwen3.8-27B et le même modèle brouillon, un passage sur vLLM chez un possesseur et le SGLang de ce dépôt sont arrivés dans la même fourchette. Sur la même batterie, un modèle brouillon par blocs sur SGLang menait sur le code (<strong>28 à 32 tok/s</strong>, contre 25 à 26 pour llama.cpp réglé), alors que de simples têtes MTP tenaient mieux sur la prose libre. Cet installeur fait tourner Qwen3.8-27B et Flash-Next sur SGLang et cinq autres lanes (des modèles prêts à servir) sur vLLM, avec un moteur choisi modèle par modèle."
 faq:
   - q: "vLLM ou SGLang : lequel est le plus rapide sur un DGX Spark ?"

@@ -6,6 +6,7 @@ title: "Faire tourner un LLM local sur DGX Spark : quatre façons mesurées"
 description: "Ollama, les playbooks NVIDIA, un moteur à régler ou un installeur en une commande : ce que chacun exige sur DGX Spark, et les vitesses mesurées."
 h1: "Comment faire tourner un LLM local sur un DGX Spark"
 published: "2026-10-26"
+updated: "2026-12-07"
 rank: 1
 answer: "Quatre façons, de la plus rapide à mettre en route à la plus rapide à l'usage : Ollama, les playbooks de NVIDIA, un moteur que vous réglez vous-même, ou un installeur qui l'épingle et le règle pour vous. La vitesse dépend moins du moteur que de la quantification, du modèle brouillon et des réglages mémoire : sans décodage spéculatif, un 32B dense lit tous ses poids à chaque jeton (le tableau d'Ollama lui-même : 9,411 tok/s pour qwen3 32B), alors que ce projet mesure Qwen3.8 27B entre <strong>74,1 et 77,4 tok/s</strong> avec NVFP4 et un modèle brouillon DFlash2, horloge GPU plafonnée à 2 000 MHz."
 faq:

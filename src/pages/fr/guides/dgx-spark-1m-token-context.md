@@ -6,6 +6,7 @@ title: "DGX Spark, contexte de 1M de jetons : quels modèles, à quel coût"
 description: "Un DGX Spark neuf de 128 Go sert Qwen4 35B-A3B à toute sa fenêtre de 1 048 576 jetons, la 27B 1 010 000. Pool KV, autres lanes 1M, préremplissage, bascule."
 h1: "Un DGX Spark peut-il gérer un contexte de 1M de jetons ?"
 published: "2026-10-26"
+updated: "2026-12-07"
 answer: "Oui, sur une machine de 128 Go. Depuis la v1.63.0, une machine neuve sert Qwen4 35B-A3B à <strong>toute sa fenêtre de 1 048 576 jetons</strong>, avec un cache KV de 1 309 760 jetons. La 27B, à un clic sur Load, sert une <strong>fenêtre de 1 010 000 jetons</strong> (YaRN, son réglage par défaut depuis la v1.12.1), et les lanes Nemotron 3.5 Super VL et Ornith 1.5 122B (une lane est un modèle prêt à servir) servent <strong>1 048 576</strong> jetons. Sur la 27B, la vraie limite est le pool KV décidé au démarrage, <strong>de 832 993 à 922 094 jetons</strong> sur seize démarrages, et l'installeur ajuste les limites des clients au pool obtenu à votre démarrage."
 faq:
   - q: "Le contexte 1M est-il activé par défaut sur un DGX Spark ?"

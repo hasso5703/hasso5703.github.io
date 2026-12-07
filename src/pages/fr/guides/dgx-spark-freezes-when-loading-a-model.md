@@ -6,6 +6,7 @@ title: "DGX Spark figé au chargement d'un modèle : la mémoire unifiée"
 description: "Sur DGX Spark, SGLang ne voit pas 25 à 40 Go d'allocations transitoires, et un pool poussé à zéro le fige. Pourquoi, comment le voir venir et comment l'éviter."
 h1: "Pourquoi mon DGX Spark se fige-t-il au chargement d'un modèle ?"
 published: "2026-10-26"
+updated: "2026-12-07"
 answer: "Sur un GB10, la comptabilité mémoire de SGLang ne voit pas <strong>25 à 40 Go</strong> d'allocations transitoires (l'autotuner fp8 de flashinfer et la capture des graphes CUDA) : une fraction mémoire réglée trop haut peut donc faire tomber à zéro la mémoire disponible de l'hôte et emporter SSH avec elle, jusqu'à un redémarrage électrique. L'installeur épingle la 27B à <strong>0,76</strong> dans son mode 1M par défaut, avec l'autotuner désactivé (à 0,80, un plantage a été mesuré sous 3 requêtes simultanées), ce qui laisse <strong>21,30 Gio</strong> de marge côté GPU après la capture des graphes, et il ajoute une garde de démarrage et un plancher mémoire de 3 Gio."
 faq:
   - q: "Pourquoi SSH cesse-t-il de répondre sur mon DGX Spark pendant qu'un modèle se charge ?"

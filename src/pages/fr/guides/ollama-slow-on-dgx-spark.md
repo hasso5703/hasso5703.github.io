@@ -6,6 +6,7 @@ title: "Ollama lent sur DGX Spark ? Retours des possesseurs et mesures"
 description: "Des possesseurs trouvent Ollama lent sur DGX Spark. Leurs pistes, quoi vérifier, et un test sur un même banc : vLLM 60,7 tok/s, Ollama 42,1 sur GPT-OSS-120B."
 h1: "Pourquoi Ollama est-il lent sur mon DGX Spark ?"
 published: "2026-10-26"
+updated: "2026-12-07"
 answer: "Ce projet n'a jamais mesuré Ollama. Les possesseurs qui l'ont trouvé lent sur un Spark pointent trois choses : un modèle qui tourne sur le CPU au lieu du GPU, l'image Docker d'Ollama, et les modèles denses, dont chaque poids est lu à chaque jeton. Dans le test d'un possesseur, avec le même banc de mesure pour chaque moteur, vLLM devançait Ollama en requête seule sur trois modèles sur quatre (<strong>60,7 contre 42,1 tok/s</strong> sur GPT-OSS-120B), et sur les quatre à 8 requêtes simultanées, où le débit total d'Ollama restait à son chiffre sur un seul flux."
 faq:
   - q: "Alzeo a-t-il mesuré Ollama ?"

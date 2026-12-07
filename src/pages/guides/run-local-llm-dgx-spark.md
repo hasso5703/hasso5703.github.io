@@ -5,6 +5,7 @@ title: "How to run a local LLM on a DGX Spark: four ways, measured"
 description: "Ollama, NVIDIA's playbooks, an engine you tune or a one-command installer: how each runs an LLM on a DGX Spark, what it asks of you, and the speeds measured."
 h1: "How to run a local LLM on a DGX Spark"
 published: "2026-10-26"
+updated: "2026-12-07"
 rank: 1
 answer: "Four ways, from the quickest to start to the fastest to run: Ollama, NVIDIA's playbooks, an engine you tune yourself, or an installer that pins and tunes it for you. The speed depends less on the engine than on the quantization, the drafter and the memory settings: without speculative decoding a dense 32B reads all its weights at every token (Ollama's own table: 9.411 tok/s for qwen3 32B), while this project measures Qwen3.8 27B at <strong>74.1 to 77.4 tok/s</strong> with NVFP4 and a DFlash2 drafter, the GPU clock capped at 2,000 MHz."
 faq:

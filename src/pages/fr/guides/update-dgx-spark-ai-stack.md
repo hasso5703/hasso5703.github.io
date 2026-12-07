@@ -6,6 +6,7 @@ title: "Mettre à jour la pile d'IA d'un DGX Spark sans rien casser"
 description: "Une seule commande installe et met à jour la pile d'IA d'un DGX Spark : images et checkpoints épinglés, vos choix conservés, le modèle qui sert prouvé."
 h1: "Mettre à jour la pile d'IA d'un DGX Spark sans rien casser"
 published: "2026-10-26"
+updated: "2026-12-07"
 answer: "Relancez la commande qui l'a installée. Elle met à jour le dépôt, puis lance l'installeur épinglé : les images de moteur sont épinglées par leur empreinte et les checkpoints par leur révision, vos choix sont retenus, et la lane (un modèle prêt à servir) qui sert prouve qu'elle sert avant la fin de la mise à jour."
 faq:
   - q: "Comment mettre à jour les modèles et les moteurs d'IA de mon DGX Spark ?"

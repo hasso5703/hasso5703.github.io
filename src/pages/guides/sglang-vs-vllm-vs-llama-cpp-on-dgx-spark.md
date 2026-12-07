@@ -5,6 +5,7 @@ title: "SGLang vs vLLM vs llama.cpp on DGX Spark: measured on one box"
 description: "SGLang, vLLM and llama.cpp on one DGX Spark: the drafter and the content matter more than the engine. Code: 28-32 tok/s SGLang with DSpark, 25-26 llama.cpp."
 h1: "Which inference engine should you run on a DGX Spark?"
 published: "2026-10-26"
+updated: "2026-12-07"
 answer: "On a DGX Spark the drafter and what you generate matter more than the engine: with the same Qwen3.8-27B checkpoint and the same drafter, an owner's vLLM run and this repo's SGLang landed in the same band. On the same battery, a block drafter on SGLang led on code (<strong>28-32 tok/s</strong>, against 25-26 for tuned llama.cpp), while plain MTP heads held up better on free prose. This installer runs Qwen3.8-27B and Flash-Next on SGLang and five other lanes on vLLM, chosen model by model."
 faq:
   - q: "Is vLLM or SGLang faster on a DGX Spark?"

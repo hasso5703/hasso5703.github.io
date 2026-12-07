@@ -5,6 +5,7 @@ title: "TensorFold vs vLLM on a DGX Spark: one checkpoint, measured"
 description: "TensorFold 1.2.5 against vLLM on a DGX Spark, same 176B FP4 checkpoint: 69.7 against 55.3 tok/s alone, 80 s to load against 331 s, cold prefill 25% slower."
 h1: "Is TensorFold faster than vLLM on a DGX Spark?"
 published: "2026-11-10"
+updated: "2026-12-07"
 answer: "On one box and one checkpoint, yes for decoding and no for a cold prompt. With NVIDIA's Qwen3.8-Flash-Next FP4-Local (176B), TensorFold 1.2.5 decoded <strong>26% faster</strong> than vLLM alone (69.7 against 55.3 tok/s, greedy), loaded in 80 s against 331 s and kept 21.9 GiB of memory free at its lowest against 8.3. Its cold prefill was <strong>25% slower</strong> on a 133,370-token prompt. Measured on 2026-11-10. Alzeo still serves this lane on vLLM."
 faq:
   - q: "Is TensorFold faster than vLLM on a DGX Spark?"

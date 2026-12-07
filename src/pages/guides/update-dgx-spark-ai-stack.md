@@ -5,6 +5,7 @@ title: "Update the AI stack of a DGX Spark without breaking it"
 description: "One command installs and updates the AI stack of a DGX Spark: pinned images and checkpoints, your choices kept, the serving model proved."
 h1: "Update the AI stack of a DGX Spark without breaking it"
 published: "2026-10-26"
+updated: "2026-12-07"
 answer: "Run the same command that installed it. It updates the repo, then runs the pinned installer: engine images are pinned by digest and checkpoints by revision, your choices are remembered, and the lane that serves proves it serves before the update ends."
 faq:
   - q: "How do I update the AI models and engines on my DGX Spark?"

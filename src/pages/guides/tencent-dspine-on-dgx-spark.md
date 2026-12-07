@@ -5,6 +5,7 @@ title: "Tencent DSpine on a DGX Spark: measured against DFlash2"
 description: "Tencent's DSpine drafter on a DGX Spark (GB10): 60.4 tok/s against 67.3 for DFlash2 on the same box, and sampled answers carry stray tokens. Greedy only."
 h1: "Is Tencent's DSpine worth running on a DGX Spark?"
 published: "2026-11-10"
+updated: "2026-12-07"
 answer: "Not today. On a DGX Spark (GB10, 128 GB), Tencent's DSpine drafter for Qwen3.8-27B measured <strong>60.4 tok/s</strong> on short greedy prompts, against <strong>67.3</strong> for the DFlash2 drafter Alzeo serves on the same box (the middle of three runs each). With sampling on, 23 of 24 answers carried stray <code>!</code> characters where real tokens belonged, so on this hardware it is greedy only. Measured on 2026-11-09 on one reference box."
 faq:
   - q: "Does DSpine run on a DGX Spark?"

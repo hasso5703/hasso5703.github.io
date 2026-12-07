@@ -5,6 +5,7 @@ title: "Ollama slow on DGX Spark? What owners report, what is measured"
 description: "Owners report Ollama slow on DGX Spark. What they found, what to check, and one same-harness test: 60.7 tok/s on vLLM against 42.1 on Ollama for GPT-OSS-120B."
 h1: "Why is Ollama slow on my DGX Spark?"
 published: "2026-10-26"
+updated: "2026-12-07"
 answer: "This project never measured Ollama. Owners who found it slow on a Spark point at three things: a model running on the CPU instead of the GPU, Ollama's Docker image, and dense models, whose every weight is read at each token. In one owner's same-harness test, vLLM led Ollama alone on three of four models (<strong>60.7 against 42.1 tok/s</strong> on GPT-OSS-120B) and on all four at 8 concurrent requests, where Ollama's total stayed at its single-stream figure."
 faq:
   - q: "Has Alzeo benchmarked Ollama?"
