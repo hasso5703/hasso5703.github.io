@@ -51,6 +51,7 @@ const en = {
     gb64: '64 GB DGX Spark',
     enterprise: 'For organizations',
     support: 'Support the project',
+    accessibility: 'Accessibility',
     note: (box: string, updated: string) =>
       `Open source under the MIT license. The project's own numbers are point-in-time measurements on ${box}, with ` +
       "their method in the repo. Numbers from owners' reports are attributed and linked. DGX Spark, DGX OS and GB10 are " +
@@ -266,6 +267,7 @@ const fr: UI = {
     gb64: 'DGX Spark de 64 Go',
     enterprise: 'Pour les organisations',
     support: 'Soutenir le projet',
+    accessibility: 'Accessibilité',
     note: (box: string, updated: string) =>
       `Open source sous licence MIT. Les chiffres propres au projet sont des mesures ponctuelles sur ${box}, avec leur ` +
       'méthode dans le dépôt. Les chiffres tirés des retours de possesseurs sont attribués et accompagnés de leur lien. ' +

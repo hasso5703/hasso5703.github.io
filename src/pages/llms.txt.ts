@@ -30,6 +30,7 @@ export function GET() {
     ...guides.map((g) => `- [${g.h1}](${SITE.url}/guides/${g.slug}/): ${g.description}`),
     `- [Every GB10 machine](${SITE.url}/machines/)`,
     ...machines.map((m) => `- [${m.name}](${SITE.url}/machines/${m.slug}/): ${m.memoryNote}`),
+    `- [Accessibility](${SITE.url}/accessibility/): what the site and the cockpit do for a screen reader and the keyboard, what does not work yet, and how to report a barrier`,
     '',
     '## Source',
     `- [Repository](${SITE.repo})`,

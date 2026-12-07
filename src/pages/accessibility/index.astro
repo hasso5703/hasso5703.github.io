@@ -1,0 +1,94 @@
+---
+// What the site and the cockpit do for a screen reader and the keyboard, what does not work yet, and how to report a
+// barrier. The cockpit's part says "in v1.64.0" only for what that release's notes say it contains.
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { SITE } from '../../data/site';
+
+const path = '/accessibility/';
+const title = 'Accessibility: Alzeo with a screen reader and the keyboard';
+const description =
+  'What the Alzeo site and its cockpit do for a screen reader and a keyboard alone, what does not work yet, and how to ' +
+  'report a barrier.';
+const published = '2026-12-07';
+const checkedVersion = 'v1.63.3';
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE.name, item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Accessibility', item: SITE.url + path },
+    ],
+  },
+];
+---
+<Base title={title} description={description} path={path} jsonld={jsonld} type="article">
+  <div class="wrap">
+    <header class="page-head">
+      <Crumbs items={[{ label: SITE.name, href: '/' }, { label: 'Accessibility' }]} />
+      <h1>Alzeo with a screen reader and the keyboard</h1>
+      <p class="lead">What this site and the cockpit do for a screen reader and a keyboard alone, what does not work yet, and how to tell us about a barrier.</p>
+    </header>
+
+    <div class="prose">
+      <p class="answer">
+        This site is built to be read with a screen reader and used with a keyboard alone. The cockpit, the page your box
+        serves, gets the same in its next release, <strong>v1.64.0</strong>: until then, some of its tasks need a mouse.
+        If something stops you, <a href="#report">tell us where</a>.
+      </p>
+
+      <h2>This site</h2>
+      <ul>
+        <li>Each page has one h1 and headings that do not skip a level, so the list of headings is the page's outline.</li>
+        <li>Each page has a header with the main navigation, a main region and a footer, and a "Skip to content" link first; the pages under the home add a breadcrumb navigation. Each page says its language, and a page in French marks the cockpit's English words (Load, Lanes) as English.</li>
+        <li>Tables have column headers and row headers. On a phone, where a table turns into one block per row, the column names stay for a screen reader and are shown before each cell.</li>
+        <li>The install command is a named block, and its Copy button says when the command is copied.</li>
+        <li>The tour on the home page has a Pause button that says its state, and its scenes written out beside it. It does not play for a reader whose system asks for reduced motion.</li>
+        <li>The theme switch says whether the dark theme is on.</li>
+        <li>The keyboard focus is drawn on every page, at a contrast of 3:1 or more against its ground, the dark blocks included.</li>
+        <li>Pictures have text alternatives, and the makers' marks and icons that add nothing to the words are hidden from a screen reader.</li>
+        <li>The pages reflow down to 320 px wide without scrolling sideways; a wide table or a long command scrolls inside its own box.</li>
+      </ul>
+
+      <h2>The cockpit</h2>
+      <p>
+        The cockpit is the page your box serves on port 30090, from a laptop or a phone. For v1.64.0 it was audited view by
+        view with Chrome's accessibility tree and the keyboard alone, and each barrier found is fixed with a test that fails
+        without the fix. In v1.64.0:
+      </p>
+      <ul>
+        <li>Every task can be done from the keyboard: the file pickers of Transcription, OCR and Image's edit mode are reached by Tab and say what they take.</li>
+        <li>A switch of view is said: the focus goes to the view's heading, and the page's title names the view first.</li>
+        <li>A result is reached and said: a line says the task started and another what is ready, and the focus goes where the result appears.</li>
+        <li>Every control says what it is and what it acts on, and a button that cannot run says why.</li>
+        <li>The confirmation sheet is read whole as it opens, and what cannot be undone opens on Cancel.</li>
+        <li>A form's problem is tied to its field, and Image's and Video's choices are radio groups, one Tab stop each, moved by the arrow keys.</li>
+        <li>A Notifications page keeps every notice the cockpit has shown in this browser, with Read, Star and Pin on each.</li>
+      </ul>
+      <p>A calm mode is planned for a later release.</p>
+
+      <h2>What does not work yet</h2>
+      <ul>
+        <li>Until v1.64.0 is installed, the cockpit's file pickers cannot be reached without a mouse, so a transcription, an OCR or an image edit cannot be started from the keyboard; a switch of view is not said, and the focus does not go to a finished task's result.</li>
+        <li>The cockpit's Agent view shows opencode, a third party's interface, in a frame. In v1.64.0 the cockpit names the frame and says the way back to it, but what is inside the frame is opencode's own work, and so is its accessibility.</li>
+        <li>The home page's tour has no captions: what it shows is written beside it, scene by scene.</li>
+        <li>The site is checked with Chrome's accessibility tree and the keyboard, not yet with every screen reader. A report from yours is what tells us what it misses.</li>
+      </ul>
+
+      <h2 id="report">Report a barrier</h2>
+      <p>
+        Open a <a href={SITE.discussions}>discussion</a> or an <a href={SITE.repo + '/issues'}>issue</a> on GitHub, in English
+        or in French, and say:
+      </p>
+      <ul>
+        <li>the page of this site, or the view of the cockpit, and what you tried to do there;</li>
+        <li>your screen reader, or how you use the keyboard, and its version;</li>
+        <li>your browser and its version;</li>
+        <li>your system: Windows, macOS, Linux, Android or iOS.</li>
+      </ul>
+    </div>
+    <p class="updated" style="margin-top:28px;padding-bottom:96px">Published {published}. Last checked {published} against {SITE.name} {checkedVersion} and the notes of v1.64.0.</p>
+  </div>
+</Base>

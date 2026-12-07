@@ -1,0 +1,96 @@
+---
+// The accessibility page in French: the same sections as src/pages/accessibility/index.astro, in the same order. In
+// the text below, a French space before : ; ! ? and inside a number or before its unit is &nbsp; (U+00A0), and the
+// cockpit's English words are marked lang="en".
+import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import { SITE } from '../../../data/site';
+
+const lang = 'fr';
+const path = '/fr/accessibility/';
+const title = "Accessibilité : Alzeo avec un lecteur d'écran et le clavier";
+const description =
+  "Ce que le site d'Alzeo et son cockpit font pour un lecteur d'écran et pour le clavier seul, ce qui ne marche pas " +
+  'encore, et comment signaler un obstacle.';
+const published = '2026-12-07';
+const checkedVersion = 'v1.63.3';
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE.name, item: SITE.url + '/fr/' },
+      { '@type': 'ListItem', position: 2, name: 'Accessibilité', item: SITE.url + path },
+    ],
+  },
+];
+---
+<Base title={title} description={description} path={path} jsonld={jsonld} type="article" lang={lang}>
+  <div class="wrap">
+    <header class="page-head">
+      <Crumbs lang={lang} items={[{ label: SITE.name, href: '/fr/' }, { label: 'Accessibilité' }]} />
+      <h1>Alzeo avec un lecteur d'écran et le clavier</h1>
+      <p class="lead">Ce que ce site et le cockpit font pour un lecteur d'écran et pour le clavier seul, ce qui ne marche pas encore, et comment nous signaler un obstacle.</p>
+    </header>
+
+    <div class="prose">
+      <p class="answer">
+        Ce site est fait pour être lu avec un lecteur d'écran et utilisé au clavier seul. Le cockpit, la page que sert votre
+        machine, reçoit la même chose dans sa prochaine version, la <strong>v1.64.0</strong>&nbsp;: d'ici là, certaines de
+        ses tâches demandent une souris. Si quelque chose vous bloque, <a href="#report">dites-nous où</a>.
+      </p>
+
+      <h2>Ce site</h2>
+      <ul>
+        <li>Chaque page a un seul h1 et des titres qui ne sautent pas de niveau, si bien que la liste des titres est le plan de la page.</li>
+        <li>Chaque page a un en-tête avec la navigation principale, une région principale et un pied de page, et d'abord un lien «&nbsp;Aller au contenu&nbsp;»&nbsp;; les pages sous l'accueil ajoutent un fil d'Ariane. Chaque page dit sa langue, et une page en français marque comme anglais les mots anglais du cockpit (<span lang="en">Load</span>, <span lang="en">Lanes</span>).</li>
+        <li>Les tableaux ont des en-têtes de colonnes et de lignes. Sur un téléphone, où un tableau devient un bloc par ligne, les noms des colonnes restent pour un lecteur d'écran et s'affichent devant chaque cellule.</li>
+        <li>La commande d'installation est un bloc nommé, et son bouton Copier dit quand la commande est copiée.</li>
+        <li>La visite de la page d'accueil a un bouton Pause qui dit son état, et ses scènes écrites à côté d'elle. Elle ne se lance pas pour un lecteur dont le système demande moins d'animations.</li>
+        <li>Le bouton de thème dit si le thème sombre est actif.</li>
+        <li>Le focus du clavier est dessiné sur chaque page, avec un contraste de 3:1 ou plus sur son fond, blocs sombres compris.</li>
+        <li>Les images ont un texte de remplacement, et les logos des fabricants et les icônes qui n'ajoutent rien aux mots sont cachés au lecteur d'écran.</li>
+        <li>Les pages se réorganisent jusqu'à 320&nbsp;px de large sans défilement horizontal&nbsp;; un large tableau ou une longue commande défile dans son propre cadre.</li>
+      </ul>
+
+      <h2>Le cockpit</h2>
+      <p>
+        Le cockpit est la page que sert votre machine sur le port 30090, depuis un ordinateur portable ou un téléphone. Pour
+        la v1.64.0, il a été audité vue par vue avec l'arbre d'accessibilité de Chrome et le clavier seul, et chaque obstacle
+        trouvé est corrigé avec un test qui échoue sans le correctif. Dans la v1.64.0&nbsp;:
+      </p>
+      <ul>
+        <li>Chaque tâche se fait au clavier&nbsp;: les sélecteurs de fichiers de Transcription, d'OCR et du mode retouche d'Image s'atteignent par Tab et disent ce qu'ils prennent.</li>
+        <li>Un changement de vue est annoncé&nbsp;: le focus va au titre de la vue, et le titre de la page nomme la vue d'abord.</li>
+        <li>Un résultat est atteint et annoncé&nbsp;: une ligne dit que la tâche a commencé, une autre ce qui est prêt, et le focus va là où le résultat apparaît.</li>
+        <li>Chaque commande dit ce qu'elle est et sur quoi elle agit, et un bouton qui ne peut pas agir dit pourquoi.</li>
+        <li>La feuille de confirmation est lue en entier à son ouverture, et ce qui ne peut pas être annulé s'ouvre sur <span lang="en">Cancel</span>.</li>
+        <li>Le problème d'un formulaire est lié à son champ, et les choix d'Image et de <span lang="en">Video</span> sont des groupes de boutons radio, un arrêt de Tab chacun, parcourus aux flèches.</li>
+        <li>Une page Notifications garde chaque avis que le cockpit a montré dans ce navigateur, avec <span lang="en">Read</span>, <span lang="en">Star</span> et <span lang="en">Pin</span> sur chacun.</li>
+      </ul>
+      <p>Un mode calme est prévu dans une version ultérieure.</p>
+
+      <h2>Ce qui ne marche pas encore</h2>
+      <ul>
+        <li>Tant que la v1.64.0 n'est pas installée, les sélecteurs de fichiers du cockpit ne s'atteignent pas sans souris, si bien qu'une transcription, un OCR ou une retouche d'image ne peut pas être lancé au clavier&nbsp;; un changement de vue n'est pas annoncé, et le focus ne va pas au résultat d'une tâche finie.</li>
+        <li>La vue Agent du cockpit montre opencode, l'interface d'un tiers, dans un cadre. Dans la v1.64.0, le cockpit nomme ce cadre et dit comment en revenir, mais ce qui est dans le cadre est le travail d'opencode, et son accessibilité aussi.</li>
+        <li>La visite de la page d'accueil n'a pas de sous-titres&nbsp;: ce qu'elle montre est écrit à côté d'elle, scène par scène.</li>
+        <li>Le site est vérifié avec l'arbre d'accessibilité de Chrome et le clavier, pas encore avec chaque lecteur d'écran. Un signalement depuis le vôtre est ce qui nous dit ce qui lui échappe.</li>
+      </ul>
+
+      <h2 id="report">Signaler un obstacle</h2>
+      <p>
+        Ouvrez une <a href={SITE.discussions}>discussion</a> ou une <a href={SITE.repo + '/issues'}>issue</a> sur GitHub, en
+        français ou en anglais, et dites&nbsp;:
+      </p>
+      <ul>
+        <li>la page de ce site, ou la vue du cockpit, et ce que vous avez essayé d'y faire&nbsp;;</li>
+        <li>votre lecteur d'écran, ou votre façon d'utiliser le clavier, et sa version&nbsp;;</li>
+        <li>votre navigateur et sa version&nbsp;;</li>
+        <li>votre système&nbsp;: Windows, macOS, Linux, Android ou iOS.</li>
+      </ul>
+    </div>
+    <p class="updated" style="margin-top:28px;padding-bottom:96px">Publié le {published}. Dernière vérification le {published}, sur {SITE.name} {checkedVersion} et les notes de la v1.64.0.</p>
+  </div>
+</Base>
