@@ -16,10 +16,11 @@ const fm = frontmatter as {
   published: string; faq?: { q: string; a: string }[]; sources?: { label: string; href: string }[];
   related?: { label: string; href: string }[]; install?: boolean; installNote?: string;
   checked?: string; checkedVersion?: string;     // when this guide was read again, and against which version
+  updated?: string;                              // the last day its text changed, when after its date of check
 };
 const lang: Lang = fm.lang === 'fr' ? 'fr' : 'en';
 const t = ui[lang].guide;
-const checked = fm.checked ?? SITE.updated, checkedVersion = fm.checkedVersion ?? SITE.checkedVersion;
+const checked = fm.checked ?? SITE.checked, checkedVersion = fm.checkedVersion ?? SITE.checkedVersion;
 const home = localePath('/', lang);
 const index = localePath('/guides/', lang);
 const path = localePath(`/guides/${fm.slug}/`, lang);
@@ -30,7 +31,7 @@ const jsonld = [
     headline: fm.h1,
     description: fm.description,
     datePublished: fm.published,
-    dateModified: checked,
+    dateModified: fm.updated ?? checked,
     author: { '@type': 'Person', name: SITE.author.name, url: SITE.author.url },
     mainEntityOfPage: SITE.url + path,
     isBasedOn: (fm.sources ?? []).map((s) => s.href),

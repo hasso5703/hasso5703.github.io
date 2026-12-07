@@ -11,11 +11,14 @@ export const SITE = {
     '(ASUS, Dell, HP, Lenovo, MSI, GIGABYTE, Acer), into a private AI server in one command: measured ' +
     'model lanes, OpenAI and Anthropic APIs, and a local cockpit.',
   privacy: 'No prompt, image or video leaves the box.',
-  version: 'v1.62.0',            // the last release
-  versionDate: '2026-12-04',
-  checkedVersion: 'v1.46.2',     // what the pages and guides with no date of their own were read against, on `updated`
+  version: 'v1.63.3',            // the last release (gh release list -R hasso5703/alzeo)
+  versionDate: '2026-12-07',
+  // The pages and guides with no date of their own were read whole against checkedVersion on `checked`. A page read
+  // again later says its own date (a guide's frontmatter `checked`, the 64 GB page's own line).
+  checkedVersion: 'v1.46.2',
+  checked: '2026-11-10',
   firstRelease: '2026-08-15',
-  updated: '2026-11-10',
+  updated: '2026-12-07',         // the last day the site's content changed: the footer's date and the pages' dateModified
   forum: 'https://forums.developer.nvidia.com/t/380257',
   discussions: 'https://github.com/hasso5703/alzeo/discussions',
   releases: 'https://github.com/hasso5703/alzeo/releases',
