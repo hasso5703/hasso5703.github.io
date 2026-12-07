@@ -58,6 +58,29 @@ const en = {
       `Last updated ${updated}.`,
   },
   command: { label: 'The one command', copy: 'Copy', copied: 'Copied', fail: 'Select and copy' },
+  // The home page's tour (Tour.astro). Its scenes are what its frames show (public/media/tour-720.mp4, read frame by
+  // frame); each scene's title is the words written on the video, in English in both languages.
+  tour: {
+    video: 'The cockpit driving the box from a laptop and a phone',
+    watch: 'Watch the 49-second tour, with sound',
+    pause: 'Pause', pauseName: 'Pause the tour',
+    play: 'Play', playName: 'Play the tour',
+    title: 'What the tour shows',
+    note:
+      'The loop above plays the three scenes after the title; the 49-second tour, with sound, shows them all. It was ' +
+      'filmed from the cockpit when the project had seven lanes and was named dgx-spark-qwen38.',
+    scenes: [
+      ['Your own AI', 'The title.'],
+      ['One command.', 'A terminal runs the install command, and the installer\'s lines scroll by: the keepalive proxy, the engine serving the 27B, the cockpit, then the image, video, Kolibri, Nemotron and Nemotron Super lanes, and "Installed, verified, and enabled at boot."'],
+      ['Drive it from any screen.', 'The cockpit\'s Now view, on a laptop and on a phone.'],
+      ['Every gigabyte. Live.', 'The unified memory, read live from the box: about 103 of 121.6 GiB in use, and 18.0 GiB available, 15.0 above the 3 GiB floor.'],
+      ['A coding agent. 100% local.', 'In the cockpit\'s Agent view, the agent is asked for a small FastAPI service with a /health endpoint and a pytest test, and to run the test; it writes both files and the test passes, sped up as a pill in the corner says. Four clients are named: opencode, Claude Code, Hermes and pi.'],
+      ['Images. On your box.', 'The Image view makes a picture in 40 steps: a neon sign reading LOCAL AI over a wet street at night.'],
+      ['Video too. No cloud.', 'The Video view makes a clip, sped up (a pill says 26 min of real time): a fox running through a snowy forest.'],
+      ['7 AI lanes. One cockpit.', 'The seven lanes of the time, from Qwen3.8 27B to MiniMax-H3.'],
+      ['dgx-spark-qwen38', 'The project\'s name then: open source, MIT, a one-line install, on an NVIDIA DGX Spark and an ASUS Ascent GX10.'],
+    ] as [string, string][],
+  },
   receipt: {
     measuredOn: 'Measured on',
     reference: (box: string) => `${box}, the project's reference box`,
@@ -245,6 +268,27 @@ const fr: UI = {
       `cité ici. Dernière mise à jour : ${updated}.`,
   },
   command: { label: 'La seule commande', copy: 'Copier', copied: 'Copié', fail: 'Sélectionnez et copiez' },
+  tour: {
+    video: 'Le cockpit pilote la machine depuis un ordinateur portable et un téléphone',
+    watch: 'Regarder la visite de 49 secondes, avec le son',
+    pause: 'Pause', pauseName: 'Mettre la visite en pause',
+    play: 'Lire', playName: 'Lire la visite',
+    title: 'Ce que montre la visite',
+    note:
+      'La boucle ci-dessus joue les trois scènes qui suivent le titre ; la visite de 49 secondes, avec le son, les montre toutes. ' +
+      "Elle a été filmée depuis le cockpit quand le projet avait sept lanes et s'appelait dgx-spark-qwen38.",
+    scenes: [
+      ['Your own AI', 'Le titre.'],
+      ['One command.', "Un terminal lance la commande d'installation, et les lignes de l'installeur défilent : le proxy keepalive, le moteur qui sert la 27B, le cockpit, puis les lanes image, vidéo, Kolibri, Nemotron et Nemotron Super, et une dernière ligne qui dit tout installé, vérifié et activé au démarrage."],
+      ['Drive it from any screen.', 'La vue Now du cockpit, sur un ordinateur portable et sur un téléphone.'],
+      ['Every gigabyte. Live.', 'La mémoire unifiée, lue en direct sur la machine : environ 103 Gio utilisés sur 121,6, et 18,0 Gio disponibles, 15,0 au-dessus du plancher de 3 Gio.'],
+      ['A coding agent. 100% local.', "Dans la vue Agent du cockpit, on demande à l'agent un petit service FastAPI avec un point de terminaison /health et un test pytest, puis de lancer le test ; il écrit les deux fichiers et le test passe, en accéléré comme l'indique une pastille dans le coin. Quatre clients sont nommés : opencode, Claude Code, Hermes et pi."],
+      ['Images. On your box.', "La vue Image fait une image en 40 étapes : une enseigne au néon qui dit LOCAL AI au-dessus d'une rue mouillée, la nuit."],
+      ['Video too. No cloud.', 'La vue Video fait un clip, en accéléré (une pastille indique 26 min de temps réel) : un renard qui court dans une forêt enneigée.'],
+      ['7 AI lanes. One cockpit.', "Les sept lanes de l'époque, de Qwen3.8 27B à MiniMax-H3."],
+      ['dgx-spark-qwen38', "Le nom du projet à l'époque : open source, MIT, une installation en une ligne, sur un NVIDIA DGX Spark et un ASUS Ascent GX10."],
+    ],
+  },
   receipt: {
     measuredOn: 'Mesuré sur',
     reference: (box: string) => `${box}, la machine de référence du projet`,

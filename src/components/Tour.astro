@@ -1,0 +1,75 @@
+---
+// The home page's tour: a 9-second loop that plays muted (paused for a reader who asks for reduced motion), a visible
+// Pause/Play button named by its state, the 49-second tour with sound on demand, and what the tour shows, scene by
+// scene, for a reader who cannot see it.
+import Words from './Words.astro';
+import { ui, type Lang } from '../i18n/ui';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const t = ui[lang].tour;
+const en = lang === 'fr' ? 'en' : undefined;   // the scenes' titles are the English words written on the video
+---
+<figure class="tour" data-tour>
+  <div class="phone">
+    <video autoplay muted loop playsinline preload="metadata" poster="/media/tour-poster.webp" width="540" height="960" aria-label={t.video}>
+      <source src="/media/tour-loop.mp4" type="video/mp4" />
+    </video>
+    <button class="btn play" type="button" data-play>{t.watch}</button>
+  </div>
+  <figcaption class="tour-caption">
+    <button class="tour-pause" type="button" data-pause aria-label={t.pauseName}
+      data-pause-word={t.pause} data-pause-name={t.pauseName} data-play-word={t.play} data-play-name={t.playName}>
+      <svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 2h3v12H4zM9 2h3v12H9z"/></svg>
+      <svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 2l10 6-10 6z"/></svg>
+      <span data-word>{t.pause}</span>
+    </button>
+    <details class="tour-text">
+      <summary>{t.title}</summary>
+      <p>{t.note}</p>
+      <ol>
+        {t.scenes.map(([title, text]) => <li><span lang={en}>{title}</span> <Words text={text} lang={lang} /></li>)}
+      </ol>
+    </details>
+  </figcaption>
+</figure>
+<script>
+  const fig = document.querySelector<HTMLElement>('[data-tour]');
+  const vid = fig?.querySelector('video');
+  const pause = fig?.querySelector<HTMLButtonElement>('[data-pause]');
+  const word = pause?.querySelector<HTMLElement>('[data-word]');
+  // The button says what a press does: Pause while the video plays, Play while it is paused.
+  const say = () => {
+    if (!vid || !pause || !word) return;
+    const playing = !vid.paused && !vid.ended;
+    const d = pause.dataset;
+    word.textContent = (playing ? d.pauseWord : d.playWord) ?? '';
+    pause.setAttribute('aria-label', (playing ? d.pauseName : d.playName) ?? '');
+    pause.classList.toggle('is-paused', !playing);
+  };
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (vid && still) { vid.removeAttribute('autoplay'); vid.pause(); }
+  if (vid) {
+    for (const e of ['play', 'playing', 'pause', 'ended']) vid.addEventListener(e, say);
+    // Reduced motion: paused now. Otherwise the page says Pause until the video's own events say more, and an autoplay
+    // the browser declined, which leaves the video paused with no event, is read after a moment.
+    if (still) say();
+    setTimeout(say, 1500);
+  }
+  pause?.addEventListener('click', () => {
+    if (!vid) return;
+    if (vid.paused || vid.ended) vid.play().catch(() => {});
+    else vid.pause();
+  });
+  const btn = fig?.querySelector<HTMLButtonElement>('[data-play]');
+  btn?.addEventListener('click', () => {
+    if (!vid) return;
+    vid.loop = false;
+    vid.muted = false;
+    vid.controls = true;
+    vid.src = '/media/tour-720.mp4';
+    vid.play().catch(() => {});
+    btn.remove();
+    // The pressed button is gone: the focus goes to the video, whose own controls now play it.
+    vid.focus();
+  });
+</script>

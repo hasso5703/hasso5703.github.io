@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Command from '../components/Command.astro';
 import LanePool from '../components/LanePool.astro';
 import Faq from '../components/Faq.astro';
+import Tour from '../components/Tour.astro';
 import { SITE, gh } from '../data/site';
 import { lanes } from '../data/lanes';
 import { machines } from '../data/machines';
@@ -120,12 +121,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
           <a class="btn btn-ghost" href="#lanes">See the eighteen lanes</a>
         </div>
       </div>
-      <figure class="phone" data-tour>
-        <video autoplay muted loop playsinline preload="metadata" poster="/media/tour-poster.webp" width="540" height="960" aria-label="The cockpit driving the box from a laptop and a phone">
-          <source src="/media/tour-loop.mp4" type="video/mp4" />
-        </video>
-        <button class="btn play" type="button" data-play>Watch the 49-second tour, with sound</button>
-      </figure>
+      <Tour />
     </div>
   </section>
 
@@ -307,19 +303,3 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
     </div>
   </section>
 </Base>
-
-<script>
-  const fig = document.querySelector<HTMLElement>('[data-tour]');
-  const vid = fig?.querySelector('video');
-  if (vid && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { vid.removeAttribute('autoplay'); vid.pause(); }
-  const btn = fig?.querySelector<HTMLButtonElement>('[data-play]');
-  btn?.addEventListener('click', () => {
-    if (!vid) return;
-    vid.loop = false;
-    vid.muted = false;
-    vid.controls = true;
-    vid.src = '/media/tour-720.mp4';
-    vid.play().catch(() => {});
-    btn.remove();
-  });
-</script>
