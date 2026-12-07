@@ -15,7 +15,7 @@ faq:
   - q: "How do I know a newer release exists?"
     a: "The cockpit's Settings view shows whether a newer release is out and gives the command that updates the stack."
   - q: "Does an update download every model?"
-    a: "No. A lane the box never had gets its units, and its first Load from the cockpit prepares it. A lane already on the box is updated whole."
+    a: "No. A lane the box never had gets its units, and its first Load from the cockpit prepares it. A lane already on the box gets its new units and code, and anything large it needs (a new image or checkpoint) waits for its next Load, since v1.52.0."
 sources:
   - label: "README.md"
     href: "https://github.com/hasso5703/alzeo/blob/main/README.md"
@@ -42,7 +42,7 @@ Yes. Re-running the installer remembers the installed model, the context mode, t
 
 ## What about the lanes I never used?
 
-Updating a box adds the lanes it does not have yet, on demand: a lane the box never had gets its units, and its first Load from the cockpit prepares it, as you, with no sudo. A lane already on the box is updated whole.
+Updating a box adds the lanes it does not have yet, on demand: a lane the box never had gets its units, and its first Load from the cockpit prepares it, as you, with no sudo. A lane already on the box gets its new units and code, and anything large it needs (a new image or checkpoint) waits for its next Load, since v1.52.0.
 
 ## How do I know an update is out?
 

@@ -15,7 +15,7 @@ faq:
   - q: "Un DGX Spark peut-il servir des embeddings et un LLM en même temps ?"
     a: "Oui. Les deux lanes d'embeddings tournent sur les dix cœurs A725 et ne touchent jamais au GPU : elles cohabitent avec le modèle qui sert, quel qu'il soit. En charger une n'arrête rien."
   - q: "Quelle vitesse pour les embeddings sur le CPU d'un DGX Spark ?"
-    a: "Mistral Multimodal Embed 1B indexe 1 024 jetons/s et 1,2 photo/s, et une photo prend 0,91 s. pplx-embed v1 0.6B fait 381 jetons/s sur 16 entrées de 512 jetons. Les deux ont été mesurés sur un ASUS Ascent GX10."
+    a: "Mistral Multimodal Embed 1B indexe 1 024 jetons/s et 1,2 photo/s, et une photo prend 0,91 s. pplx-embed v1 0.6B fait 736 à 741 jetons/s sur 16 textes de 512 jetons. Les deux ont été mesurés sur un ASUS Ascent GX10."
   - q: "Lequel choisir pour des documents et du code ?"
     a: "pplx-embed. La fiche du modèle de Mistral met les documents, les contenus à OCR et le code hors de son domaine : il est fait pour les photos, et pour les phrases qui les retrouvent."
   - q: "Pourquoi pas sur le GPU ?"
@@ -40,8 +40,8 @@ related:
 | dimensions | 1 024 | 1 024 |
 | fait pour | documents, code, un index à interroger par des mots | les photos, et les phrases qui les retrouvent |
 | licence | MIT | Apache-2.0 |
-| mémoire au plus haut | 2,87 Gio | 6,4 Gio |
-| mesuré | 381 jetons/s | 1 024 jetons/s, 0,91 s par photo |
+| mémoire au plus haut | 2,3 Gio de poids et 1,1 Gio de plus | 6,4 Gio |
+| mesuré | 736 à 741 jetons/s | 1 024 jetons/s, 0,91 s par photo |
 | port sur la machine | 30028 | 30030 |
 
 ## Comment demander un vecteur ?
@@ -64,7 +64,7 @@ Rien à un modèle déjà chargé, et une part à celui qu'on charge après elle
 
 ## Les vecteurs sont-ils ceux qui sont publiés ?
 
-Oui. pplx-embed tourne sur text-embeddings-inference de Hugging Face, à un cosinus de 1,0 avec l'export ONNX du modèle sur dix textes. Le modèle de Mistral est servi par le serveur d'Alzeo, parce qu'aucun moteur ne le sert : comparé au code publié, les textes sont égaux au dernier bit en float32, et les images ont un cosinus de 1,000000.
+Oui. pplx-embed tourne sur le serveur d'Alzeo depuis la v1.61.0 : face aux vecteurs int8 de l'export ONNX du modèle sur 29 textes, ses vecteurs ont un cosinus de 0,99969 au moins, et chaque texte a le même plus proche voisin. Le modèle de Mistral est servi par le serveur d'Alzeo, parce qu'aucun moteur ne le sert : comparé au code publié, les textes sont égaux au dernier bit en float32, et les images ont un cosinus de 1,000000.
 
 ## Où sont les détails ?
 

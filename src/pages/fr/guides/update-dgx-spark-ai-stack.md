@@ -16,7 +16,7 @@ faq:
   - q: "Comment savoir qu'une version plus récente existe ?"
     a: "La vue Settings du cockpit indique si une version plus récente est sortie et donne la commande qui met à jour la pile."
   - q: "Une mise à jour télécharge-t-elle tous les modèles ?"
-    a: "Non. Une lane que la machine n'a jamais eue reçoit ses unités, et son premier Load depuis le cockpit la prépare. Une lane déjà présente sur la machine est mise à jour en entier."
+    a: "Non. Une lane que la machine n'a jamais eue reçoit ses unités, et son premier Load depuis le cockpit la prépare. Une lane déjà présente sur la machine reçoit ses nouvelles unités et son code, et ce qu'il lui faut de gros (une nouvelle image ou un nouveau checkpoint) attend son prochain Load, depuis la v1.52.0."
 sources:
   - label: "README.md"
     href: "https://github.com/hasso5703/alzeo/blob/main/README.md"
@@ -43,7 +43,7 @@ Oui. Relancer l'installeur retient le modèle installé, le mode de contexte, le
 
 ## Et les lanes que je n'ai jamais utilisées ?
 
-La mise à jour d'une machine ajoute les lanes qu'elle n'a pas encore, à la demande : une lane que la machine n'a jamais eue reçoit ses unités, et son premier <span lang="en">Load</span> depuis le cockpit la prépare, sous votre compte, sans sudo. Une lane déjà présente sur la machine est mise à jour en entier.
+La mise à jour d'une machine ajoute les lanes qu'elle n'a pas encore, à la demande : une lane que la machine n'a jamais eue reçoit ses unités, et son premier <span lang="en">Load</span> depuis le cockpit la prépare, sous votre compte, sans sudo. Une lane déjà présente sur la machine reçoit ses nouvelles unités et son code, et ce qu'il lui faut de gros (une nouvelle image ou un nouveau checkpoint) attend son prochain <span lang="en">Load</span>, depuis la v1.52.0.
 
 ## Comment savoir qu'une mise à jour est sortie ?
 

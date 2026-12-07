@@ -299,21 +299,21 @@ const fr: Record<string, Text> = {
   'pplx-embed-v1-0-6b': {
     kind: 'Vecteurs de textes, sur le CPU à côté de la lane qui sert',
     about:
-      "Le pplx-embed-v1-0.6b de Perplexity, 0,6B en float32 avec moyenne des jetons, servi par text-embeddings-inference 1.9.4 " +
-      "de Hugging Face sur le CPU, derrière le proxy du port 30001 avec la clé de la machine, sur /v1/embeddings. Il ne touche " +
+      "Le pplx-embed-v1-0.6b de Perplexity, 0,6B avec moyenne des jetons, servi sur le CPU par le serveur d'Alzeo, ses produits " +
+      "en bf16 sur les dix cœurs A725, derrière le proxy du port 30001 avec la clé de la machine, sur /v1/embeddings. Il ne touche " +
       "jamais au GPU\u00a0: son Load n'arrête rien, et rien ne s'arrête pour lui.",
-    what: '16 entrées de 512 jetons, médiane de 3, sur les dix cœurs A725, 2026-11-24',
+    what: "16 textes de 512 jetons en une requête, sur les dix cœurs A725, 2026-12-02 (TEI, qui la servait jusqu'à la v1.61.0, faisait 368)",
     facts: [
-      "1024 dimensions, cosinus 1,0 avec la référence ONNX sur dix textes, 2026-11-24",
-      'Prête en 10\u00a0s, et 2,87\u00a0Gio au pic de son conteneur, même mesure',
+      "1024 dimensions, cosinus de 0,99969 au moins avec les vecteurs int8 de l'export ONNX du modèle sur 29 textes, chaque plus proche voisin le même",
+      'Prête 7,1\u00a0s après son démarrage, et 1,1\u00a0Gio à elle au plus, à côté de ses 2,3\u00a0Gio de poids, 2026-12-02',
       'Elle tourne à côté de la lane qui sert, sur le CPU seul',
       'MIT',
     ],
-    build: "son export ONNX à la révision épinglée, sur l'image CPU arm64 1.9.4 de text-embeddings-inference, épinglée par son empreinte",
+    build: "le serveur d'Alzeo (pplx-server.py) sur le PyTorch de l'image SGLang de la lane 27B, épinglée par son empreinte, les poids à la révision épinglée",
     fits64: 'Non\u00a0: un DGX Spark de 64\u00a0Go la refuse, comme toute lane jamais lancée sur une telle machine.',
-    cockpit: 'son premier Load récupère environ 5\u00a0Go, pendant que la lane qui sert continue de servir',
+    cockpit: "son premier Load récupère environ 2,4\u00a0Go, et l'image de la lane 27B (environ 17\u00a0Go) sur une machine qui ne l'a pas, pendant que la lane qui sert continue de servir",
     beside: " tourne sur le CPU à côté de la lane qui occupe les 128\u00a0Go de mémoire unifiée\u00a0: son Load n'arrête rien, et rien ne s'arrête pour lui.",
-    method: "l'image épinglée avec les options moteur de l'unité, hors ligne, 2026-11-24",
+    method: "l'image de la lane avec les options de son unité, les dix cœurs A725 à leur travail et rien d'autre en marche, 2026-12-02",
   },
   'mistral-multimodal-embed-1b': {
     kind: 'Vecteurs de textes et d\u2019images dans un même espace, sur le CPU à côté de la lane qui sert',

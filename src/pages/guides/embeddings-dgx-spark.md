@@ -14,7 +14,7 @@ faq:
   - q: "Can a DGX Spark serve embeddings and an LLM at the same time?"
     a: "Yes. Both embeddings lanes run on the ten A725 cores and never touch the GPU, so they sit beside whichever model serves. Loading one stops nothing."
   - q: "How fast are embeddings on a DGX Spark's CPU?"
-    a: "Mistral Multimodal Embed 1B indexes 1,024 tokens/s and 1.2 photos/s, and one photo takes 0.91 s. pplx-embed v1 0.6B runs 381 tokens/s over 16 inputs of 512 tokens. Both were measured on an ASUS Ascent GX10."
+    a: "Mistral Multimodal Embed 1B indexes 1,024 tokens/s and 1.2 photos/s, and one photo takes 0.91 s. pplx-embed v1 0.6B runs 736 to 741 tokens/s over 16 texts of 512 tokens. Both were measured on an ASUS Ascent GX10."
   - q: "Which one for documents and code?"
     a: "pplx-embed. The card of Mistral's model puts documents, OCR-heavy content and code out of its scope: it is for photos, and for the sentences that find them."
   - q: "Why not on the GPU?"
@@ -39,8 +39,8 @@ related:
 | dimensions | 1,024 | 1,024 |
 | good for | documents, code, an index to search with words | photos, and the sentences that find them |
 | licence | MIT | Apache-2.0 |
-| memory at its highest | 2.87 GiB | 6.4 GiB |
-| measured | 381 tokens/s | 1,024 tokens/s, 0.91 s a photo |
+| memory at its highest | 2.3 GiB of weights and 1.1 GiB more | 6.4 GiB |
+| measured | 736 to 741 tokens/s | 1,024 tokens/s, 0.91 s a photo |
 | port on the box | 30028 | 30030 |
 
 ## How do I ask for a vector?
@@ -63,7 +63,7 @@ It takes none from a model already loaded, and some from one loaded after it: a 
 
 ## Are the vectors the published ones?
 
-Yes. pplx-embed runs on Hugging Face's text-embeddings-inference, at cosine 1.0 with the model's own ONNX export on ten texts. Mistral's model is served by Alzeo's own server, because no engine serves it: compared with the published code, texts are equal to the last bit in float32, and images are at cosine 1.000000.
+Yes. pplx-embed runs on Alzeo's own server since v1.61.0: against the int8 vectors of the model's own ONNX export over 29 texts, its vectors are at cosine 0.99969 at the least, and every text's nearest neighbour is the same. Mistral's model is served by Alzeo's own server, because no engine serves it: compared with the published code, texts are equal to the last bit in float32, and images are at cosine 1.000000.
 
 ## Where are the details?
 

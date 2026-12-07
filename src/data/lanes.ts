@@ -284,21 +284,21 @@ export const lanes: Lane[] = [
     id: 'embeddings', slug: 'pplx-embed-v1-0-6b', name: 'pplx-embed v1 0.6B', maker: 'Perplexity', logo: '/img/logos/perplexity.svg', hue: '#a3e635',
     kind: 'Embeddings of texts, on the CPU beside whichever lane serves',
     about:
-      "Perplexity's pplx-embed-v1-0.6b, 0.6B in float32 with mean pooling, served by Hugging Face's text-embeddings-inference " +
-      '1.9.4 on the CPU, behind the proxy on :30001 with the box key, answering /v1/embeddings. It never touches the GPU: ' +
+      "Perplexity's pplx-embed-v1-0.6b, 0.6B with mean pooling, served on the CPU by Alzeo's own server, its products in bf16 " +
+      'on the ten A725 cores, behind the proxy on :30001 with the box key, answering /v1/embeddings. It never touches the GPU: ' +
       'its Load stops nothing, and nothing stops for it.',
-    value: '381', unit: 'tokens/s', what: '16 inputs of 512 tokens, median of 3, on the ten A725 cores, 2026-11-24',
+    value: '736 to 741', unit: 'tokens/s', what: '16 texts of 512 tokens in one request, on the ten A725 cores, 2026-12-02 (TEI, which served it until v1.61.0, made 368)',
     facts: [
-      '1024 dimensions, cosine 1.0 with the ONNX reference on ten texts, 2026-11-24',
-      "Ready in 10 s, and 2.87 GiB at its container's peak, same measure",
+      "1024 dimensions, cosine 0.99969 at the least with the int8 vectors of the model's ONNX export over 29 texts, every nearest neighbour the same",
+      'Ready 7.1 s after its start, and 1.1 GiB of its own at the most beside its 2.3 GiB of weights, 2026-12-02',
       'It runs beside whichever lane serves, on the CPU alone',
       'MIT',
     ],
-    build: "its ONNX export at the pinned revision, on text-embeddings-inference's 1.9.4 arm64 CPU image, pinned by digest",
+    build: "Alzeo's own server (pplx-server.py) on the PyTorch of the 27B lane's SGLang image, pinned by digest, the weights at the pinned revision",
     fits64: 'No: a 64 GB DGX Spark refuses it, as every lane never run on one.',
-    load: { cockpit: 'its first Load fetches about 5 GB, while whatever serves goes on serving', install: './install.sh --with-embeddings' },
+    load: { cockpit: "its first Load fetches about 2.4 GB, and the 27B lane's image (about 17 GB) on a box that lacks it, while whatever serves goes on serving", install: './install.sh --with-embeddings' },
     beside: ' runs on the CPU beside whichever lane holds the 128 GB of unified memory: its Load stops nothing, and nothing stops for it.',
-    receipt: { method: "the pinned image with the unit's engine flags, offline, 2026-11-24", source: 'docs/embed-lane.md', href: gh('docs/embed-lane.md') },
+    receipt: { method: "the lane's image with its unit's flags, the ten A725 cores at their work and nothing else running, 2026-12-02", source: 'docs/embed-lane.md', href: gh('docs/embed-lane.md') },
   },
   {
     id: 'clipstral', slug: 'mistral-multimodal-embed-1b', name: 'Mistral Multimodal Embed 1B', maker: 'Mistral AI', logo: '/img/logos/mistral.svg', hue: '#ff8a3d',
