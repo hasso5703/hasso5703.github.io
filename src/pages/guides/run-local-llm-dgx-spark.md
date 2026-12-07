@@ -71,6 +71,7 @@ It installs eighteen lanes, each pinned (engine images by digest, checkpoints by
 
 | Lane | Measured |
 |---|---|
+| Qwen4 35B-A3B NVFP4 · RadixArk, with a DFlash2 draft, on SGLang's qwen4 image (what a new 128 GB box serves) | 118 tok/s on one stream for code and reasoning (`./bench.sh`, 2026-12-04, the GPU clock free), with its whole window of 1,048,576 tokens |
 | Qwen3.8 27B NVFP4 · RadixArk, with a DFlash2 drafter, on SGLang 1.0.0 | 74.1 to 77.4 tok/s, greedy median in two runs, one request, the GPU clock capped at 2,000 MHz, with a 1M-token window |
 | Nemotron 3.5 Bolt, with its drafter, on vLLM | 140 tok/s, rewriting code, one request, reasoning off |
 | Qwen3.8 Flash-Next (176B), on SGLang nightly 53295c6 | 47.9 tok/s on code, with FLASH_TIER=context |

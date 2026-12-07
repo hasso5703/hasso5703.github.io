@@ -72,6 +72,7 @@ Il installe dix-huit lanes, chacune épinglée (les images de moteur par leur em
 
 | Lane | Mesuré |
 |---|---|
+| Qwen4 35B-A3B NVFP4 · RadixArk, avec un brouillon DFlash2, sur l'image qwen4 de SGLang (ce que sert une machine neuve de 128 Go) | 118 tok/s sur un flux en code et en raisonnement (`./bench.sh`, 2026-12-04, horloge GPU libre), avec toute sa fenêtre de 1 048 576 jetons |
 | Qwen3.8 27B NVFP4 · RadixArk, avec un modèle brouillon DFlash2, sur SGLang 1.0.0 | 74,1 à 77,4 tok/s, médiane gloutonne sur deux passages, une requête, horloge GPU plafonnée à 2 000 MHz, avec une fenêtre de 1M de jetons |
 | Nemotron 3.5 Bolt, avec son modèle brouillon, sur vLLM | 140 tok/s en réécriture de code, une requête, raisonnement désactivé |
 | Qwen3.8 Flash-Next (176B), sur SGLang nightly 53295c6 | 47,9 tok/s sur du code, avec FLASH_TIER=context |

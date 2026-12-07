@@ -3,17 +3,17 @@ layout: ../../../layouts/Guide.astro
 slug: dgx-spark-1m-token-context
 lang: fr
 title: "DGX Spark, contexte de 1M de jetons : quels modèles, à quel coût"
-description: "Une installation sans option sert Qwen3.8-27B avec une fenêtre de 1 010 000 jetons sur DGX Spark. Pool KV, autres lanes 1M, temps de préremplissage et bascule."
+description: "Un DGX Spark neuf de 128 Go sert Qwen4 35B-A3B à toute sa fenêtre de 1 048 576 jetons, la 27B 1 010 000. Pool KV, autres lanes 1M, préremplissage, bascule."
 h1: "Un DGX Spark peut-il gérer un contexte de 1M de jetons ?"
 published: "2026-10-26"
-answer: "Oui, sur une machine de 128 Go. Une installation sans option sert Qwen3.8-27B avec une <strong>fenêtre de 1 010 000 jetons</strong> (YaRN, par défaut depuis la v1.12.1), et les lanes Nemotron 3.5 Super VL et Ornith 1.5 122B (une lane est un modèle prêt à servir) servent <strong>1 048 576</strong> jetons. Sur la 27B, la vraie limite est le pool KV décidé au démarrage, <strong>de 832 993 à 922 094 jetons</strong> sur seize démarrages, et l'installeur ajuste les limites des clients au pool obtenu à votre démarrage."
+answer: "Oui, sur une machine de 128 Go. Depuis la v1.63.0, une machine neuve sert Qwen4 35B-A3B à <strong>toute sa fenêtre de 1 048 576 jetons</strong>, avec un cache KV de 1 309 760 jetons. La 27B, à un clic sur Load, sert une <strong>fenêtre de 1 010 000 jetons</strong> (YaRN, son réglage par défaut depuis la v1.12.1), et les lanes Nemotron 3.5 Super VL et Ornith 1.5 122B (une lane est un modèle prêt à servir) servent <strong>1 048 576</strong> jetons. Sur la 27B, la vraie limite est le pool KV décidé au démarrage, <strong>de 832 993 à 922 094 jetons</strong> sur seize démarrages, et l'installeur ajuste les limites des clients au pool obtenu à votre démarrage."
 faq:
   - q: "Le contexte 1M est-il activé par défaut sur un DGX Spark ?"
-    a: "Oui, sur une machine de 128 Go depuis la v1.12.1 : une installation sans option sert Qwen3.8-27B avec une fenêtre de 1 010 000 jetons. CONTEXT_MODE=native ./install.sh sert à la place la fenêtre de 262 144."
+    a: "Oui, sur une machine de 128 Go. Depuis la v1.63.0, une machine neuve sert Qwen4 35B-A3B à toute sa fenêtre de 1 048 576 jetons, et depuis la v1.12.1 la 27B sert une fenêtre de 1 010 000 jetons. CONTEXT_MODE=native ./install.sh sert à la place la fenêtre de 262 144 de la 27B."
   - q: "Un seul prompt peut-il remplir toute la fenêtre de 1 010 000 jetons sur la 27B ?"
     a: "Non. Le pool KV décidé au démarrage a varié de 832 993 à 922 094 jetons sur seize démarrages, et le proxy refuse un prompt qui en dépasse 92 %. Le pool obtenu à votre démarrage est la vraie limite, et l'installeur y ajuste les limites d'opencode."
   - q: "Un DGX Spark de 64 Go gère-t-il un contexte 1M ?"
-    a: "Non. Sur une machine de 64 Go, l'installeur refuse CONTEXT_MODE=1m, Nemotron 3.5 Super VL et Ornith 1.5 122B, car ils exigent un DGX Spark de 128 Go. Sa 27B sert sans la fenêtre 1M, avec 59 625 jetons de KV, donc un prompt de 54 855 jetons au plus."
+    a: "Non. Sur une machine de 64 Go, l'installeur refuse CONTEXT_MODE=1m et les lanes à fenêtre 1M (Qwen4 35B-A3B, Nemotron 3.5 Super VL, Ornith 1.5 122B, Inkling 2 Mini), car elles exigent un DGX Spark de 128 Go. Sa 27B sert sans la fenêtre 1M, avec 59 625 jetons de KV, donc un prompt de 54 855 jetons au plus."
   - q: "Pourquoi la lane flash reste-t-elle à 262 144 jetons ?"
     a: "Sur un seul GB10, une fenêtre 1M pour elle se paie d'un cache KV en fp8, que deux acteurs indépendants ont mesuré comme une perte de qualité sur le travail agentique. La lane flash garde un cache KV en bf16 et sa fenêtre de 262 144."
   - q: "Combien de temps avant le premier jeton sur un prompt de 1M de jetons ?"
@@ -46,15 +46,16 @@ related:
 
 ## Quels modèles servent un contexte de 1M de jetons sur un DGX Spark ?
 
-Trois lanes, sur une machine de 128 Go :
+Ces lanes, sur une machine de 128 Go :
 
 | Lane | Fenêtre (jetons) | Cache KV mesuré | Comment elle est servie |
 |---|---|---|---|
-| Qwen3.8 27B, NVFP4 · RadixArk ou abliterated NVFP4 · edp1096 (la lane par défaut) | 1 010 000 | de 832 993 à 922 094 jetons sur seize démarrages | SGLang, YaRN appliqué par patch aux configurations |
+| Qwen4 35B-A3B, NVFP4 · RadixArk (ce que sert une machine neuve, depuis la v1.63.0) | 1 048 576 | 1 309 760 jetons, 2026-12-04 | SGLang, son image qwen4, toute la fenêtre du modèle, le cache KV en FP8 |
+| Qwen3.8 27B, NVFP4 · RadixArk ou abliterated NVFP4 · edp1096 | 1 010 000 | de 832 993 à 922 094 jetons sur seize démarrages | SGLang, YaRN appliqué par patch aux configurations |
 | Nemotron 3.5 Super VL, 120B dont 12B actifs | 1 048 576 | de 1 166 215 à 1 382 265 jetons sur deux démarrages | vLLM, toute la fenêtre du modèle, 4 requêtes à la fois |
 | Ornith 1.5 122B | 1 048 576 | 1 301 680 jetons, fixe | vLLM, YaRN au facteur 4 sur ses 262 144 natifs |
 
-La lane flash (Qwen3.8 Flash-Next, 176B) reste à 262 144 jetons avec un cache KV en bf16. Sur un seul GB10, une fenêtre 1M pour elle se paie d'un cache KV en fp8, que deux acteurs indépendants ont mesuré comme une perte de qualité sur le travail agentique. Bolt et Kolibri-1 servent 262 144 eux aussi. Sur un DGX Spark de 64 Go, l'installeur refuse `CONTEXT_MODE=1m` et les deux lanes 1M, car elles exigent une machine de 128 Go.
+La lane flash (Qwen3.8 Flash-Next, 176B) reste à 262 144 jetons avec un cache KV en bf16. Sur un seul GB10, une fenêtre 1M pour elle se paie d'un cache KV en fp8, que deux acteurs indépendants ont mesuré comme une perte de qualité sur le travail agentique. Bolt et Kolibri-1 servent 262 144 eux aussi. [Inkling 2 Mini](/fr/models/inkling-2-mini/) tient elle aussi toute sa fenêtre de 1 048 576 jetons, et les lanes [Qwen3.8 Flash-Next FP4-Local](/fr/models/flash-fp4-local/) et [GGUF d'Unsloth](/fr/models/flash-unsloth-gguf/) servent un million en option. Sur un DGX Spark de 64 Go, l'installeur refuse `CONTEXT_MODE=1m` et les lanes 1M, car elles exigent une machine de 128 Go.
 
 ## Comment la 27B sert-elle 1 010 000 jetons ?
 
@@ -93,9 +94,9 @@ Avec Ornith, le coût a été mesuré. YaRN au facteur 4 coûte aux textes court
 ## Comment activer ou désactiver le contexte 1M ?
 
 ```bash
-# a fresh install serves the 27B at 1,010,000 tokens
+# a new 128 GB box serves Qwen4 35B-A3B at its whole window; the 27B serves 1,010,000 tokens
 curl -fsSL https://get.alzeo.ai | bash
-# the 262,144 window instead
+# the 27B's 262,144 window instead
 curl -fsSL https://raw.githubusercontent.com/hasso5703/alzeo/main/get.sh | CONTEXT_MODE=native bash
 # on an installed box, from the clone
 CONTEXT_MODE=native ./install.sh
@@ -104,4 +105,4 @@ CONTEXT_MODE=1m ./install.sh
 
 Une relance garde le mode déjà installé, dans les deux sens. Passer en natif garde le proxy et restaure les originaux `config.json.pre-yarn` par-dessus les configurations modifiées de la cible et du brouillon. Depuis la v1.36.0, une fenêtre native que seule une installation antérieure à la v1.12.1 a mise sur la machine, et que rien n'enregistre comme choisie, passe en 1m à la prochaine mise à jour, qui le dit avant sa première étape.
 
-Les deux lanes de 1 048 576 jetons n'ont besoin d'aucun mode de contexte : appuyez sur **<span lang="en">Load</span>** dans la vue <span lang="en">Lanes</span> du cockpit, ou lancez `./prepare-lane.sh nemotron-super` la première fois, puis `./switch-model.sh nemotron-super` et les commandes qu'il affiche (`ornith-122b` de la même façon). `./switch-model.sh stock` revient à la 27B. Super VL demande 77 Go de disque à côté de la lane Nemotron (102 sans elle), et Ornith 78 Go à côté de la lane Qwen3.8 Flash-Next FP4-Local (96 sans elle).
+Les lanes de 1 048 576 jetons n'ont besoin d'aucun mode de contexte : appuyez sur **<span lang="en">Load</span>** dans la vue <span lang="en">Lanes</span> du cockpit, ou lancez `./prepare-lane.sh nemotron-super` la première fois, puis `./switch-model.sh nemotron-super` et les commandes qu'il affiche (`ornith-122b` de la même façon). `./switch-model.sh stock` revient à la 27B. Super VL demande 77 Go de disque à côté de la lane Nemotron (102 sans elle), et Ornith 78 Go à côté de la lane Qwen3.8 Flash-Next FP4-Local (96 sans elle).

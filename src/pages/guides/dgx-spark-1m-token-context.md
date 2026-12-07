@@ -2,17 +2,17 @@
 layout: ../../layouts/Guide.astro
 slug: dgx-spark-1m-token-context
 title: "DGX Spark 1M-token context: which models serve it, what it costs"
-description: "A plain install serves Qwen3.8-27B with a 1,010,000-token window on a DGX Spark. The KV pool behind it, the other 1M lanes, prefill times and how to switch."
+description: "A new 128 GB DGX Spark serves Qwen4 35B-A3B at its whole 1,048,576-token window, the 27B 1,010,000. The KV pool, the other 1M lanes, prefill times, how to switch."
 h1: "Can a DGX Spark run a 1M-token context?"
 published: "2026-10-26"
-answer: "Yes, on a 128 GB box. A plain install serves Qwen3.8-27B with a <strong>1,010,000-token window</strong> (YaRN, the default since v1.12.1), and the Nemotron 3.5 Super VL and Ornith 1.5 122B lanes serve <strong>1,048,576</strong> tokens. On the 27B the KV pool decided at boot is the real limit, <strong>832,993 to 922,094 tokens</strong> over sixteen boots, and the installer fits the client limits to the pool your boot got."
+answer: "Yes, on a 128 GB box. Since v1.63.0 a new box serves Qwen4 35B-A3B at its <strong>whole window of 1,048,576 tokens</strong>, with a KV cache of 1,309,760 tokens. The 27B, a Load away, serves a <strong>1,010,000-token window</strong> (YaRN, its default since v1.12.1), and the Nemotron 3.5 Super VL and Ornith 1.5 122B lanes serve <strong>1,048,576</strong> tokens. On the 27B the KV pool decided at boot is the real limit, <strong>832,993 to 922,094 tokens</strong> over sixteen boots, and the installer fits the client limits to the pool your boot got."
 faq:
   - q: "Is the 1M context on by default on a DGX Spark?"
-    a: "Yes, on a 128 GB box since v1.12.1: a plain install serves Qwen3.8-27B with a 1,010,000-token window. CONTEXT_MODE=native ./install.sh serves the 262,144 window instead."
+    a: "Yes, on a 128 GB box. Since v1.63.0 a new box serves Qwen4 35B-A3B at its whole window of 1,048,576 tokens, and since v1.12.1 the 27B serves a 1,010,000-token window. CONTEXT_MODE=native ./install.sh serves the 27B's 262,144 window instead."
   - q: "Can one prompt fill the whole 1,010,000-token window on the 27B?"
     a: "No. The KV pool decided at boot ranged from 832,993 to 922,094 tokens over sixteen boots, and the proxy refuses a prompt past 92% of it. The pool your boot got is the real limit, and the installer fits opencode's limits to it."
   - q: "Does a 64 GB DGX Spark run a 1M context?"
-    a: "No. On a 64 GB box the installer refuses CONTEXT_MODE=1m, Nemotron 3.5 Super VL and Ornith 1.5 122B, as they need a 128 GB DGX Spark. Its 27B serves without the 1M window, with 59,625 tokens of KV, so one prompt of up to 54,855 tokens."
+    a: "No. On a 64 GB box the installer refuses CONTEXT_MODE=1m and the lanes with a 1M window (Qwen4 35B-A3B, Nemotron 3.5 Super VL, Ornith 1.5 122B, Inkling 2 Mini), as they need a 128 GB DGX Spark. Its 27B serves without the 1M window, with 59,625 tokens of KV, so one prompt of up to 54,855 tokens."
   - q: "Why does the flash lane stay at 262,144 tokens?"
     a: "A 1M window for it on one GB10 is bought with an fp8 KV cache, which two independent parties measured as a quality loss on agentic work. The flash lane keeps a bf16 KV cache and its 262,144 window."
   - q: "How long until the first token on a 1M-token prompt?"
@@ -45,15 +45,16 @@ related:
 
 ## Which models serve a 1M-token context on a DGX Spark?
 
-Three lanes, on a 128 GB box:
+These lanes, on a 128 GB box:
 
 | Lane | Window (tokens) | KV cache measured | How it is served |
 |---|---|---|---|
-| Qwen3.8 27B, NVFP4 · RadixArk or abliterated NVFP4 · edp1096 (the default lane) | 1,010,000 | 832,993 to 922,094 tokens over sixteen boots | SGLang, YaRN patched into the configs |
+| Qwen4 35B-A3B, NVFP4 · RadixArk (what a new box serves, since v1.63.0) | 1,048,576 | 1,309,760 tokens, 2026-12-04 | SGLang, its qwen4 image, the model's whole window, the KV cache in FP8 |
+| Qwen3.8 27B, NVFP4 · RadixArk or abliterated NVFP4 · edp1096 | 1,010,000 | 832,993 to 922,094 tokens over sixteen boots | SGLang, YaRN patched into the configs |
 | Nemotron 3.5 Super VL, 120B with 12B active | 1,048,576 | 1,166,215 to 1,382,265 tokens over two boots | vLLM, the model's whole window, 4 requests at a time |
 | Ornith 1.5 122B | 1,048,576 | 1,301,680 tokens, fixed | vLLM, YaRN at factor 4 over its native 262,144 |
 
-The flash lane (Qwen3.8 Flash-Next, 176B) stays at 262,144 tokens with a bf16 KV cache. A 1M window for it on one GB10 is bought with an fp8 KV cache, which two independent parties measured as a quality loss on agentic work. Bolt and Kolibri-1 serve 262,144 too. On a 64 GB DGX Spark the installer refuses `CONTEXT_MODE=1m` and both 1M lanes, as they need a 128 GB box.
+The flash lane (Qwen3.8 Flash-Next, 176B) stays at 262,144 tokens with a bf16 KV cache. A 1M window for it on one GB10 is bought with an fp8 KV cache, which two independent parties measured as a quality loss on agentic work. Bolt and Kolibri-1 serve 262,144 too. [Inkling 2 Mini](/models/inkling-2-mini/) holds its whole window of 1,048,576 tokens as well, and the [Qwen3.8 Flash-Next FP4-Local](/models/flash-fp4-local/) and [Unsloth GGUF](/models/flash-unsloth-gguf/) lanes serve a million as an option. On a 64 GB DGX Spark the installer refuses `CONTEXT_MODE=1m` and the 1M lanes, as they need a 128 GB box.
 
 ## How does the 27B serve 1,010,000 tokens?
 
@@ -92,9 +93,9 @@ Ornith measured the cost. YaRN at factor 4 costs short texts 0.4% of perplexity 
 ## How do I turn the 1M context on or off?
 
 ```bash
-# a fresh install serves the 27B at 1,010,000 tokens
+# a new 128 GB box serves Qwen4 35B-A3B at its whole window; the 27B serves 1,010,000 tokens
 curl -fsSL https://get.alzeo.ai | bash
-# the 262,144 window instead
+# the 27B's 262,144 window instead
 curl -fsSL https://raw.githubusercontent.com/hasso5703/alzeo/main/get.sh | CONTEXT_MODE=native bash
 # on an installed box, from the clone
 CONTEXT_MODE=native ./install.sh
@@ -103,4 +104,4 @@ CONTEXT_MODE=1m ./install.sh
 
 A re-run keeps the mode already installed, in both directions. Going native keeps the proxy and restores the `config.json.pre-yarn` originals over the patched target and draft configs. Since v1.36.0, a native window that only an install before v1.12.1 put on the box, and that nothing records as chosen, moves to 1m at the next update, which says so before its first step.
 
-The two 1,048,576-token lanes need no context mode: press **Load** on the cockpit's Lanes view, or run `./prepare-lane.sh nemotron-super` the first time, then `./switch-model.sh nemotron-super` and the commands it prints (`ornith-122b` the same way). `./switch-model.sh stock` goes back to the 27B. Super VL needs 77 GB of disk beside the Nemotron lane (102 without it), and Ornith 78 GB beside the Qwen3.8 Flash-Next FP4-Local lane (96 without it).
+The 1,048,576-token lanes need no context mode: press **Load** on the cockpit's Lanes view, or run `./prepare-lane.sh nemotron-super` the first time, then `./switch-model.sh nemotron-super` and the commands it prints (`ornith-122b` the same way). `./switch-model.sh stock` goes back to the 27B. Super VL needs 77 GB of disk beside the Nemotron lane (102 without it), and Ornith 78 GB beside the Qwen3.8 Flash-Next FP4-Local lane (96 without it).

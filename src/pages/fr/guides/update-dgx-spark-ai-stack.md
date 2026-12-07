@@ -30,7 +30,7 @@ related:
 
 ## Que fait la commande de mise à jour ?
 
-Une seule commande fait la première installation et chaque mise à jour. Elle clone ou met à jour `~/dgx-spark-qwen38`, puis lance l'installeur épinglé : la lane qui sert (la 27B, ou Bolt sur une machine de 64 Go), le proxy keepalive, le raccordement d'opencode, le cockpit et sa vue Agent, et chaque autre lane à la demande.
+Une seule commande fait la première installation et chaque mise à jour. Elle clone ou met à jour `~/dgx-spark-qwen38`, puis lance l'installeur épinglé : la lane qui sert (sur une machine neuve de 128 Go, la lane Qwen4 35B-A3B depuis la v1.63.0, la 27B à un clic sur <span lang="en">Load</span> ; sur une machine installée avant, la lane qu'elle sert déjà ; sur une machine de 64 Go, Bolt), le proxy keepalive, le raccordement d'opencode, le cockpit et sa vue Agent, et chaque autre lane à la demande.
 
 ## Pourquoi une mise à jour épinglée est-elle prévisible ?
 

@@ -57,7 +57,9 @@ const faq = [
   },
   {
     q: 'Quelle est sa vitesse ?',
-    a: 'Qwen3.8 27B répond entre 74,1 et 77,4 tok/s (médiane gloutonne de ./bench.sh, deux passages le 2026-12-02, horloge ' +
+    a: 'Qwen4 35B-A3B, que sert une machine neuve de 128 Go depuis la v1.63.0, répond à 118 tok/s sur un flux en code et ' +
+      'en raisonnement (./bench.sh, 2026-12-04, horloge GPU libre), avec toute sa fenêtre de 1 048 576 jetons. ' +
+      'Qwen3.8 27B répond entre 74,1 et 77,4 tok/s (médiane gloutonne de ./bench.sh, deux passages le 2026-12-02, horloge ' +
       'GPU plafonnée à 2 000 MHz) et à 120,2 tok/s au total à 4 requêtes sur des prompts de 1 024 jetons, avec une fenêtre d\'un million de ' +
       'jetons. Chaque lane a ses chiffres et sa méthode dans BENCHMARKS.md.',
   },

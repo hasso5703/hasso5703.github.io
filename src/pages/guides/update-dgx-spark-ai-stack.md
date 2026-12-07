@@ -29,7 +29,7 @@ related:
 
 ## What does the update command do?
 
-One command does the first install and every update. It clones or updates `~/dgx-spark-qwen38`, then runs the pinned installer: the lane that serves (the 27B, or Bolt on a 64 GB box), the keepalive proxy, the opencode wiring, the cockpit and its Agent view, and every other lane on demand.
+One command does the first install and every update. It clones or updates `~/dgx-spark-qwen38`, then runs the pinned installer: the lane that serves (on a new 128 GB box the Qwen4 35B-A3B lane since v1.63.0, the 27B a Load away; on a box installed before, the lane it already serves; on a 64 GB box, Bolt), the keepalive proxy, the opencode wiring, the cockpit and its Agent view, and every other lane on demand.
 
 ## Why is a pinned update predictable?
 
