@@ -1,29 +1,46 @@
 ---
 import { SITE } from '../data/site';
 import { ui, type Lang } from '../i18n/ui';
-interface Props { label?: string; lang?: Lang }
-const { lang = 'en' } = Astro.props;
+// id: what the block's label is named by, unique on its page (the home page shows the command twice).
+interface Props { label?: string; lang?: Lang; id?: string }
+const { lang = 'en', id = 'cmd' } = Astro.props;
 const t = ui[lang].command;
 const { label = t.label } = Astro.props;
 ---
-<div class="cmd" data-cmd>
-  <pre aria-label={label}><code>{SITE.install}</code></pre>
+<div class="cmd" role="group" aria-labelledby={`${id}-label`} data-cmd>
+  <span class="vh" id={`${id}-label`}>{label}</span>
+  <pre><code>{SITE.install}</code></pre>
   <button type="button" data-copy data-copied={t.copied} data-fail={t.fail}>{t.copy}</button>
+  <span class="vh" role="status" data-copy-status></span>
 </div>
 <script>
-  // The button's words come from the page (data-copied, data-fail), in the page's language.
+  // The button's words come from the page (data-copied, data-fail), in the page's language. What a copy did is said
+  // through the block's status, which a screen reader announces; the button's own words change for the eye.
   for (const box of document.querySelectorAll<HTMLElement>('[data-cmd]')) {
     const btn = box.querySelector<HTMLButtonElement>('[data-copy]');
+    const status = box.querySelector<HTMLElement>('[data-copy-status]');
     const code = box.querySelector('code')?.textContent ?? '';
     const idle = btn?.textContent ?? '';
+    let timer = 0;
     btn?.addEventListener('click', async () => {
+      let said: string;
       try {
         await navigator.clipboard.writeText(code);
-        btn.textContent = btn.dataset.copied ?? '';
+        said = btn.dataset.copied ?? '';
       } catch (e) {
-        btn.textContent = btn.dataset.fail ?? '';
+        said = btn.dataset.fail ?? '';
       }
-      setTimeout(() => (btn.textContent = idle), 2200);
+      btn.textContent = said;
+      // Emptied first, so a second copy is announced again.
+      if (status) {
+        status.textContent = '';
+        setTimeout(() => (status.textContent = said), 50);
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        btn.textContent = idle;
+        if (status) status.textContent = '';
+      }, 2200);
     });
   }
 </script>

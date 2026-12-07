@@ -33,9 +33,10 @@ XHTML = 'http://www.w3.org/1999/xhtml'   # the sitemap's links from each page to
 FR = '/fr'   # the French pages live under this prefix, with the English slugs
 
 # What a reader of the text does not need: scripts, icons, buttons, the video, the breadcrumb, the interactive lane
-# pool (the lanes table below it says the same) and anything hidden from assistive technology.
+# pool (the lanes table below it says the same), anything hidden from assistive technology, and the words written
+# for a screen reader alone (.vh: a block's label, a status).
 SKIP_TAGS = {'script', 'style', 'svg', 'button', 'figure', 'img', 'video', 'source', 'noscript', 'template', 'picture'}
-SKIP_CLASSES = {'crumbs', 'pool-ui', 'hero-actions', 'dot'}
+SKIP_CLASSES = {'crumbs', 'pool-ui', 'hero-actions', 'dot', 'vh'}
 INLINE = {'a', 'span', 'strong', 'b', 'em', 'i', 'code', 'small', 'sup', 'sub', 'br', 'abbr', 'time', 'kbd', 'mark', 'q', 'u', 'label'}
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 # The colon this script writes between a label and its text, in the language of the page being converted (its
