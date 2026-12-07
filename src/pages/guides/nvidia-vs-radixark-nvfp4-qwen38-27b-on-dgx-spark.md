@@ -56,7 +56,7 @@ A check of the bench itself: arm A gave back the token probabilities recorded on
 
 ## What do the numbers say?
 
-| | A: RadixArk | B: NVIDIA |
+| Measure | A: RadixArk | B: NVIDIA |
 |---|---|---|
 | Ready after a load (two loads) | 220 s, 220 s | 223 s, 220 s |
 | KV pool (two loads) | 882,224 and 896,305 tokens | 873,248 and 881,931 tokens |

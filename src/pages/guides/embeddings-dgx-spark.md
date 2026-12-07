@@ -32,7 +32,7 @@ related:
 
 ## Which embedding model should I load?
 
-| | pplx-embed v1 0.6B | Mistral Multimodal Embed 1B |
+| Property | pplx-embed v1 0.6B | Mistral Multimodal Embed 1B |
 |---|---|---|
 | reads | texts | texts and images, in one space |
 | dimensions | 1,024 | 1,024 |

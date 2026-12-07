@@ -66,7 +66,7 @@ Cette lane, un modèle prêt à servir, fait de la génération d'images à part
 
 MiniMax-H3, servi avec la recette du cookbook de SGLang, fait de la vidéo à partir de texte, avec le son produit en même temps que l'image, et accepte une image de départ et une image d'arrivée. Pour 4 s en 480P, sur trois prompts avec la même graine :
 
-| | Base, 50 étapes | Adaptateur Turbo, 8 étapes |
+| Mesure | Base, 50 étapes | Adaptateur Turbo, 8 étapes |
 |---|---|---|
 | De bout en bout | 622,8 à 632,5 s | 126,2 à 127,9 s |
 | Dont débruitage | 598,6 à 599,3 s | 102,5 à 104,1 s |

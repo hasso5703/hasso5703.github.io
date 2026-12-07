@@ -37,7 +37,7 @@ related:
 
 DSpine is Tencent's drafter for speculative decoding of Qwen3.8-27B: a small model proposes tokens and the 27B verifies them. It was run on 2026-11-09 on the reference box, an ASUS Ascent GX10 (GB10, 128 GB), next to the lane Alzeo serves every day.
 
-| | DSpine arm | DFlash2 arm (what Alzeo serves) |
+| Setting | DSpine arm | DFlash2 arm (what Alzeo serves) |
 |---|---|---|
 | Engine | SGLang 0.5.22 | SGLang 0.5.22 |
 | Target | RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead | RadixArk/Qwen3.8-27B-NVFP4, FP4 head |

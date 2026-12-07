@@ -65,7 +65,7 @@ It serves text to image, image editing and transparent (RGBA) images. Its Turbo,
 
 MiniMax-H3, served with the SGLang cookbook's recipe, makes text to video with the sound made with the picture, and takes a first and a last frame to start and end from. For 4 s at 480P, on three prompts with the same seed:
 
-| | Base, 50 steps | Turbo adapter, 8 steps |
+| Measure | Base, 50 steps | Turbo adapter, 8 steps |
 |---|---|---|
 | End to end | 622.8 to 632.5 s | 126.2 to 127.9 s |
 | Of which denoising | 598.6 to 599.3 s | 102.5 to 104.1 s |

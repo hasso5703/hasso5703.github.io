@@ -57,7 +57,7 @@ Un contrôle du banc lui-même : le bras A a redonné les probabilités des jet
 
 ## Que disent les chiffres ?
 
-| | A : RadixArk | B : NVIDIA |
+| Mesure | A : RadixArk | B : NVIDIA |
 |---|---|---|
 | Prêt après un chargement (deux chargements) | 220 s, 220 s | 223 s, 220 s |
 | Pool KV (deux chargements) | 882 224 et 896 305 jetons | 873 248 et 881 931 jetons |

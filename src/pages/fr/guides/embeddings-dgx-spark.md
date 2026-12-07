@@ -33,7 +33,7 @@ related:
 
 ## Quel modèle d'embeddings charger ?
 
-| | pplx-embed v1 0.6B | Mistral Multimodal Embed 1B |
+| Caractéristique | pplx-embed v1 0.6B | Mistral Multimodal Embed 1B |
 |---|---|---|
 | lit | des textes | des textes et des images, dans un même espace |
 | dimensions | 1 024 | 1 024 |

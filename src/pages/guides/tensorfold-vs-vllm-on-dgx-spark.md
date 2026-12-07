@@ -47,7 +47,7 @@ Each arm was loaded from cold and given the same probes in the same order. The b
 
 ## What do the numbers say?
 
-| | A: vLLM | B: TensorFold, defaults | C: TensorFold, 8 streams |
+| Measure | A: vLLM | B: TensorFold, defaults | C: TensorFold, 8 streams |
 |---|---|---|---|
 | `./bench.sh`, greedy median, three runs (tok/s) | 57.1, 55.3, 55.2 | 67.1, 69.6, 69.7 | 69.6, 69.7, 69.7 |
 | Middle run | 55.3 | 69.6 | 69.7 |

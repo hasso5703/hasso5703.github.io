@@ -38,7 +38,7 @@ related:
 
 DSpine est le modèle brouillon de Tencent pour le décodage spéculatif de Qwen3.8-27B : un petit modèle propose des jetons et le 27B les vérifie. Il a été lancé le 2026-11-09 sur la machine de référence, un ASUS Ascent GX10 (GB10, 128 Go), à côté de la lane qu'Alzeo sert tous les jours (une lane est un modèle prêt à servir).
 
-| | Bras DSpine | Bras DFlash2 (ce qu'Alzeo sert) |
+| Réglage | Bras DSpine | Bras DFlash2 (ce qu'Alzeo sert) |
 |---|---|---|
 | Moteur | SGLang 0.5.22 | SGLang 0.5.22 |
 | Cible | RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead | RadixArk/Qwen3.8-27B-NVFP4, tête FP4 |

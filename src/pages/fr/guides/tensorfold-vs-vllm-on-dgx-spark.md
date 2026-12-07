@@ -48,7 +48,7 @@ Chaque bras a été chargé à froid et a reçu les mêmes sondes dans le même 
 
 ## Que disent les chiffres ?
 
-| | A : vLLM | B : TensorFold, par défaut | C : TensorFold, 8 flux |
+| Mesure | A : vLLM | B : TensorFold, par défaut | C : TensorFold, 8 flux |
 |---|---|---|---|
 | `./bench.sh`, médiane gloutonne, trois passages (tok/s) | 57,1, 55,3, 55,2 | 67,1, 69,6, 69,7 | 69,6, 69,7, 69,7 |
 | Passage du milieu | 55,3 | 69,6 | 69,7 |
