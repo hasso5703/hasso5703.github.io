@@ -33,22 +33,27 @@ const langHref = (l: Lang) => (l === lang ? path : localePath(alternate ? path :
           <a href={langHref(l)} hreflang={l} lang={l} aria-label={ui[l].langName} aria-current={l === lang ? 'true' : undefined} data-set-lang={l}>{l.toUpperCase()}</a>
         ))}
       </div>
-      <button class="theme-toggle" type="button" aria-label={t.theme} data-theme-toggle>
+      <button class="theme-toggle" type="button" aria-label={t.theme} aria-pressed="false" data-theme-toggle>
         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
       </button>
     </div>
   </div>
 </header>
 <script>
+  // The toggle is a "Dark theme" switch: aria-pressed says whether the page is dark now, whether the reader chose it
+  // here or the system did.
   const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const root = document.documentElement;
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : system.matches);
+  const say = () => btn?.setAttribute('aria-pressed', isDark() ? 'true' : 'false');
+  say();
+  system.addEventListener('change', say);
   btn?.addEventListener('click', () => {
-    const root = document.documentElement;
-    const dark = root.dataset.theme
-      ? root.dataset.theme === 'dark'
-      : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const next = dark ? 'light' : 'dark';
+    const next = isDark() ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('theme', next); } catch (e) {}
+    say();
   });
   // The reader's choice of language, which the English pages read before they render (Base.astro).
   for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-set-lang]')) {

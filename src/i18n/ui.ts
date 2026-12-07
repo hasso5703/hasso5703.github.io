@@ -34,7 +34,7 @@ const en = {
     machines: 'Machines',
     enterprise: 'For organizations',
     github: 'Alzeo on GitHub',
-    theme: 'Switch between light and dark',
+    theme: 'Dark theme',   // a switch: aria-pressed says whether it is on
     language: 'Language',
   },
   footer: {
@@ -219,7 +219,7 @@ const fr: UI = {
     // The header's row has no room for « Pour les organisations » from 761 to 960 px; the footer says it in full.
     enterprise: 'Organisations',
     github: 'Alzeo sur GitHub',
-    theme: 'Basculer entre le thème clair et le thème sombre',
+    theme: 'Thème sombre',
     language: 'Langue',
   },
   footer: {
