@@ -149,9 +149,10 @@ const fr: Record<string, Text> = {
     kind: 'Allemand et anglais',
     about:
       "Le modèle d'Aleph Alpha pour l'allemand et l'anglais, dans ses poids FP8 officiels sur vLLM. Il demande environ " +
-      "102 Go de disque et s'installe à la demande.",
+      "102 Go de disque et s'installe à la demande. Aleph Alpha l'a renommé Bienenelfe-1 sur Hugging Face en décembre 2026 : " +
+      "l'ancien nom redirige vers le nouveau, et la lane continue de récupérer sa révision épinglée sous l'ancien nom.",
     what: 'une requête',
-    facts: ['121,9 tok/s sur 4 flux', '165,8 sur 8, 202,0 sur 16', "Les poids FP8 d'Aleph Alpha"],
+    facts: ['121,9 tok/s sur 4 flux', '165,8 sur 8, 202,0 sur 16', "Les poids FP8 d'Aleph Alpha", "Nommé Bienenelfe-1 sur Hugging Face depuis décembre 2026, où l'ancien nom redirige"],
     build: "FP8, sur vLLM 0.29.0 avec le greffon 1.0.0 d'Aleph Alpha",
     fits64: NO_64,
     cockpit: 'environ 10 minutes avant de répondre',

@@ -97,7 +97,7 @@ Aucun des chiffres ci-dessus ne vient de ce projet. Il a mesuré llama.cpp, qui 
 | Raisonnement (FR) | 27,5 | 41 à 44 |
 | Prose libre EN / FR / DE | 17,7 / 18,2 / 18,0 | 22 / 20 / 17 |
 
-Ses lanes sur la machine de référence comprennent Qwen3.8 27B sur SGLang 1.0.0, à une médiane gloutonne de 74,1 à 77,4 tok/s et à 120,2 tok/s au total à 4 requêtes sur des prompts de 1 024 jetons (horloge GPU plafonnée à 2 000 MHz), Nemotron 3.5 Bolt sur vLLM, à 140 tok/s en réécriture de code et à 201,2 tok/s au total sur 16 flux, et Kolibri-1 sur vLLM, à 48,0 tok/s avec un flux et à 202,0 avec 16. Ce sont d'autres modèles que ceux des possesseurs : ils montrent ce que livre chaque lane, pas ce que ferait Ollama avec les mêmes modèles.
+Ses lanes sur la machine de référence comprennent Qwen3.8 27B sur SGLang 1.0.0, à une médiane gloutonne de 74,1 à 77,4 tok/s et à 120,2 tok/s au total à 4 requêtes sur des prompts de 1 024 jetons (horloge GPU plafonnée à 2 000 MHz), Nemotron 3.5 Bolt sur vLLM, à 140 tok/s en réécriture de code et à 201,2 tok/s au total sur 16 flux, et Kolibri-1 (Bienenelfe-1 sur Hugging Face depuis décembre 2026) sur vLLM, à 48,0 tok/s avec un flux et à 202,0 avec 16. Ce sont d'autres modèles que ceux des possesseurs : ils montrent ce que livre chaque lane, pas ce que ferait Ollama avec les mêmes modèles.
 
 ## Faut-il quitter Ollama ?
 

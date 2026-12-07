@@ -96,7 +96,7 @@ None of the figures above are this project's. It measured llama.cpp, which also 
 | Reasoning (FR) | 27.5 | 41-44 |
 | Free prose EN / FR / DE | 17.7 / 18.2 / 18.0 | 22 / 20 / 17 |
 
-Its lanes on the reference box include Qwen3.8 27B on SGLang 1.0.0 at a 74.1 to 77.4 tok/s greedy median and 120.2 tok/s in all at 4 requests on 1,024-token prompts (the GPU clock capped at 2,000 MHz), Nemotron 3.5 Bolt on vLLM at 140 tok/s rewriting code and 201.2 tok/s in all at 16 streams, and Kolibri-1 on vLLM at 48.0 tok/s with one stream and 202.0 with 16. Those are other models than the owners', so they show what each lane delivers, not what Ollama would do with the same models.
+Its lanes on the reference box include Qwen3.8 27B on SGLang 1.0.0 at a 74.1 to 77.4 tok/s greedy median and 120.2 tok/s in all at 4 requests on 1,024-token prompts (the GPU clock capped at 2,000 MHz), Nemotron 3.5 Bolt on vLLM at 140 tok/s rewriting code and 201.2 tok/s in all at 16 streams, and Kolibri-1 (Bienenelfe-1 on Hugging Face since December 2026) on vLLM at 48.0 tok/s with one stream and 202.0 with 16. Those are other models than the owners', so they show what each lane delivers, not what Ollama would do with the same models.
 
 ## Should you move off Ollama?
 

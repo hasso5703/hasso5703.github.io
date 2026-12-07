@@ -72,7 +72,7 @@ La valeur épinglée est passée de 0,70 à 0,76 parce que l'image a changé : 
 
 Le 0,80 du cookbook SGLang pour la 27B sur DGX Spark n'est pas une contradiction. Ses cellules GB10 ont exécuté 48 configurations à ISL 8 192 / OSL 1 024 avec une concurrence de 1, en démarrage et service seulement. Il rejette 0,85 parce que 0,85 de 128 Go laisse environ 8 Go au système, exactement le seuil SIGTERM de l'earlyoom de DGX OS, et 15 cellules sur 48 y ont été tuées. Pour un seul flux sur une machine dédiée, le 0,80 du cookbook est la valeur épinglée la mieux étayée. L'installeur optimise pour plusieurs clients à la fois.
 
-Les autres lanes portent leurs propres valeurs mesurées : la lane flash tourne à 0,85 sous un plafond de 110g, la valeur des cellules Flash-Next à un seul Spark du cookbook SGLang, et les lanes vLLM règlent `--gpu-memory-utilization` (Kolibri 0,80 ou 0,55, Bolt 0,70, Super VL 0,75, Qwen3.8 Flash-Next FP4-Local 0,80).
+Les autres lanes portent leurs propres valeurs mesurées : la lane flash tourne à 0,85 sous un plafond de 110g, la valeur des cellules Flash-Next à un seul Spark du cookbook SGLang, et les lanes vLLM règlent `--gpu-memory-utilization` (Kolibri-1, Bienenelfe-1 sur Hugging Face depuis décembre 2026, 0,80 ou 0,55, Bolt 0,70, Super VL 0,75, Qwen3.8 Flash-Next FP4-Local 0,80).
 
 ## Pourquoi un DGX Spark se fige-t-il après le plantage ou le redémarrage d'un moteur ?
 

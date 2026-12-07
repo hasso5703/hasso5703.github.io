@@ -115,7 +115,7 @@ const en = {
     gb64Text: 'Nemotron 3.5 Bolt at 110.8 tok/s and Qwen3.8-27B at 67.2 tok/s at a 64 GB budget, and what needs 128 GB.',
   },
   models: {
-    title: 'Best models for a DGX Spark, measured: Qwen3.8, Nemotron, Kolibri',
+    title: 'Best models for a DGX Spark, measured: Qwen4, Qwen3.8, Nemotron',
     description:
       'Nineteen models measured on a DGX Spark: Qwen4-35B-A3B at 118 tok/s with a 1M context, Qwen3.8 27B, a 176B on one box, Nemotron 3.5 ' +
       'Bolt at 140 tok/s, image, video.',
@@ -329,7 +329,7 @@ const fr: UI = {
       'Nemotron 3.5 Bolt à 110,8 tok/s et Qwen3.8-27B à 67,2 tok/s avec un budget de 64 Go, et ce qui exige 128 Go.',
   },
   models: {
-    title: 'Les meilleurs modèles pour un DGX Spark, mesurés : Qwen3.8, Nemotron, Kolibri',
+    title: 'Les meilleurs modèles pour un DGX Spark, mesurés : Qwen4, Qwen3.8, Nemotron',
     description:
       'Dix-neuf modèles mesurés sur un DGX Spark : Qwen4-35B-A3B à 118 tok/s avec un contexte de 1M, Qwen3.8 27B, un 176B ' +
       'sur une seule machine, Nemotron 3.5 Bolt à 140 tok/s, image, vidéo.',

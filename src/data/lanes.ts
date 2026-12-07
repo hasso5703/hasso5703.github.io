@@ -134,9 +134,12 @@ export const lanes: Lane[] = [
   {
     id: 'kolibri', slug: 'kolibri-1', name: 'Kolibri-1', maker: 'Aleph Alpha', logo: '/img/logos/alephalpha.svg', hue: '#34d399',
     kind: 'German and English',
-    about: "Aleph Alpha's model for German and English, in its official FP8 weights on vLLM. It needs about 102 GB of disk, installed on demand.",
+    about:
+      "Aleph Alpha's model for German and English, in its official FP8 weights on vLLM. It needs about 102 GB of disk, installed on demand. " +
+      'Aleph Alpha renamed it Bienenelfe-1 on Hugging Face in December 2026: the old name redirects to the new one, and the lane ' +
+      'goes on fetching its pinned revision under the old name.',
     value: '48.0', unit: 'tok/s', what: 'one request',
-    facts: ['121.9 tok/s at 4 streams', '165.8 at 8, 202.0 at 16', "Aleph Alpha's FP8 weights"],
+    facts: ['121.9 tok/s at 4 streams', '165.8 at 8, 202.0 at 16', "Aleph Alpha's FP8 weights", 'Named Bienenelfe-1 on Hugging Face since December 2026, where the old name redirects'],
     build: "FP8, on vLLM 0.29.0 with Aleph Alpha's plugin 1.0.0",
     fits64: 'No: it needs a 128 GB DGX Spark.',
     load: { cockpit: 'about 10 minutes to answer', prepare: 'kolibri', target: 'kolibri' },

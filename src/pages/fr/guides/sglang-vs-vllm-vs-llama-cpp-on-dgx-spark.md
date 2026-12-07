@@ -113,7 +113,7 @@ Les deux lanes Flash-Next se partagent aussi les victoires (des versions différ
 | Qwen3.8-27B (quatre cibles) | SGLang + DFlash2 | la configuration la plus rapide que le dépôt a mesurée pour elle |
 | Qwen3.8 Flash-Next (176B, trois versions) | SGLang + NEXTN | a quitté vLLM en v1.5 (août 2026), quand le cache de préfixe fonctionnait sur SGLang et qu'un bogue propre au GB10 le bloquait sur vLLM : une conversation de 30K jetons revenait en 0,5 s au lieu de 18,4 s |
 | Qwen3.8 Flash-Next FP4-Local | vLLM | la version de Flash-Next faite par NVIDIA, lancée avec la commande que donne sa fiche de modèle pour un DGX Spark |
-| Kolibri-1 | vLLM + le greffon d'Aleph Alpha | SGLang ne peut pas le charger |
+| Kolibri-1 (Bienenelfe-1 sur Hugging Face depuis décembre 2026) | vLLM + le greffon d'Aleph Alpha | SGLang ne peut pas le charger |
 | Nemotron 3.5 Bolt, Super VL | vLLM | la façon dont les fiches de modèle de NVIDIA les servent sur un DGX Spark |
 | Ornith 1.5 122B | vLLM | toute la fenêtre d'un million de jetons, une vitesse qui tient sur tout texte, un démarrage plus court |
 | Qwen-Image 2.1, vidéo MiniMax-H3 | SGLang | la vidéo suit la recette du cookbook de SGLang, vérifiée sur le DGX Spark |
