@@ -45,4 +45,4 @@ Updating a box adds the lanes it does not have yet, on demand: a lane the box ne
 
 ## How do I know an update is out?
 
-The cockpit's Settings view shows whether a newer release is out and gives you the command that updates the stack. Every release has its notes on [GitHub](https://github.com/hasso5703/alzeo/releases).
+The cockpit's Settings view shows whether a newer release is out and gives you the command that updates the stack. Every release has its notes on [the releases page on GitHub](https://github.com/hasso5703/alzeo/releases).

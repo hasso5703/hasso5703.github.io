@@ -19,7 +19,7 @@ const langHref = (l: Lang) => (l === lang ? path : localePath(alternate ? path :
     <nav class="nav" aria-label={t.nav}>
       <a href={to('/models/')} aria-current={here('/models/')}>{t.models}</a>
       <a href={to('/guides/')} aria-current={here('/guides/')}>{t.guides}</a>
-      <a class="hide-s" href={to('/dgx-spark-64gb/')} aria-current={here('/dgx-spark-64gb/')}>{t.gb64}</a>
+      <a class="hide-s" href={to('/dgx-spark-64gb/')} aria-current={here('/dgx-spark-64gb/')} aria-label={t.gb64Name}>{t.gb64}</a>
       <a class="hide-s" href={to('/machines/')} aria-current={here('/machines/')}>{t.machines}</a>
       <a class="hide-s hide-xs" href={to('/enterprise/')} aria-current={here('/enterprise/')}>{t.enterprise}</a>
     </nav>

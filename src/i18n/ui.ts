@@ -32,6 +32,7 @@ const en = {
     models: 'Models',
     guides: 'Guides',
     gb64: '64 GB',
+    gb64Name: '64 GB DGX Spark',   // the link's name out of context: its visible words first
     machines: 'Machines',
     enterprise: 'For organizations',
     github: 'Alzeo on GitHub',
@@ -47,7 +48,7 @@ const en = {
     models: 'Models',
     guides: 'Guides',
     machines: 'Machines',
-    gb64: '64 GB',
+    gb64: '64 GB DGX Spark',
     enterprise: 'For organizations',
     support: 'Support the project',
     note: (box: string, updated: string) =>
@@ -217,6 +218,7 @@ const fr: UI = {
     models: 'Modèles',
     guides: 'Guides',
     gb64: '64 Go',
+    gb64Name: 'DGX Spark de 64 Go',
     machines: 'Machines',
     // The header's row has no room for « Pour les organisations » from 761 to 960 px; the footer says it in full.
     enterprise: 'Organisations',
@@ -233,7 +235,7 @@ const fr: UI = {
     models: 'Modèles',
     guides: 'Guides',
     machines: 'Machines',
-    gb64: '64 Go',
+    gb64: 'DGX Spark de 64 Go',
     enterprise: 'Pour les organisations',
     support: 'Soutenir le projet',
     note: (box: string, updated: string) =>

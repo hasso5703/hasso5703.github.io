@@ -46,4 +46,4 @@ La mise à jour d'une machine ajoute les lanes qu'elle n'a pas encore, à la dem
 
 ## Comment savoir qu'une mise à jour est sortie ?
 
-La vue Settings du cockpit indique si une version plus récente est sortie et vous donne la commande qui met à jour la pile. Chaque version a ses notes sur [GitHub](https://github.com/hasso5703/alzeo/releases).
+La vue Settings du cockpit indique si une version plus récente est sortie et vous donne la commande qui met à jour la pile. Chaque version a ses notes sur [la page des versions sur GitHub](https://github.com/hasso5703/alzeo/releases).
