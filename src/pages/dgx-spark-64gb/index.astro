@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
 import Command from '../../components/Command.astro';
 import Faq from '../../components/Faq.astro';
 import { SITE, gh } from '../../data/site';
@@ -62,7 +63,7 @@ const jsonld = [
 <Base title={title} description={description} path={path} jsonld={jsonld} type="article">
   <div class="wrap">
     <header class="page-head">
-      <p class="crumbs"><a href="/">{SITE.name}</a> / 64 GB DGX Spark</p>
+      <Crumbs items={[{ label: SITE.name, href: '/' }, { label: '64 GB DGX Spark' }]} />
       <h1>What to run on a 64 GB DGX Spark</h1>
       <p class="lead">Measured on the project's reference box at the memory a 64 GB box gives each engine, on 2026-10-24.</p>
     </header>

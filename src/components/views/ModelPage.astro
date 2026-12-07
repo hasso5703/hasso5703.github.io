@@ -1,6 +1,7 @@
 ---
 // A model's page, in English (/models/<slug>/) or in French (/fr/models/<slug>/): one template over the lanes.
 import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
 import Command from '../../components/Command.astro';
 import Faq from '../../components/Faq.astro';
 import { SITE } from '../../data/site';
@@ -55,7 +56,7 @@ const others = lanes.filter((o) => o.id !== l.id);
 <Base title={title} description={description} path={path} jsonld={jsonld} type="article" lang={lang}>
   <div class="wrap">
     <header class="page-head">
-      <p class="crumbs"><a href={to('/')}>{SITE.name}</a> / <a href={to('/models/')}>{t.crumb}</a> / {l.name}</p>
+      <Crumbs lang={lang} items={[{ label: SITE.name, href: to('/') }, { label: t.crumb, href: to('/models/') }, { label: l.name }]} />
       <h1>{t.headline(l.name.replace(/(\w)-(\w)/g, '$1\u2011$2'))}</h1>
       <p class="lead">{t.lead(l.kind, l.maker, l.build[0].toUpperCase() + l.build.slice(1))}</p>
     </header>

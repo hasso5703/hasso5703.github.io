@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
 import Faq from '../../components/Faq.astro';
 import { SITE } from '../../data/site';
 
@@ -49,7 +50,7 @@ const jsonld = [
 <Base title={title} description={description} path={path} jsonld={jsonld} type="article">
   <div class="wrap">
     <header class="page-head">
-      <p class="crumbs"><a href="/">{SITE.name}</a> / Support the project</p>
+      <Crumbs items={[{ label: SITE.name, href: '/' }, { label: 'Support the project' }]} />
       <h1>How to support Alzeo</h1>
       <p class="lead">Alzeo is free. It is found by what its users say of it.</p>
     </header>

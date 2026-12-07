@@ -1,6 +1,7 @@
 ---
 // A machine's page, in English (/machines/<slug>/) or in French (/fr/machines/<slug>/): one template over the machines.
 import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
 import Command from '../../components/Command.astro';
 import { SITE, gh } from '../../data/site';
 import { siteText } from '../../data/site.fr';
@@ -46,7 +47,7 @@ const jsonld = [
 <Base title={title} description={description} path={path} jsonld={jsonld} type="article" lang={lang}>
   <div class="wrap">
     <header class="page-head">
-      <p class="crumbs"><a href={to('/')}>{SITE.name}</a> / <a href={to('/machines/')}>{t.crumb}</a> / {m.name}</p>
+      <Crumbs lang={lang} items={[{ label: SITE.name, href: to('/') }, { label: t.crumb, href: to('/machines/') }, { label: m.name }]} />
       <h1>{t.h1(m)}</h1>
       <p class="lead">{t.lead(m.aka.join(', '), m.memoryNote)}</p>
     </header>

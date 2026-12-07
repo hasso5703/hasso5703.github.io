@@ -2,6 +2,7 @@
 // The 64 GB page in French: the same sections as src/pages/dgx-spark-64gb/index.astro, in the same order. In the
 // text below, a French space before : ; ! ? and inside a number or before its unit is &nbsp; (U+00A0).
 import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/Crumbs.astro';
 import Command from '../../../components/Command.astro';
 import Faq from '../../../components/Faq.astro';
 import { SITE, gh } from '../../../data/site';
@@ -71,7 +72,7 @@ const jsonld = [
 <Base title={title} description={description} path={path} jsonld={jsonld} type="article" lang={lang}>
   <div class="wrap">
     <header class="page-head">
-      <p class="crumbs"><a href="/fr/">{SITE.name}</a> / DGX Spark de 64&nbsp;Go</p>
+      <Crumbs lang={lang} items={[{ label: SITE.name, href: '/fr/' }, { label: 'DGX Spark de 64\u00a0Go' }]} />
       <h1>Que faire tourner sur un DGX Spark de 64&nbsp;Go</h1>
       <p class="lead">Mesuré sur la machine de référence du projet, avec la mémoire qu'une machine de 64&nbsp;Go donne à chaque moteur, le 2026-10-24.</p>
     </header>

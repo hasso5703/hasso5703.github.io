@@ -2,6 +2,7 @@
 // The support page in French: the same sections as src/pages/support/index.astro, in the same order. In the text
 // below, a French space before : ; ! ? and inside a number or before its unit is &nbsp; (U+00A0).
 import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/Crumbs.astro';
 import Faq from '../../../components/Faq.astro';
 import { SITE } from '../../../data/site';
 
@@ -54,7 +55,7 @@ const jsonld = [
 <Base title={title} description={description} path={path} jsonld={jsonld} type="article" lang={lang}>
   <div class="wrap">
     <header class="page-head">
-      <p class="crumbs"><a href="/fr/">{SITE.name}</a> / Soutenir le projet</p>
+      <Crumbs lang="fr" items={[{ label: SITE.name, href: '/fr/' }, { label: 'Soutenir le projet' }]} />
       <h1>Comment soutenir Alzeo</h1>
       <p class="lead">Alzeo est gratuit. Il se fait connaître par ce que ses utilisateurs en disent.</p>
     </header>

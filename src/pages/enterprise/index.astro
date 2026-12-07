@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
 import Faq from '../../components/Faq.astro';
 import { SITE, gh } from '../../data/site';
 
@@ -63,7 +64,7 @@ const jsonld = [
 <Base title={title} description={description} path={path} jsonld={jsonld} type="article">
   <div class="wrap">
     <header class="page-head">
-      <p class="crumbs"><a href="/">{SITE.name}</a> / For organizations</p>
+      <Crumbs items={[{ label: SITE.name, href: '/' }, { label: 'For organizations' }]} />
       <h1>Private AI on your own hardware</h1>
       <p class="lead">For companies, public bodies and non-profits that want strong open models without sending a prompt to a cloud.</p>
     </header>

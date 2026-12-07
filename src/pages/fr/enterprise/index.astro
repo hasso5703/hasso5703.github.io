@@ -2,6 +2,7 @@
 // The page for organizations in French: the same sections as src/pages/enterprise/index.astro, in the same order. In
 // the text below, a French space before : ; ! ? and inside a number or before its unit is &nbsp; (U+00A0).
 import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/Crumbs.astro';
 import Faq from '../../../components/Faq.astro';
 import { SITE, gh } from '../../../data/site';
 import { siteText } from '../../../data/site.fr';
@@ -74,7 +75,7 @@ const jsonld = [
 <Base title={title} description={description} path={path} jsonld={jsonld} type="article" lang={lang}>
   <div class="wrap">
     <header class="page-head">
-      <p class="crumbs"><a href="/fr/">{SITE.name}</a> / Pour les organisations</p>
+      <Crumbs lang="fr" items={[{ label: SITE.name, href: '/fr/' }, { label: 'Pour les organisations' }]} />
       <h1>Une IA privée sur votre propre matériel</h1>
       <p class="lead">Pour les entreprises, les organismes publics et les associations qui veulent des modèles ouverts performants sans envoyer un seul prompt à un cloud.</p>
     </header>

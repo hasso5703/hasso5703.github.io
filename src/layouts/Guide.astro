@@ -3,6 +3,7 @@
 // page, its FAQPage data and llms.txt say the same words. Body: plain Markdown under the answer. A French guide
 // (src/pages/fr/guides/) says `lang: fr` in its frontmatter.
 import Base from './Base.astro';
+import Crumbs from '../components/Crumbs.astro';
 import Command from '../components/Command.astro';
 import Faq from '../components/Faq.astro';
 import { SITE } from '../data/site';
@@ -50,7 +51,7 @@ const jsonld = [
 <Base title={fm.title} description={fm.description} path={path} jsonld={jsonld} type="article" lang={lang}>
   <div class="wrap">
     <header class="page-head">
-      <p class="crumbs"><a href={home}>{SITE.name}</a> / <a href={index}>{t.crumb}</a> / {fm.h1}</p>
+      <Crumbs lang={lang} items={[{ label: SITE.name, href: home }, { label: t.crumb, href: index }, { label: fm.h1 }]} />
       <h1>{fm.h1}</h1>
     </header>
     <div class="prose guide">

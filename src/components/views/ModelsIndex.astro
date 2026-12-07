@@ -1,6 +1,7 @@
 ---
 // The models page, in English (/models/) or in French (/fr/models/): one template over the lanes.
 import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
 import { SITE } from '../../data/site';
 import { siteText } from '../../data/site.fr';
 import { getLanes, fitsOn64 } from '../../data/lanes.fr';
@@ -35,7 +36,7 @@ const jsonld = [
 <Base title={t.title} description={t.description} path={path} jsonld={jsonld} lang={lang}>
   <div class="wrap">
     <header class="page-head">
-      <p class="crumbs"><a href={home}>{SITE.name}</a> / {t.crumb}</p>
+      <Crumbs lang={lang} items={[{ label: SITE.name, href: home }, { label: t.crumb }]} />
       <h1>{t.h1}</h1>
       <p class="lead">{t.lead(box)}</p>
     </header>

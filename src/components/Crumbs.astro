@@ -1,0 +1,15 @@
+---
+// The breadcrumb of a page: a navigation landmark of its own, an ordered list from the home page to this page, the
+// last item marked as the current page. The slashes between items are drawn by CSS and not read, and the list says
+// role="list" because Safari drops it from a list styled list-style: none.
+import { ui, type Lang } from '../i18n/ui';
+interface Props { items: { label: string; href?: string }[]; lang?: Lang }
+const { items, lang = 'en' } = Astro.props;
+---
+<nav class="crumbs" aria-label={ui[lang].crumbs}>
+  <ol role="list">
+    {items.map((it, i) => (
+      <li>{i === items.length - 1 ? <span aria-current="page">{it.label}</span> : <a href={it.href}>{it.label}</a>}</li>
+    ))}
+  </ol>
+</nav>

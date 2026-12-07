@@ -25,6 +25,7 @@ const en = {
   langName: 'English',
   ogLocale: 'en_US',
   skip: 'Skip to content',
+  crumbs: 'Breadcrumb',
   header: {
     home: 'Alzeo, home',
     nav: 'Main',
@@ -209,6 +210,7 @@ const fr: UI = {
   langName: 'Français',
   ogLocale: 'fr_FR',
   skip: 'Aller au contenu',
+  crumbs: "Fil d'Ariane",
   header: {
     home: 'Alzeo, accueil',
     nav: 'Navigation principale',

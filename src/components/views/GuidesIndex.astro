@@ -1,6 +1,7 @@
 ---
 // The guides page, in English (/guides/) or in French (/fr/guides/): the guides of that language, in the same order.
 import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
 import { SITE } from '../../data/site';
 import { getGuides } from '../../data/guides';
 import { ui, localePath, type Lang } from '../../i18n/ui';
@@ -31,7 +32,7 @@ const jsonld = [
 <Base title={t.title} description={t.description} path={path} jsonld={jsonld} lang={lang}>
   <div class="wrap">
     <header class="page-head">
-      <p class="crumbs"><a href={to('/')}>{SITE.name}</a> / {t.crumb}</p>
+      <Crumbs lang={lang} items={[{ label: SITE.name, href: to('/') }, { label: t.crumb }]} />
       <h1>{t.h1}</h1>
       <p class="lead">{t.lead}</p>
     </header>
