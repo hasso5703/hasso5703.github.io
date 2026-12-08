@@ -61,7 +61,7 @@ export const lanes: Lane[] = [
     build: 'NVFP4 (RadixArk) with a DFlash2 drafter, on SGLang 1.0.0',
     fits64: 'Yes, without the 1M window: two requests at a time, 59,625 tokens of KV (one prompt of up to 54,855 tokens), 67.2 tok/s greedy median, measured at a 64 GB budget on the reference box.',
     load: { target: 'stock', variants: 'fp8, uncensored, uncensored-fp8' },
-    receipt: { method: './bench.sh, two runs, and 4 and 8 requests of 1,024 tokens in and 512 out, on the lane v1.61.0 serves, 2026-12-02, the GPU clock capped at 2,000 MHz', source: 'BENCHMARKS.md', href: gh('BENCHMARKS.md') },
+    receipt: { method: './bench.sh, two runs, and 4 and 8 requests of 1,024 tokens in and 512 out, on the lane v1.61.0 serves, 2026-12-02, the GPU clock capped at 2,000 MHz', source: 'BENCHMARKS.md', href: gh('docs/BENCHMARKS.md') },
   },
   {
     id: 'flash', slug: 'qwen3-8-flash-next-176b', name: 'Qwen3.8 Flash-Next', maker: 'Qwen', logo: '/img/logos/qwen.svg', hue: '#38bdf8',

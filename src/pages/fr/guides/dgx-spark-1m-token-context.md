@@ -35,7 +35,7 @@ sources:
   - label: "docs/ornith-lane.md"
     href: "https://github.com/hasso5703/alzeo/blob/main/docs/ornith-lane.md"
   - label: "BENCHMARKS.md"
-    href: "https://github.com/hasso5703/alzeo/blob/main/BENCHMARKS.md"
+    href: "https://github.com/hasso5703/alzeo/blob/main/docs/BENCHMARKS.md"
 related:
   - label: "Que faire tourner sur un DGX Spark de 64 Go"
     href: "/fr/dgx-spark-64gb/"

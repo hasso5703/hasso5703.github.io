@@ -34,7 +34,7 @@ sources:
   - label: "docs/flash-lane.md"
     href: "https://github.com/hasso5703/alzeo/blob/main/docs/flash-lane.md"
   - label: "BENCHMARKS.md"
-    href: "https://github.com/hasso5703/alzeo/blob/main/BENCHMARKS.md"
+    href: "https://github.com/hasso5703/alzeo/blob/main/docs/BENCHMARKS.md"
   - label: "dashboard/cockpit.py"
     href: "https://github.com/hasso5703/alzeo/blob/main/dashboard/cockpit.py"
   - label: "dashboard/lifecycle.py"

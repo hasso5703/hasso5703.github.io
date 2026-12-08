@@ -34,7 +34,7 @@ export function GET() {
     '',
     '## Source',
     `- [Repository](${SITE.repo})`,
-    `- [Benchmarks and methods](${SITE.repo}/blob/main/BENCHMARKS.md)`,
+    `- [Benchmarks and methods](${SITE.repo}/blob/main/docs/BENCHMARKS.md)`,
     `- [Clients: Claude Code, opencode, Open WebUI, Cursor, VS Code Copilot](${SITE.repo}/blob/main/docs/clients.md)`,
     `- [The GB10 unified-memory trap](${SITE.repo}/blob/main/docs/gb10-memory.md)`,
     `- [Releases](${SITE.releases})`,

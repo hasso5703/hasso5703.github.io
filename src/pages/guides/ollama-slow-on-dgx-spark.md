@@ -36,9 +36,9 @@ sources:
   - label: "Ollama blog: NVIDIA DGX Spark"
     href: "https://ollama.com/blog/nvidia-spark"
   - label: "BENCHMARKS.md"
-    href: "https://github.com/hasso5703/alzeo/blob/main/BENCHMARKS.md"
-  - label: "extras/gguf/README.md"
-    href: "https://github.com/hasso5703/alzeo/blob/main/extras/gguf/README.md"
+    href: "https://github.com/hasso5703/alzeo/blob/main/docs/BENCHMARKS.md"
+  - label: "tools/extras/gguf/README.md"
+    href: "https://github.com/hasso5703/alzeo/blob/main/tools/extras/gguf/README.md"
   - label: "README.md"
     href: "https://github.com/hasso5703/alzeo/blob/main/README.md"
 related:
