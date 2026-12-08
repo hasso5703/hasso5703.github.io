@@ -1,6 +1,6 @@
 ---
 // What the site and the cockpit do for a screen reader and the keyboard, what does not work yet, and how to report a
-// barrier. The cockpit's part says "in v1.64.0" only for what that release's notes say it contains.
+// barrier. The cockpit's part says "since v1.64.0" only for what that release's notes say it contains.
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import { SITE } from '../../data/site';
@@ -10,8 +10,8 @@ const title = 'Accessibility: Alzeo with a screen reader and the keyboard';
 const description =
   'What the Alzeo site and its cockpit do for a screen reader and a keyboard alone, what does not work yet, and how to ' +
   'report a barrier.';
-const published = '2026-12-07';
-const checkedVersion = 'v1.63.3';
+const published = '2026-12-07', checked = '2026-12-08';
+const checkedVersion = 'v1.64.1';
 
 const jsonld = [
   {
@@ -34,8 +34,8 @@ const jsonld = [
 
     <div class="prose">
       <p class="answer">
-        This site is built to be read with a screen reader and used with a keyboard alone. The cockpit, the page your box
-        serves, gets the same in its next release, <strong>v1.64.0</strong>: until then, some of its tasks need a mouse.
+        This site is built to be read with a screen reader and used with a keyboard alone, and so is the cockpit, the page
+        your box serves, since <strong>v1.64.0</strong>: an update of the box brings it.
         If something stops you, <a href="#report">tell us where</a>.
       </p>
 
@@ -56,7 +56,7 @@ const jsonld = [
       <p>
         The cockpit is the page your box serves on port 30090, from a laptop or a phone. For v1.64.0 it was audited view by
         view with Chrome's accessibility tree and the keyboard alone, and each barrier found is fixed with a test that fails
-        without the fix. In v1.64.0:
+        without the fix. Since v1.64.0:
       </p>
       <ul>
         <li>Every task can be done from the keyboard: the file pickers of Transcription, OCR and Image's edit mode are reached by Tab and say what they take.</li>
@@ -71,8 +71,8 @@ const jsonld = [
 
       <h2>What does not work yet</h2>
       <ul>
-        <li>Until v1.64.0 is installed, the cockpit's file pickers cannot be reached without a mouse, so a transcription, an OCR or an image edit cannot be started from the keyboard; a switch of view is not said, and the focus does not go to a finished task's result.</li>
-        <li>The cockpit's Agent view shows opencode, a third party's interface, in a frame. In v1.64.0 the cockpit names the frame and says the way back to it, but what is inside the frame is opencode's own work, and so is its accessibility.</li>
+        <li>A box on a release before v1.64.0 has the cockpit as it was: its file pickers cannot be reached without a mouse, so a transcription, an OCR or an image edit cannot be started from the keyboard; a switch of view is not said, and the focus does not go to a finished task's result. An update of the box brings v1.64.0.</li>
+        <li>The cockpit's Agent view shows opencode, a third party's interface, in a frame. The cockpit names the frame and says the way back to it, but what is inside the frame is opencode's own work, and so is its accessibility.</li>
         <li>The home page's tour has no captions: what it shows is written beside it, scene by scene.</li>
         <li>The site is checked with Chrome's accessibility tree and the keyboard, not yet with every screen reader. A report from yours is what tells us what it misses.</li>
       </ul>
@@ -89,6 +89,6 @@ const jsonld = [
         <li>your system: Windows, macOS, Linux, Android or iOS.</li>
       </ul>
     </div>
-    <p class="updated" style="margin-top:28px;padding-bottom:96px">Published {published}. Last checked {published} against {SITE.name} {checkedVersion} and the notes of v1.64.0.</p>
+    <p class="updated" style="margin-top:28px;padding-bottom:96px">Published {published}. Last checked {checked} against {SITE.name} {checkedVersion}.</p>
   </div>
 </Base>

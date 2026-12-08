@@ -12,8 +12,8 @@ const title = "Accessibilité : Alzeo avec un lecteur d'écran et le clavier";
 const description =
   "Ce que le site d'Alzeo et son cockpit font pour un lecteur d'écran et pour le clavier seul, ce qui ne marche pas " +
   'encore, et comment signaler un obstacle.';
-const published = '2026-12-07';
-const checkedVersion = 'v1.63.3';
+const published = '2026-12-07', checked = '2026-12-08';
+const checkedVersion = 'v1.64.1';
 
 const jsonld = [
   {
@@ -36,9 +36,9 @@ const jsonld = [
 
     <div class="prose">
       <p class="answer">
-        Ce site est fait pour être lu avec un lecteur d'écran et utilisé au clavier seul. Le cockpit, la page que sert votre
-        machine, reçoit la même chose dans sa prochaine version, la <strong>v1.64.0</strong>&nbsp;: d'ici là, certaines de
-        ses tâches demandent une souris. Si quelque chose vous bloque, <a href="#report">dites-nous où</a>.
+        Ce site est fait pour être lu avec un lecteur d'écran et utilisé au clavier seul, et le cockpit, la page que sert
+        votre machine, l'est aussi depuis la <strong>v1.64.0</strong>&nbsp;: une mise à jour de la machine l'apporte. Si
+        quelque chose vous bloque, <a href="#report">dites-nous où</a>.
       </p>
 
       <h2>Ce site</h2>
@@ -58,7 +58,7 @@ const jsonld = [
       <p>
         Le cockpit est la page que sert votre machine sur le port 30090, depuis un ordinateur portable ou un téléphone. Pour
         la v1.64.0, il a été audité vue par vue avec l'arbre d'accessibilité de Chrome et le clavier seul, et chaque obstacle
-        trouvé est corrigé avec un test qui échoue sans le correctif. Dans la v1.64.0&nbsp;:
+        trouvé est corrigé avec un test qui échoue sans le correctif. Depuis la v1.64.0&nbsp;:
       </p>
       <ul>
         <li>Chaque tâche se fait au clavier&nbsp;: les sélecteurs de fichiers de Transcription, d'OCR et du mode retouche d'Image s'atteignent par Tab et disent ce qu'ils prennent.</li>
@@ -73,8 +73,8 @@ const jsonld = [
 
       <h2>Ce qui ne marche pas encore</h2>
       <ul>
-        <li>Tant que la v1.64.0 n'est pas installée, les sélecteurs de fichiers du cockpit ne s'atteignent pas sans souris, si bien qu'une transcription, un OCR ou une retouche d'image ne peut pas être lancé au clavier&nbsp;; un changement de vue n'est pas annoncé, et le focus ne va pas au résultat d'une tâche finie.</li>
-        <li>La vue Agent du cockpit montre opencode, l'interface d'un tiers, dans un cadre. Dans la v1.64.0, le cockpit nomme ce cadre et dit comment en revenir, mais ce qui est dans le cadre est le travail d'opencode, et son accessibilité aussi.</li>
+        <li>Une machine restée sur une version d'avant la v1.64.0 garde le cockpit d'avant&nbsp;: ses sélecteurs de fichiers ne s'atteignent pas sans souris, si bien qu'une transcription, un OCR ou une retouche d'image ne peut pas être lancé au clavier&nbsp;; un changement de vue n'est pas annoncé, et le focus ne va pas au résultat d'une tâche finie. Une mise à jour de la machine apporte la v1.64.0.</li>
+        <li>La vue Agent du cockpit montre opencode, l'interface d'un tiers, dans un cadre. Le cockpit nomme ce cadre et dit comment en revenir, mais ce qui est dans le cadre est le travail d'opencode, et son accessibilité aussi.</li>
         <li>La visite de la page d'accueil n'a pas de sous-titres&nbsp;: ce qu'elle montre est écrit à côté d'elle, scène par scène.</li>
         <li>Le site est vérifié avec l'arbre d'accessibilité de Chrome et le clavier, pas encore avec chaque lecteur d'écran. Un signalement depuis le vôtre est ce qui nous dit ce qui lui échappe.</li>
       </ul>
@@ -91,6 +91,6 @@ const jsonld = [
         <li>votre système&nbsp;: Windows, macOS, Linux, Android ou iOS.</li>
       </ul>
     </div>
-    <p class="updated" style="margin-top:28px;padding-bottom:96px">Publié le {published}. Dernière vérification le {published}, sur {SITE.name} {checkedVersion} et les notes de la v1.64.0.</p>
+    <p class="updated" style="margin-top:28px;padding-bottom:96px">Publié le {published}. Dernière vérification le {checked}, sur {SITE.name} {checkedVersion}.</p>
   </div>
 </Base>
