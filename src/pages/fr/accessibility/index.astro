@@ -12,8 +12,8 @@ const title = "Accessibilité : Alzeo avec un lecteur d'écran et le clavier";
 const description =
   "Ce que le site d'Alzeo et son cockpit font pour un lecteur d'écran et pour le clavier seul, ce qui ne marche pas " +
   'encore, et comment signaler un obstacle.';
-const published = '2026-12-07', checked = '2026-12-08';
-const checkedVersion = 'v1.64.1';
+const published = '2026-12-07', checked = '2026-12-09';
+const checkedVersion = 'v1.64.3';
 
 const jsonld = [
   {
@@ -69,10 +69,16 @@ const jsonld = [
         <li>Le problème d'un formulaire est lié à son champ, et les choix d'Image et de <span lang="en">Video</span> sont des groupes de boutons radio, un arrêt de Tab chacun, parcourus aux flèches.</li>
         <li>Une page Notifications garde chaque avis que le cockpit a montré dans ce navigateur, avec <span lang="en">Read</span>, <span lang="en">Star</span> et <span lang="en">Pin</span> sur chacun.</li>
       </ul>
-      <p>Un mode calme est prévu dans une version ultérieure.</p>
+      <p>Depuis la v1.64.3, se connecter et lire sont plus simples&nbsp;:</p>
+      <ul>
+        <li>La page de connexion prend un code de huit chiffres, dans un champ à lui à côté de celui de la clé&nbsp;: un lecteur d'écran en dit les chiffres, et un gestionnaire de mots de passe ne garde pas un code dépensé comme mot de passe du cockpit. La fin d'une installation dit un code, et <code>./dashboard/cockpit-code.py</code>, lancé sur la machine, en donne un autre&nbsp;; chacun connecte une fois, dans les 10&nbsp;minutes.</li>
+        <li>Une case de la page de connexion, <span lang="en">Keep me signed in on this browser for 30 days</span>, garde la session 30&nbsp;jours sur ce navigateur, et <span lang="en">Sign out on every browser</span>, dans <span lang="en">Settings</span>, ferme toutes les sessions, pour un navigateur que vous n'avez plus.</li>
+        <li><span lang="en">Settings</span> a <span lang="en">Figures</span>&nbsp;: <span lang="en">Live</span>, les chiffres dessinés à leur arrivée (par défaut), ou <span lang="en">Calm</span>, dessinés toutes les 30&nbsp;secondes, pour que des chiffres qui changent ne déplacent pas la lecture. L'état d'une lane, le début et la fin d'une tâche sont dessinés tout de suite dans les deux&nbsp;; <span lang="en">Refresh the figures</span>, en haut de la page, dessine le reste tout de suite, et chaque section dit quand ses chiffres ont été dessinés.</li>
+      </ul>
 
       <h2>Ce qui ne marche pas encore</h2>
       <ul>
+        <li>Une machine restée sur une version d'avant la v1.64.3 demande la clé du serveur, 48&nbsp;caractères, à chaque démarrage du navigateur et toutes les 12&nbsp;heures, et redessine ses chiffres toutes les deux secondes.</li>
         <li>Une machine restée sur une version d'avant la v1.64.0 garde le cockpit d'avant&nbsp;: ses sélecteurs de fichiers ne s'atteignent pas sans souris, si bien qu'une transcription, un OCR ou une retouche d'image ne peut pas être lancé au clavier&nbsp;; un changement de vue n'est pas annoncé, et le focus ne va pas au résultat d'une tâche finie. Une mise à jour de la machine apporte la v1.64.0.</li>
         <li>La vue Agent du cockpit montre opencode, l'interface d'un tiers, dans un cadre. Le cockpit nomme ce cadre et dit comment en revenir, mais ce qui est dans le cadre est le travail d'opencode, et son accessibilité aussi.</li>
         <li>La visite de la page d'accueil n'a pas de sous-titres&nbsp;: ce qu'elle montre est écrit à côté d'elle, scène par scène.</li>

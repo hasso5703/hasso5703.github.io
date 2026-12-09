@@ -1,6 +1,7 @@
 ---
 // What the site and the cockpit do for a screen reader and the keyboard, what does not work yet, and how to report a
-// barrier. The cockpit's part says "since v1.64.0" only for what that release's notes say it contains.
+// barrier. The cockpit's part says "since v1.64.0" or "since v1.64.3" only for what those releases' notes say they
+// contain.
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import { SITE } from '../../data/site';
@@ -10,8 +11,8 @@ const title = 'Accessibility: Alzeo with a screen reader and the keyboard';
 const description =
   'What the Alzeo site and its cockpit do for a screen reader and a keyboard alone, what does not work yet, and how to ' +
   'report a barrier.';
-const published = '2026-12-07', checked = '2026-12-08';
-const checkedVersion = 'v1.64.1';
+const published = '2026-12-07', checked = '2026-12-09';
+const checkedVersion = 'v1.64.3';
 
 const jsonld = [
   {
@@ -67,10 +68,16 @@ const jsonld = [
         <li>A form's problem is tied to its field, and Image's and Video's choices are radio groups, one Tab stop each, moved by the arrow keys.</li>
         <li>A Notifications page keeps every notice the cockpit has shown in this browser, with Read, Star and Pin on each.</li>
       </ul>
-      <p>A calm mode is planned for a later release.</p>
+      <p>Since v1.64.3, signing in and reading are simpler:</p>
+      <ul>
+        <li>The sign-in page takes a code of eight digits, in a field of its own beside the key's: a screen reader says its digits, and a password manager does not keep a spent code as the cockpit's password. The end of an install says a code, and <code>./dashboard/cockpit-code.py</code>, run on the box, gives another; each one signs in once, within 10 minutes.</li>
+        <li>A box on the sign-in page, Keep me signed in on this browser for 30 days, keeps the session on that browser for 30 days, and Sign out on every browser, in Settings, ends every session, for a browser you no longer have.</li>
+        <li>Settings has Figures: Live, drawn as they come (the default), or Calm, drawn every 30 seconds, so that figures that change do not move the reading under you. A lane's state, and a job's start and end, are drawn at once in both; Refresh the figures, at the top of the page, draws the rest at once, and each section says when its figures were drawn.</li>
+      </ul>
 
       <h2>What does not work yet</h2>
       <ul>
+        <li>A box on a release before v1.64.3 asks for the server's key, 48 characters, at each start of the browser and every 12 hours, and draws its figures every two seconds.</li>
         <li>A box on a release before v1.64.0 has the cockpit as it was: its file pickers cannot be reached without a mouse, so a transcription, an OCR or an image edit cannot be started from the keyboard; a switch of view is not said, and the focus does not go to a finished task's result. An update of the box brings v1.64.0.</li>
         <li>The cockpit's Agent view shows opencode, a third party's interface, in a frame. The cockpit names the frame and says the way back to it, but what is inside the frame is opencode's own work, and so is its accessibility.</li>
         <li>The home page's tour has no captions: what it shows is written beside it, scene by scene.</li>
