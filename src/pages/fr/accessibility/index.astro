@@ -13,7 +13,7 @@ const description =
   "Ce que le site d'Alzeo et son cockpit font pour un lecteur d'écran et pour le clavier seul, ce qui ne marche pas " +
   'encore, et comment signaler un obstacle.';
 const published = '2026-12-07', checked = '2026-12-09';
-const checkedVersion = 'v1.64.3';
+const checkedVersion = 'v1.66.1';
 
 const jsonld = [
   {
@@ -74,6 +74,10 @@ const jsonld = [
         <li>La page de connexion prend un code de huit chiffres, dans un champ à lui à côté de celui de la clé&nbsp;: un lecteur d'écran en dit les chiffres, et un gestionnaire de mots de passe ne garde pas un code dépensé comme mot de passe du cockpit. La fin d'une installation dit un code, et <code>./dashboard/cockpit-code.py</code>, lancé sur la machine, en donne un autre&nbsp;; chacun connecte une fois, dans les 10&nbsp;minutes.</li>
         <li>Une case de la page de connexion, <span lang="en">Keep me signed in on this browser for 30 days</span>, garde la session 30&nbsp;jours sur ce navigateur, et <span lang="en">Sign out on every browser</span>, dans <span lang="en">Settings</span>, ferme toutes les sessions, pour un navigateur que vous n'avez plus.</li>
         <li><span lang="en">Settings</span> a <span lang="en">Figures</span>&nbsp;: <span lang="en">Live</span>, les chiffres dessinés à leur arrivée (par défaut), ou <span lang="en">Calm</span>, dessinés toutes les 30&nbsp;secondes, pour que des chiffres qui changent ne déplacent pas la lecture. L'état d'une lane, le début et la fin d'une tâche sont dessinés tout de suite dans les deux&nbsp;; <span lang="en">Refresh the figures</span>, en haut de la page, dessine le reste tout de suite, et chaque section dit quand ses chiffres ont été dessinés.</li>
+      </ul>
+      <p>Depuis la v1.66.1, l'installeur lui-même est lisible&nbsp;: avec <code>NO_COLOR</code> posé, la commande en une ligne n'écrit que des mots, sans code de couleur, sans marque dessinée, et sans progression redessinée à la place&nbsp;:</p>
+      <ul>
+        <li><code>curl -fsSL https://get.alzeo.ai | NO_COLOR=1 bash</code></li>
       </ul>
 
       <h2>Ce qui ne marche pas encore</h2>

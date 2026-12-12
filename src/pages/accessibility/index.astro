@@ -12,7 +12,7 @@ const description =
   'What the Alzeo site and its cockpit do for a screen reader and a keyboard alone, what does not work yet, and how to ' +
   'report a barrier.';
 const published = '2026-12-07', checked = '2026-12-09';
-const checkedVersion = 'v1.64.3';
+const checkedVersion = 'v1.66.1';
 
 const jsonld = [
   {
@@ -73,6 +73,11 @@ const jsonld = [
         <li>The sign-in page takes a code of eight digits, in a field of its own beside the key's: a screen reader says its digits, and a password manager does not keep a spent code as the cockpit's password. The end of an install says a code, and <code>./dashboard/cockpit-code.py</code>, run on the box, gives another; each one signs in once, within 10 minutes.</li>
         <li>A box on the sign-in page, Keep me signed in on this browser for 30 days, keeps the session on that browser for 30 days, and Sign out on every browser, in Settings, ends every session, for a browser you no longer have.</li>
         <li>Settings has Figures: Live, drawn as they come (the default), or Calm, drawn every 30 seconds, so that figures that change do not move the reading under you. A lane's state, and a job's start and end, are drawn at once in both; Refresh the figures, at the top of the page, draws the rest at once, and each section says when its figures were drawn.</li>
+      </ul>
+      <p>Since v1.66.1, the installer itself is readable: with <code>NO_COLOR</code> set, the one command writes words alone, with no
+        color code, no drawn mark, and no progress redrawn in place:</p>
+      <ul>
+        <li><code>curl -fsSL https://get.alzeo.ai | NO_COLOR=1 bash</code></li>
       </ul>
 
       <h2>What does not work yet</h2>
