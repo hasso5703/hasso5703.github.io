@@ -82,7 +82,7 @@ Depuis le cockpit : dans sa vue <span lang="en">Lanes</span>, choisissez Qwen-I
 Depuis un terminal, dans le dossier du dépôt sur la machine :
 
 ```bash
-./prepare-lane.sh image   # the first time only, builds the lane
+./lanes/prepare-lane.sh image   # the first time only, builds the lane
 ./switch-model.sh image   # switches the boot, then prints the stop and start commands to run
 ```
 

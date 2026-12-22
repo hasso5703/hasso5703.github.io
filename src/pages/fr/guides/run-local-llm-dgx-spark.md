@@ -49,13 +49,13 @@ related:
 | Ollama | Le démarrage le plus rapide : une installation, des modèles appelés par leur nom | Dans le test d'un possesseur, plus lent que vLLM sur trois modèles sur quatre, et un débit qui ne monte pas avec les requêtes simultanées |
 | Les playbooks de NVIDIA | Des guides officiels pas à pas sur build.nvidia.com/spark pour Open WebUI, vLLM, SGLang, llama.cpp, LM Studio, NIM et un agent de code | Un moteur et un modèle par guide. Les réglages mémoire, les modèles brouillons et les mises à jour sont à votre charge |
 | Un moteur que vous réglez | La meilleure vitesse pour un modèle, quand la quantification, le modèle brouillon et la fraction de mémoire sont justes | Le piège mémoire du GB10, et les épinglages et mises à jour à suivre |
-| Cet installeur | Dix-neuf lanes mesurées (des modèles prêts à servir), épinglées et prouvées, les API OpenAI et Anthropic, un cockpit, en une seule commande | Une seule lane sert à la fois, sur NVIDIA DGX OS et une machine GB10 |
+| Cet installeur | Vingt lanes mesurées (des modèles prêts à servir), épinglées et prouvées, les API OpenAI et Anthropic, un cockpit, en une seule commande | Une seule lane sert à la fois, sur NVIDIA DGX OS et une machine GB10 |
 
 ## Qu'est-ce qui décide de la vitesse ?
 
 Sur un GB10, le décodage d'un seul flux est limité par la bande passante mémoire : la puce annonce 273 Go/s, environ 225 Go/s sont mesurables, et chaque étape de décodage d'un modèle dense lit tous ses poids. Deux leviers font bouger le résultat : les octets que lit chaque étape (la quantification) et les jetons que chaque étape accepte (le décodage spéculatif, où un modèle brouillon propose des jetons que le modèle vérifie, si bien que la sortie ne change pas).
 
-Voilà pourquoi la même machine donne des chiffres si différents. [Le tableau Spark d'Ollama lui-même](https://ollama.com/blog/nvidia-spark-performance) donne le qwen3 32B dense à 9,411 tok/s en q4_K_M, contre 58,27 pour le mélange d'experts gpt-oss 20B. Avec des poids NVFP4 et un modèle brouillon DFlash2 calibré, ce projet mesure Qwen3.8 27B à une médiane gloutonne de 74,1 à 77,4 tok/s sur `./bench.sh` (deux passages, 2026-12-02, sur SGLang 1.0.0, horloge GPU plafonnée à 2 000 MHz).
+Voilà pourquoi la même machine donne des chiffres si différents. [Le tableau Spark d'Ollama lui-même](https://ollama.com/blog/nvidia-spark-performance) donne le qwen3 32B dense à 9,411 tok/s en q4_K_M, contre 58,27 pour le mélange d'experts gpt-oss 20B. Avec des poids NVFP4 et un modèle brouillon DFlash2 calibré, ce projet mesure Qwen3.8 27B à une médiane gloutonne de 74,1 à 77,4 tok/s sur `./bench/bench.sh` (deux passages, 2026-12-02, sur SGLang 1.0.0, horloge GPU plafonnée à 2 000 MHz).
 
 ## Comment les moteurs se comparent-ils sur le même modèle ?
 
@@ -69,16 +69,16 @@ La mémoire. Un GB10 n'a pas de mémoire vidéo séparée : ce qu'alloue le GPU
 
 ## Que fait cet installeur de différent ?
 
-Il installe dix-neuf lanes, chacune un modèle épinglé (les images de moteur par leur empreinte, les checkpoints par leur révision) et mesurée sur la machine de référence, et les fait se relayer dans la mémoire unifiée : chargez-en une depuis le cockpit, elle sert pendant que les autres attendent sur disque. Chaque lane répond à travers un proxy keepalive qui parle les API OpenAI et Anthropic, si bien que Claude Code, opencode et les SDK pointent vers la machine au lieu d'un cloud.
+Il installe vingt lanes, chacune un modèle épinglé (les images de moteur par leur empreinte, les checkpoints par leur révision) et mesurée sur la machine de référence, et les fait se relayer dans la mémoire unifiée : chargez-en une depuis le cockpit, elle sert pendant que les autres attendent sur disque. Chaque lane répond à travers un proxy keepalive qui parle les API OpenAI et Anthropic, si bien que Claude Code, opencode et les SDK pointent vers la machine au lieu d'un cloud.
 
 | Lane | Mesuré |
 |---|---|
-| Qwen4 35B-A3B NVFP4 · RadixArk, avec un brouillon DFlash2, sur l'image qwen4 de SGLang (ce que sert une machine neuve de 128 Go) | 118 tok/s sur un flux en code et en raisonnement (`./bench.sh`, 2026-12-04, horloge GPU libre), avec toute sa fenêtre de 1 048 576 jetons |
+| Qwen4 35B-A3B NVFP4 · RadixArk, avec un brouillon DFlash2, sur l'image qwen4 de SGLang (ce que sert une machine neuve de 128 Go) | 118 tok/s sur un flux en code et en raisonnement (`./bench/bench.sh`, 2026-12-04, horloge GPU libre), avec toute sa fenêtre de 1 048 576 jetons |
 | Qwen3.8 27B NVFP4 · RadixArk, avec un modèle brouillon DFlash2, sur SGLang 1.0.0 | 74,1 à 77,4 tok/s, médiane gloutonne sur deux passages, une requête, horloge GPU plafonnée à 2 000 MHz, avec une fenêtre de 1M de jetons |
 | Nemotron 3.5 Bolt, avec son modèle brouillon, sur vLLM | 140 tok/s en réécriture de code, une requête, raisonnement désactivé |
 | Qwen3.8 Flash-Next (176B), sur SGLang nightly 53295c6 | 47,9 tok/s sur du code, avec FLASH_TIER=context |
 
-[Les dix-neuf lanes, avec leurs méthodes](/fr/models/).
+[Les vingt lanes, avec leurs méthodes](/fr/models/).
 
 ## Et le lanceur de NVIDIA ?
 

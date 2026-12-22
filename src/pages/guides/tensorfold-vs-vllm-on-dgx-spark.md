@@ -50,7 +50,7 @@ Each arm was loaded from cold and given the same probes in the same order. The b
 
 | Measure | A: vLLM | B: TensorFold, defaults | C: TensorFold, 8 streams |
 |---|---|---|---|
-| `./bench.sh`, greedy median, three runs (tok/s) | 57.1, 55.3, 55.2 | 67.1, 69.6, 69.7 | 69.6, 69.7, 69.7 |
+| `./bench/bench.sh`, greedy median, three runs (tok/s) | 57.1, 55.3, 55.2 | 67.1, 69.6, 69.7 | 69.6, 69.7, 69.7 |
 | Middle run | 55.3 | 69.6 | 69.7 |
 | Code / reasoning / free prose, last run (tok/s) | 59 / 52 / 34 | 72 / 68 / 42 | 72 / 68 / 42 |
 | 40,000-token conversation, first token of turn 1 (cold) | 17.7 s | 22.1 s | 21.6 s |

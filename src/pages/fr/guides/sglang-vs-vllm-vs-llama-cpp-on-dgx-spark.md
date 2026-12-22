@@ -20,7 +20,7 @@ faq:
   - q: "Quels moteurs cet installeur utilise-t-il ?"
     a: "SGLang pour Qwen3.8-27B, Qwen3.8-Flash-Next et les lanes d'images et de vidéo, vLLM pour Qwen3.8 Flash-Next FP4-Local, Kolibri-1, Nemotron 3.5 Bolt, Nemotron 3.5 Super VL et Ornith 1.5 122B, et llama.cpp pour la reconnaissance vocale facultative, sur le CPU."
   - q: "Obtiendrai-je les mêmes chiffres sur mon Spark ?"
-    a: "Pas exactement. Ce sont des mesures à un instant donné sur une seule machine, et les longueurs d'acceptation, donc les tok/s, varient avec la charge de travail et la langue. ./bench-matrix.sh fait passer la même batterie figée sur n'importe quel moteur, sur votre propre machine."
+    a: "Pas exactement. Ce sont des mesures à un instant donné sur une seule machine, et les longueurs d'acceptation, donc les tok/s, varient avec la charge de travail et la langue. ./bench/bench-matrix.sh fait passer la même batterie figée sur n'importe quel moteur, sur votre propre machine."
 sources:
   - label: "BENCHMARKS.md"
     href: "https://github.com/hasso5703/alzeo/blob/main/docs/BENCHMARKS.md"
@@ -59,7 +59,7 @@ Sur la machine de référence, un ASUS Ascent GX10, le dépôt a d'abord fait pa
 | vLLM 0.27 NVFP4 + MTP n=3, recette officielle | ~24,5 tok/s | n/d |
 | SGLang NVFP4 + DSpark (ce dépôt, v1.0 à v1.1) | ~34 tok/s | 38,0 en moyenne, 46,7 en pic |
 
-Puis est venue sa batterie figée (`./bench-matrix.sh`, décodage glouton), avec SGLang pilotant la propre tête MTP du checkpoint comme témoin :
+Puis est venue sa batterie figée (`./bench/bench-matrix.sh`, décodage glouton), avec SGLang pilotant la propre tête MTP du checkpoint comme témoin :
 
 | Charge de travail (tok/s) | SGLang + DSpark | SGLang + MTP | llama.cpp + MTP n=3, réglé |
 |---|---|---|---|
@@ -73,7 +73,7 @@ Puis est venue sa batterie figée (`./bench-matrix.sh`, décodage glouton), avec
 
 Le modèle brouillon par blocs a le plafond le plus haut sur la sortie structurée, et un plancher sur la prose. Les moteurs à MTP se tiennent dans un milieu stable, et SGLang avec MTP était le meilleur d'entre eux sur la prose, devant llama.cpp là aussi. La note GGUF du dépôt ajoute le préremplissage, qu'une boucle d'agent ressent en premier : sa voie spéculative SGLang mesurait environ 3 fois mieux que les moteurs à MTP stable auxquels elle était comparée, llama.cpp compris.
 
-Les modèles brouillons ont continué de progresser. Avec le modèle brouillon DFlash2 NVFP4 calibré avec lequel la lane 27B sert depuis la v1.9, la même batterie a mesuré 40 tok/s sur le code en anglais et 34 en allemand, et 22 / 20 / 18 sur la prose en anglais, en français et en allemand, contre 24 à 28 et 17 à 20 pour les moteurs à MTP stable. Le chiffre phare de la lane aujourd'hui est une médiane gloutonne de 74,1 à 77,4 tok/s sur `./bench.sh` (deux passages le 2026-12-02, SGLang 1.0.0, horloge GPU plafonnée à 2 000 MHz), après 65,2 à 68,5 sur SGLang 0.5.22 sans torch.compile (2026-11-05) et 71,4 sur SGLang 0.5.19 avec torch.compile (2026-09-17).
+Les modèles brouillons ont continué de progresser. Avec le modèle brouillon DFlash2 NVFP4 calibré avec lequel la lane 27B sert depuis la v1.9, la même batterie a mesuré 40 tok/s sur le code en anglais et 34 en allemand, et 22 / 20 / 18 sur la prose en anglais, en français et en allemand, contre 24 à 28 et 17 à 20 pour les moteurs à MTP stable. Le chiffre phare de la lane aujourd'hui est une médiane gloutonne de 74,1 à 77,4 tok/s sur `./bench/bench.sh` (deux passages le 2026-12-02, SGLang 1.0.0, horloge GPU plafonnée à 2 000 MHz), après 65,2 à 68,5 sur SGLang 0.5.22 sans torch.compile (2026-11-05) et 71,4 sur SGLang 0.5.19 avec torch.compile (2026-09-17).
 
 ## Ce que vous générez change-t-il la vitesse ?
 
@@ -127,4 +127,4 @@ Les deux lanes Flash-Next se partagent aussi les victoires (des versions différ
 - **Longues fenêtres, tout type de texte, redémarrages rapides** : vLLM, d'après les chiffres d'Ornith.
 - **Un modèle affiné qui n'existe qu'en GGUF** : llama.cpp tourne bien sur GB10, à 25,6 tok/s en code agentique contre 32 à 40 pour SGLang avec le modèle brouillon DFlash2 v1.2, sur la même 27B.
 
-Les chiffres du dépôt sont des mesures à un instant donné sur une seule machine, et vos longueurs d'acceptation, donc vos tok/s, varieront avec la charge de travail et la langue. `./bench-matrix.sh` fait passer la même batterie figée sur n'importe quel moteur, sur votre propre machine.
+Les chiffres du dépôt sont des mesures à un instant donné sur une seule machine, et vos longueurs d'acceptation, donc vos tok/s, varieront avec la charge de travail et la langue. `./bench/bench-matrix.sh` fait passer la même batterie figée sur n'importe quel moteur, sur votre propre machine.

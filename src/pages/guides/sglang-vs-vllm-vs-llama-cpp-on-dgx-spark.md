@@ -19,7 +19,7 @@ faq:
   - q: "Which engines does this installer use?"
     a: "SGLang for Qwen3.8-27B, Qwen3.8-Flash-Next and the image and video lanes, vLLM for Qwen3.8 Flash-Next FP4-Local, Kolibri-1, Nemotron 3.5 Bolt, Nemotron 3.5 Super VL and Ornith 1.5 122B, and llama.cpp for the opt-in speech recognition on the CPU."
   - q: "Will I get the same numbers on my Spark?"
-    a: "Not exactly. They are point-in-time measurements on one machine, and acceptance lengths, so tok/s, vary with workload and language. ./bench-matrix.sh runs the same frozen battery against any engine on your own box."
+    a: "Not exactly. They are point-in-time measurements on one machine, and acceptance lengths, so tok/s, vary with workload and language. ./bench/bench-matrix.sh runs the same frozen battery against any engine on your own box."
 sources:
   - label: "BENCHMARKS.md"
     href: "https://github.com/hasso5703/alzeo/blob/main/docs/BENCHMARKS.md"
@@ -58,7 +58,7 @@ On the reference box, an ASUS Ascent GX10, the repo first ran Qwen3.8-27B throug
 | vLLM 0.27 NVFP4 + MTP n=3, official recipe | ~24.5 tok/s | n/a |
 | SGLang NVFP4 + DSpark (this repo, v1.0-v1.1) | ~34 tok/s | 38.0 average, 46.7 peak |
 
-Then came its frozen battery (`./bench-matrix.sh`, greedy), with SGLang driving the checkpoint's own MTP head as a control:
+Then came its frozen battery (`./bench/bench-matrix.sh`, greedy), with SGLang driving the checkpoint's own MTP head as a control:
 
 | Workload (tok/s) | SGLang + DSpark | SGLang + MTP | llama.cpp + MTP n=3, tuned |
 |---|---|---|---|
@@ -72,7 +72,7 @@ Then came its frozen battery (`./bench-matrix.sh`, greedy), with SGLang driving 
 
 The block drafter has the highest ceiling on structured output and a floor on prose. The MTP engines sit in a stable middle, and SGLang with MTP was the best of them on prose, ahead of llama.cpp there too. The repo's GGUF note adds prefill, which an agent loop feels first: its SGLang speculative path measured about 3x ahead of the stable-MTP engines it was compared with, llama.cpp among them.
 
-Drafters kept improving. With the calibrated NVFP4 DFlash2 drafter the 27B lane has served since v1.9, the same battery measured 40 tok/s on English code and 34 on German, and 22 / 20 / 18 on prose in English, French and German, against 24-28 and 17-20 for the stable-MTP engines. The lane's headline today is a 74.1 to 77.4 tok/s greedy median on `./bench.sh` (two runs on 2026-12-02, SGLang 1.0.0, the GPU clock capped at 2,000 MHz), after 65.2 to 68.5 on SGLang 0.5.22 without torch.compile (2026-11-05) and 71.4 on SGLang 0.5.19 with it (2026-09-17).
+Drafters kept improving. With the calibrated NVFP4 DFlash2 drafter the 27B lane has served since v1.9, the same battery measured 40 tok/s on English code and 34 on German, and 22 / 20 / 18 on prose in English, French and German, against 24-28 and 17-20 for the stable-MTP engines. The lane's headline today is a 74.1 to 77.4 tok/s greedy median on `./bench/bench.sh` (two runs on 2026-12-02, SGLang 1.0.0, the GPU clock capped at 2,000 MHz), after 65.2 to 68.5 on SGLang 0.5.22 without torch.compile (2026-11-05) and 71.4 on SGLang 0.5.19 with it (2026-09-17).
 
 ## Does what you generate change the speed?
 
@@ -126,4 +126,4 @@ The two Flash-Next lanes also split the wins (different builds of the model, so 
 - **Long windows, any kind of text, quick restarts**: vLLM, on the Ornith numbers.
 - **A fine-tune that only exists as GGUF**: llama.cpp runs well on GB10, at 25.6 tok/s on agentic coding against 32-40 for SGLang with the v1.2 DFlash2 drafter on the same 27B.
 
-The repo's numbers are point-in-time measurements on one machine, and your acceptance lengths, so your tok/s, will vary with workload and language. `./bench-matrix.sh` runs the same frozen battery against any engine on your own box.
+The repo's numbers are point-in-time measurements on one machine, and your acceptance lengths, so your tok/s, will vary with workload and language. `./bench/bench-matrix.sh` runs the same frozen battery against any engine on your own box.

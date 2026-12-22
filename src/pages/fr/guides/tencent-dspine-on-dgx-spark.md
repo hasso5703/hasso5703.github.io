@@ -51,9 +51,9 @@ Le greffon était Tencent/DSpine au commit `321b0fc`, avec trois correctifs : T
 
 ## Quelle vitesse pour DSpine face à DFlash2 ?
 
-Plus lent sur cette machine. Le banc est le `./bench.sh` d'Alzeo : des prompts courts, en glouton, une requête à la fois, trois passages pour chaque bras.
+Plus lent sur cette machine. Le banc est le `./bench/bench.sh` d'Alzeo : des prompts courts, en glouton, une requête à la fois, trois passages pour chaque bras.
 
-| `./bench.sh`, médiane gloutonne (tok/s) | Trois passages | Passage du milieu |
+| `./bench/bench.sh`, médiane gloutonne (tok/s) | Trois passages | Passage du milieu |
 |---|---|---|
 | DSpine b16 | 57,5, 60,6, 60,4 | 60,4 |
 | DFlash2 | 68,8, 66,8, 67,3 | 67,3 |

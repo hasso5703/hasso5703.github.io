@@ -57,7 +57,7 @@ One pinned version, the same on every box.
 
 ## Can I use pi or oh-my-pi too?
 
-Yes. The same generated config is the single source for pi and omp (oh-my-pi): `./pi-gen.py` derives their ready configs.
+Yes. The same generated config is the single source for pi and omp (oh-my-pi): `./clients/pi-gen.py` derives their ready configs.
 
 ## Can I run it in the browser?
 

@@ -81,7 +81,7 @@ From the cockpit: on its Lanes view, pick Qwen-Image 2.1 or MiniMax-H3 and press
 From a terminal, in the repo folder on the box:
 
 ```bash
-./prepare-lane.sh image   # the first time only, builds the lane
+./lanes/prepare-lane.sh image   # the first time only, builds the lane
 ./switch-model.sh image   # switches the boot, then prints the stop and start commands to run
 ```
 

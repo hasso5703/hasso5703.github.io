@@ -16,7 +16,7 @@ faq:
   - q: "Quels fichiers audio lit-elle ?"
     a: "Tout audio que lit ffmpeg, comme le m4a d'un téléphone ou le webm d'un navigateur. Les longs enregistrements sont coupés en morceaux de 30 s à leurs moments de silence."
   - q: "La voix fait-elle partie de l'installation en une seule commande ?"
-    a: "Oui, depuis la v1.58.0 : elle est installée arrêtée, et --no-speech la laisse de côté. Démarrez-la avec sudo systemctl start qwen38-speech.service, ou avec la machine par SPEECH_BOOT=1 ./install-speech.sh."
+    a: "Oui, depuis la v1.58.0 : elle est installée arrêtée, et --no-speech la laisse de côté. Démarrez-la avec sudo systemctl start qwen38-speech.service, ou avec la machine par SPEECH_BOOT=1 ./lanes/install-speech.sh."
 sources:
   - label: "README.md, reconnaissance et synthèse vocales"
     href: "https://github.com/hasso5703/alzeo/blob/main/README.md#speech-qwen3-asr-and-kokoro-on-the-cpu-beside-any-lane"
@@ -31,7 +31,7 @@ related:
 
 ```bash
 sudo systemctl start qwen38-speech.service    # it is installed stopped: 2.5 GB of host memory once running
-SPEECH_BOOT=1 ./install-speech.sh             # or start it now, and with the box
+SPEECH_BOOT=1 ./lanes/install-speech.sh             # or start it now, and with the box
 ```
 
 Depuis la v1.58.0, la commande unique l'installe, arrêtée (`--no-speech` la laisse de côté). Ce sont deux moteurs derrière des routes audio compatibles OpenAI sur `127.0.0.1:30024`, sur la machine.

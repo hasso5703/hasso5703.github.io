@@ -31,6 +31,30 @@ export type Lane = {
 
 export const lanes: Lane[] = [
   {
+    id: 'nano', slug: 'mistral-5-nano', name: 'Mistral 5 Nano', maker: 'Mistral AI', logo: '/img/logos/mistral.svg', hue: '#ff8205',
+    kind: "Mistral's original weights at twice its preview engine's speed, a million tokens per request",
+    about:
+      "Mistral AI's Mistral 5 Nano preview (NemoChonk-Nano-95B-A7B-Preview, under the Mistral 5 Ecosystem Open-Weight License, released on " +
+      '2026-12-17, pretrained jointly with NVIDIA), a mixture of experts of 95.2B parameters with 6.7B active per token, text and images in, ' +
+      "served by the Alzeo GB10 Engine: Mistral's vLLM fork with Alzeo's CUDA kernels for GB10 and for this model, Mistral's original weights " +
+      "and formats, the same FP8 KV cache as Mistral's engine, and a draft that proposes three tokens the full model verifies, up to " +
+      '1,048,576 tokens per request and 32 requests at once.',
+    value: '60.68', unit: 'tok/s', what: 'one stream at temperature 1, median of three six-task averages, 2026-12-21, GPU clock capped at 2,000 MHz',
+    facts: [
+      "29.49 tok/s on one stream for Mistral's preview engine, its vLLM fork, in the same conditions, and 29.35 against 58.95 on a second start, 2026-12-21, GPU clock capped at 2,000 MHz",
+      '325.49 tok/s in all with exactly 32 requests at once, against 254.31 for the preview engine, the first content in a median 5.12 s against 8.27 s, the same cap',
+      'Up to 32 requests share a KV cache of 4,779,587 tokens in the 1M Maximum profile, each up to 1,048,576 tokens',
+      "Against Mistral's engine on the same prompts, seeds and limits: GSM8K 97.46% against 97.27%, HumanEval 97.56% on both, MMLU 78.60% against 78.95%, Tool Eval Bench hard mode 94.04% against 91.74%, vision 100% on both, IFEval strict 89.37% against 90.67%, 2026-12-22",
+      "Next-token probabilities on 400 excerpts: the ten fidelity checks pass against Mistral's engine",
+      "Mistral's MXFP4 weights unchanged: reversing the kernels' layouts gives back all 50,918,326,272 values and 1,500,413,952 scales",
+      'Ready 136 to 144 s after its start, on three starts, 2026-12-21',
+    ],
+    build: "Mistral's checkpoint (revision 8b1fcd46) on the Alzeo GB10 Engine, a binary-only package pinned by digest (ghcr.io/hasso5703/nano-gb10)",
+    fits64: 'No: it needs a 128 GB DGX Spark.',
+    load: { cockpit: 'about 2 to 3 min once its runtime is built, after a first Load that builds it and fetches 63.3 GB of weights', prepare: 'mistral-5-nano', target: 'mistral-5-nano' },
+    receipt: { method: "the lane as v1.70.0 installs it, seven starts on 2026-12-21 (three of the Alzeo GB10 Engine, four of Mistral's preview engine), GPU clock capped at 2,000 MHz, and the quality runs of 2026-12-22", source: 'docs/mistral-5-nano-evidence.md', href: gh('docs/mistral-5-nano-evidence.md') },
+  },
+  {
     id: 'qwen4-35b', slug: 'qwen4-35b-a3b', name: 'Qwen4 35B-A3B', maker: 'Qwen', logo: '/img/logos/qwen.svg', hue: '#6d5dfc',
     kind: "Claude Opus 4.8's level on agent benchmarks, a window of a million tokens",
     about:
@@ -61,7 +85,7 @@ export const lanes: Lane[] = [
     build: 'NVFP4 (RadixArk) with a DFlash2 drafter, on SGLang 1.0.0',
     fits64: 'Yes, without the 1M window: two requests at a time, 59,625 tokens of KV (one prompt of up to 54,855 tokens), 67.2 tok/s greedy median, measured at a 64 GB budget on the reference box.',
     load: { target: 'stock', variants: 'fp8, uncensored, uncensored-fp8' },
-    receipt: { method: './bench.sh, two runs, and 4 and 8 requests of 1,024 tokens in and 512 out, on the lane v1.61.0 serves, 2026-12-02, the GPU clock capped at 2,000 MHz', source: 'BENCHMARKS.md', href: gh('docs/BENCHMARKS.md') },
+    receipt: { method: './bench/bench.sh, two runs, and 4 and 8 requests of 1,024 tokens in and 512 out, on the lane v1.61.0 serves, 2026-12-02, the GPU clock capped at 2,000 MHz', source: 'BENCHMARKS.md', href: gh('docs/BENCHMARKS.md') },
   },
   {
     id: 'flash', slug: 'qwen3-8-flash-next-176b', name: 'Qwen3.8 Flash-Next', maker: 'Qwen', logo: '/img/logos/qwen.svg', hue: '#38bdf8',
@@ -84,7 +108,7 @@ export const lanes: Lane[] = [
     fits64: 'No: it needs a 128 GB DGX Spark.',
     load: { cockpit: '17 to 19 minutes to answer the first time, about 5 and a half after', prepare: 'flash-local', target: 'flash-local' },
     titleFact: '55.4 tok/s',
-    receipt: { method: './bench.sh at the xhigh effort', source: 'docs/flash-local-lane.md', href: gh('docs/flash-local-lane.md') },
+    receipt: { method: './bench/bench.sh at the xhigh effort', source: 'docs/flash-local-lane.md', href: gh('docs/flash-local-lane.md') },
   },
   {
     id: 'flash-unsloth', slug: 'flash-unsloth-gguf', name: 'Qwen3.8 Flash-Next Unsloth GGUF', maker: 'Unsloth', logo: '/img/logos/unsloth.svg', hue: '#c084fc',
@@ -96,7 +120,7 @@ export const lanes: Lane[] = [
     fits64: 'No: it needs a 128 GB DGX Spark.',
     load: { cockpit: '4 to 5 minutes the first time from a USB disk, under a minute after', prepare: 'flash-unsloth', target: 'flash-unsloth' },
     titleFact: '64.1 tok/s',
-    receipt: { method: './bench.sh', source: 'docs/flash-unsloth-lane.md', href: gh('docs/flash-unsloth-lane.md') },
+    receipt: { method: './bench/bench.sh', source: 'docs/flash-unsloth-lane.md', href: gh('docs/flash-unsloth-lane.md') },
   },
   {
     id: 'bolt', slug: 'nemotron-3-5-bolt', name: 'Nemotron 3.5 Bolt', maker: 'NVIDIA', logo: '/img/logos/nvidia.svg', hue: '#84cc16',
@@ -129,7 +153,7 @@ export const lanes: Lane[] = [
     build: 'NVFP4 with its MTP head, on vLLM b12x build 8244d1c',
     fits64: 'No: it needs a 128 GB DGX Spark.',
     load: { cockpit: '5 and a half minutes the first time, 2 to 4 after', prepare: 'ornith-122b', target: 'ornith-122b' },
-    receipt: { method: './bench.sh', source: 'docs/ornith-lane.md', href: gh('docs/ornith-lane.md') },
+    receipt: { method: './bench/bench.sh', source: 'docs/ornith-lane.md', href: gh('docs/ornith-lane.md') },
   },
   {
     id: 'kolibri', slug: 'kolibri-1', name: 'Kolibri-1', maker: 'Aleph Alpha', logo: '/img/logos/alephalpha.svg', hue: '#34d399',

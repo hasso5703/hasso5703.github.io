@@ -65,7 +65,7 @@ No. On a 128 GB box the 27B units cap the engine's container with `--memory 100g
 For the 27B on SGLang, the installed units pin it for you:
 
 - **0.76** in 1m mode, the default since v1.12.1, with the autotuner disabled
-- **0.50** in native mode and under `./run.sh`
+- **0.50** in native mode and under `./lanes/run.sh`
 - **0.80 was measured crashing** under 3 concurrent requests (2 GiB free, Triton `CUDA operation not permitted`). On the 27B, treat anything past 0.80 as livelock territory.
 
 The pin moved from 0.70 to 0.76 because the image changed: on the official release image, 0.70 cost 15% of the KV pool (770,118 tokens against 906,524) and left 10 GB of GPU memory unclaimed. At 0.76 the GPU-side headroom after graph capture is 21.30 GiB, against 19.38 GiB for the old pin, 0.70 on the previous image. That headroom is the number to watch.

@@ -50,9 +50,9 @@ The plugin was Tencent/DSpine at commit `321b0fc`, with three patches: Triton al
 
 ## How fast is DSpine against DFlash2?
 
-Slower on this box. The bench is Alzeo's `./bench.sh`: short prompts, greedy, one request at a time, three runs for each arm.
+Slower on this box. The bench is Alzeo's `./bench/bench.sh`: short prompts, greedy, one request at a time, three runs for each arm.
 
-| `./bench.sh`, greedy median (tok/s) | Three runs | Middle run |
+| `./bench/bench.sh`, greedy median (tok/s) | Three runs | Middle run |
 |---|---|---|
 | DSpine b16 | 57.5, 60.6, 60.4 | 60.4 |
 | DFlash2 | 68.8, 66.8, 67.3 | 67.3 |

@@ -15,7 +15,7 @@ faq:
   - q: "Which audio files does it read?"
     a: "Any audio ffmpeg reads, such as a phone's m4a or a browser's webm. Long recordings are cut into pieces of 30 s at their quiet moments."
   - q: "Is speech part of the one command?"
-    a: "Yes, since v1.58.0: it is installed stopped, and --no-speech leaves it out of a run. Start it with sudo systemctl start qwen38-speech.service, or with the box by SPEECH_BOOT=1 ./install-speech.sh."
+    a: "Yes, since v1.58.0: it is installed stopped, and --no-speech leaves it out of a run. Start it with sudo systemctl start qwen38-speech.service, or with the box by SPEECH_BOOT=1 ./lanes/install-speech.sh."
 sources:
   - label: "README.md, Speech"
     href: "https://github.com/hasso5703/alzeo/blob/main/README.md#speech-qwen3-asr-and-kokoro-on-the-cpu-beside-any-lane"
@@ -30,7 +30,7 @@ related:
 
 ```bash
 sudo systemctl start qwen38-speech.service    # it is installed stopped: 2.5 GB of host memory once running
-SPEECH_BOOT=1 ./install-speech.sh             # or start it now, and with the box
+SPEECH_BOOT=1 ./lanes/install-speech.sh             # or start it now, and with the box
 ```
 
 Since v1.58.0 the one command installs it, stopped (`--no-speech` leaves it out). It is two engines behind OpenAI-compatible audio routes on `127.0.0.1:30024`, on the box.

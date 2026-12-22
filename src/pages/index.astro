@@ -14,7 +14,7 @@ const guides = Object.values(import.meta.glob<{ frontmatter: Fm }>('./guides/*.m
 const title = 'Alzeo: one command, a private AI server on DGX Spark';
 const description =
   'Open-source installer for the DGX Spark and every GB10 machine: Qwen4-35B-A3B at 118 tok/s with a 1M context, ' +
-  'eighteen more measured models, OpenAI and Anthropic APIs.';
+  'nineteen more measured models, OpenAI and Anthropic APIs.';
 
 const faq = [
   {
@@ -46,9 +46,11 @@ const faq = [
   },
   {
     q: 'How fast is it?',
-    a: 'Qwen4 35B-A3B, which a new 128 GB box serves since v1.63.0, answers at 118 tok/s on one stream for code and reasoning ' +
-      '(./bench.sh, 2026-12-04, the GPU clock free), with its whole window of 1,048,576 tokens. ' +
-      'Qwen3.8 27B answers at 74.1 to 77.4 tok/s (greedy median of ./bench.sh, two runs on 2026-12-02, the GPU clock capped at 2,000 MHz) and 120.2 tok/s in all at 4 requests on 1,024-token prompts, with ' +
+    a: 'Mistral 5 Nano answers at 60.68 tok/s on one stream (temperature 1, 2026-12-21, the GPU clock capped at 2,000 MHz), ' +
+      "twice Mistral's preview engine, with up to 1,048,576 tokens per request. " +
+      'Qwen4 35B-A3B, which a new 128 GB box serves since v1.63.0, answers at 118 tok/s on one stream for code and reasoning ' +
+      '(./bench/bench.sh, 2026-12-04, the GPU clock free), with its whole window of 1,048,576 tokens. ' +
+      'Qwen3.8 27B answers at 74.1 to 77.4 tok/s (greedy median of ./bench/bench.sh, two runs on 2026-12-02, the GPU clock capped at 2,000 MHz) and 120.2 tok/s in all at 4 requests on 1,024-token prompts, with ' +
       'a window of a million tokens. Every lane has its numbers and its method in BENCHMARKS.md.',
   },
   { q: 'Is it free?', a: 'Yes. It is open source under the MIT license.' },
@@ -107,7 +109,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="stage">
     <div class="wrap hero">
       <div>
-        <p class="news"><a href="/models/qwen4-35b-a3b/">New: Qwen4-35B-A3B in one click, 118 tok/s on code and reasoning, the whole window of a million tokens</a></p>
+        <p class="news"><a href="/models/mistral-5-nano/">New: Mistral 5 Nano in one click, Mistral's original weights at twice its preview engine's speed, up to a million tokens per request</a></p>
         <h1>One command turns a DGX Spark into a private AI server</h1>
         <p class="lead">{SITE.sentence}</p>
         <p class="privacy">{SITE.privacy}</p>
@@ -120,7 +122,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={SITE.repo}>Open the repo on GitHub</a>
-          <a class="btn btn-ghost" href="#lanes">See the nineteen lanes</a>
+          <a class="btn btn-ghost" href="#lanes">See the twenty lanes</a>
         </div>
       </div>
       <Tour />
@@ -130,9 +132,9 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="section" id="lanes" aria-labelledby="lanes-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="lanes-h">Nineteen lanes, one box</h2>
+        <h2 id="lanes-h">Twenty lanes, one box</h2>
         <p>
-          A recipe starts one model. This repo installs nineteen lanes, nineteen models pinned and measured, each with its
+          A recipe starts one model. This repo installs twenty lanes, twenty models pinned and measured, each with its
           page here. Sixteen take turns in the same 128 GB pool: load one from the cockpit, and it serves while the others
           wait on disk. Two, for embeddings, run on the CPU beside whichever serves, and OvisOCR3 reads documents on the GPU
           beside it when the box holds both. The speech lane, on the CPU, comes with them.
@@ -166,7 +168,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="section" aria-labelledby="why-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="why-h">What lets nineteen lanes live on one box</h2>
+        <h2 id="why-h">What lets twenty lanes live on one box</h2>
       </div>
       <div class="trap">
         <h3>The GB10 unified-memory trap</h3>
@@ -262,7 +264,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
         <h2 id="proof-h">Proven before it ships</h2>
       </div>
       <div class="proof">
-        <div><div class="big">179</div><p>releases since {SITE.firstRelease}, each with its notes</p></div>
+        <div><div class="big">181</div><p>releases since {SITE.firstRelease}, each with its notes</p></div>
         <div><div class="big">57</div><p>CI steps every release passes on GitHub</p></div>
         <div><div class="big">32 of 32</div><p>real-client checks across the lanes: 8 clients on 4 lanes</p></div>
         <div><div class="big">24,877</div><p>views of the project's thread on NVIDIA's forum</p></div>
@@ -287,7 +289,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
           <li><a href={`/guides/${g.slug}/`}><span class="g-title">{g.h1}</span><span class="muted">{g.description}</span></a></li>
         ))}
       </ul>
-      <p style="margin-top:22px"><a href="/guides/">All guides</a> and <a href="/models/">all nineteen lanes</a>.</p>
+      <p style="margin-top:22px"><a href="/guides/">All guides</a> and <a href="/models/">all twenty lanes</a>.</p>
     </div>
   </section>
 

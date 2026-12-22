@@ -48,13 +48,13 @@ related:
 | Ollama | The quickest start: one install, models by name | In one owner's test, slower than vLLM on three models of four, and flat under concurrent requests |
 | NVIDIA's playbooks | Official step-by-step guides at build.nvidia.com/spark for Open WebUI, vLLM, SGLang, llama.cpp, LM Studio, NIM and a coding agent | One engine and one model per guide. Memory settings, drafters and updates are yours |
 | An engine you tune | The best speed for one model, when the quantization, the drafter and the memory fraction are right | The GB10 memory trap, and the pins and updates to keep up |
-| This installer | Nineteen measured lanes, pinned and proved, OpenAI and Anthropic APIs, a cockpit, in one command | One lane serves at a time, on NVIDIA DGX OS and a GB10 machine |
+| This installer | Twenty measured lanes, pinned and proved, OpenAI and Anthropic APIs, a cockpit, in one command | One lane serves at a time, on NVIDIA DGX OS and a GB10 machine |
 
 ## What decides the speed?
 
 Single-stream decode on a GB10 is bound by memory bandwidth: the chip advertises 273 GB/s, about 225 GB/s is measurable, and each decode step of a dense model reads all its weights. Two levers move the result: the bytes each step reads (the quantization) and the tokens each step accepts (speculative decoding, where a drafter proposes tokens and the model verifies them, so the output does not change).
 
-That is why the same box gives such different numbers. [Ollama's own Spark table](https://ollama.com/blog/nvidia-spark-performance) lists the dense qwen3 32B at 9.411 tok/s at q4_K_M, against 58.27 for the mixture of experts gpt-oss 20B. With NVFP4 weights and a calibrated DFlash2 drafter, this project measures Qwen3.8 27B at a 74.1 to 77.4 tok/s greedy median on `./bench.sh` (two runs, 2026-12-02, on SGLang 1.0.0, the GPU clock capped at 2,000 MHz).
+That is why the same box gives such different numbers. [Ollama's own Spark table](https://ollama.com/blog/nvidia-spark-performance) lists the dense qwen3 32B at 9.411 tok/s at q4_K_M, against 58.27 for the mixture of experts gpt-oss 20B. With NVFP4 weights and a calibrated DFlash2 drafter, this project measures Qwen3.8 27B at a 74.1 to 77.4 tok/s greedy median on `./bench/bench.sh` (two runs, 2026-12-02, on SGLang 1.0.0, the GPU clock capped at 2,000 MHz).
 
 ## How do the engines compare on the same model?
 
@@ -68,16 +68,16 @@ Memory. A GB10 has no separate video memory: what the GPU allocates comes from t
 
 ## What does this installer do differently?
 
-It installs nineteen lanes, each a model pinned (engine images by digest, checkpoints by revision) and measured on the reference box, and lets them take turns in the unified memory: load one from the cockpit, and it serves while the others wait on disk. Every lane answers through a keepalive proxy that speaks the OpenAI and Anthropic APIs, so Claude Code, opencode and the SDKs point at the box instead of a cloud.
+It installs twenty lanes, each a model pinned (engine images by digest, checkpoints by revision) and measured on the reference box, and lets them take turns in the unified memory: load one from the cockpit, and it serves while the others wait on disk. Every lane answers through a keepalive proxy that speaks the OpenAI and Anthropic APIs, so Claude Code, opencode and the SDKs point at the box instead of a cloud.
 
 | Lane | Measured |
 |---|---|
-| Qwen4 35B-A3B NVFP4 · RadixArk, with a DFlash2 draft, on SGLang's qwen4 image (what a new 128 GB box serves) | 118 tok/s on one stream for code and reasoning (`./bench.sh`, 2026-12-04, the GPU clock free), with its whole window of 1,048,576 tokens |
+| Qwen4 35B-A3B NVFP4 · RadixArk, with a DFlash2 draft, on SGLang's qwen4 image (what a new 128 GB box serves) | 118 tok/s on one stream for code and reasoning (`./bench/bench.sh`, 2026-12-04, the GPU clock free), with its whole window of 1,048,576 tokens |
 | Qwen3.8 27B NVFP4 · RadixArk, with a DFlash2 drafter, on SGLang 1.0.0 | 74.1 to 77.4 tok/s, greedy median in two runs, one request, the GPU clock capped at 2,000 MHz, with a 1M-token window |
 | Nemotron 3.5 Bolt, with its drafter, on vLLM | 140 tok/s, rewriting code, one request, reasoning off |
 | Qwen3.8 Flash-Next (176B), on SGLang nightly 53295c6 | 47.9 tok/s on code, with FLASH_TIER=context |
 
-[All nineteen lanes, with their methods](/models/).
+[All twenty lanes, with their methods](/models/).
 
 ## What about NVIDIA's own launcher?
 

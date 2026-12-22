@@ -66,7 +66,7 @@ Non. Sur une machine de 128 Go, les unités de la 27B plafonnent le conteneur d
 Pour la 27B sous SGLang, les unités installées l'épinglent pour vous :
 
 - **0,76** en mode 1m, le mode par défaut depuis la v1.12.1, avec l'autotuner désactivé
-- **0,50** en mode natif et sous `./run.sh`
+- **0,50** en mode natif et sous `./lanes/run.sh`
 - **À 0,80, un plantage a été mesuré** sous 3 requêtes simultanées (2 Gio libres, Triton `CUDA operation not permitted`). Sur la 27B, considérez tout ce qui dépasse 0,80 comme le territoire du livelock.
 
 La valeur épinglée est passée de 0,70 à 0,76 parce que l'image a changé : sur l'image de la version officielle, 0,70 coûtait 15 % du pool KV (770 118 jetons contre 906 524) et laissait 10 Go de mémoire GPU inutilisés. À 0,76, la marge côté GPU après la capture des graphes est de 21,30 Gio, contre 19,38 Gio pour l'ancienne valeur épinglée, 0,70 sur l'image précédente. Cette marge est le chiffre à surveiller.

@@ -58,7 +58,7 @@ Une seule version épinglée, la même sur chaque machine.
 
 ## Puis-je aussi utiliser pi ou oh-my-pi ?
 
-Oui. La même configuration générée est la source unique de pi et d'omp (oh-my-pi) : `./pi-gen.py` en dérive leurs configurations prêtes à l'emploi.
+Oui. La même configuration générée est la source unique de pi et d'omp (oh-my-pi) : `./clients/pi-gen.py` en dérive leurs configurations prêtes à l'emploi.
 
 ## Puis-je l'utiliser dans le navigateur ?
 

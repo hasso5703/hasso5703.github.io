@@ -20,6 +20,29 @@ type Text = {
 const NO_64 = 'Non : il lui faut un DGX Spark de 128 Go.';
 
 const fr: Record<string, Text> = {
+  'mistral-5-nano': {
+    kind: "Les poids d'origine de Mistral, deux fois plus vite que son moteur de préversion, un million de jetons par requête",
+    about:
+      "La préversion Mistral 5 Nano de Mistral AI (NemoChonk-Nano-95B-A7B-Preview, sous la Mistral 5 Ecosystem Open-Weight License, publiée le " +
+      "2026-12-17, préentraînée avec NVIDIA), un mélange d'experts de 95,2B paramètres dont 6,7B actifs par jeton, texte et images en entrée, " +
+      "servie par Alzeo GB10 Engine\u00a0: le fork vLLM de Mistral avec les noyaux CUDA d'Alzeo pour le GB10 et pour ce modèle, les poids et les " +
+      "formats d'origine de Mistral, le même cache KV en FP8 que le moteur de Mistral, et un brouillon qui propose trois jetons que le modèle " +
+      "complet vérifie, jusqu'à 1\u00a0048\u00a0576\u00a0jetons par requête et 32 requêtes à la fois.",
+    what: 'un flux à la température 1, médiane de trois moyennes sur six tâches, 2026-12-21, horloge GPU plafonnée à 2\u00a0000\u00a0MHz',
+    facts: [
+      "29,49\u00a0tok/s sur un flux pour le moteur de préversion de Mistral, son fork vLLM, dans les mêmes conditions, et 29,35 contre 58,95 sur un deuxième démarrage, 2026-12-21, horloge GPU plafonnée à 2\u00a0000\u00a0MHz",
+      "325,49\u00a0tok/s en tout avec exactement 32 requêtes à la fois, contre 254,31 pour le moteur de préversion, le premier contenu en 5,12\u00a0s médianes contre 8,27\u00a0s, le même plafond",
+      "Jusqu'à 32 requêtes partagent un cache KV de 4\u00a0779\u00a0587\u00a0jetons dans le profil 1M Maximum, chacune jusqu'à 1\u00a0048\u00a0576\u00a0jetons",
+      "Face au moteur de Mistral, avec les mêmes prompts, graines et limites\u00a0: GSM8K 97,46\u00a0% contre 97,27\u00a0%, HumanEval 97,56\u00a0% des deux côtés, MMLU 78,60\u00a0% contre 78,95\u00a0%, Tool Eval Bench en mode difficile 94,04\u00a0% contre 91,74\u00a0%, vision 100\u00a0% des deux côtés, IFEval strict 89,37\u00a0% contre 90,67\u00a0%, 2026-12-22",
+      "Probabilités du jeton suivant sur 400 extraits\u00a0: les dix contrôles de fidélité passent face au moteur de Mistral",
+      "Les poids MXFP4 de Mistral inchangés\u00a0: inverser les dispositions des noyaux redonne les 50\u00a0918\u00a0326\u00a0272 valeurs et les 1\u00a0500\u00a0413\u00a0952 échelles",
+      "Prête 136 à 144\u00a0s après son démarrage, sur trois démarrages, 2026-12-21",
+    ],
+    build: "Le checkpoint de Mistral (révision 8b1fcd46) sur Alzeo GB10 Engine, un paquet binaire seul, épinglé par son empreinte (ghcr.io/hasso5703/nano-gb10)",
+    fits64: NO_64,
+    cockpit: "environ 2 à 3\u00a0min une fois son environnement construit, après un premier Load qui le construit et récupère 63,3\u00a0Go de poids",
+    method: "la lane telle que la v1.70.0 l'installe, sept démarrages le 2026-12-21 (trois d'Alzeo GB10 Engine, quatre du moteur de préversion de Mistral), horloge GPU plafonnée à 2\u00a0000\u00a0MHz, et les mesures de qualité du 2026-12-22",
+  },
   'qwen4-35b-a3b': {
     kind: "Le niveau de Claude Opus 4.8 sur les benchmarks d'agents, une fenêtre d'un million de jetons",
     about:
@@ -56,7 +79,7 @@ const fr: Record<string, Text> = {
     fits64:
       'Oui, sans la fenêtre de 1M : deux requêtes à la fois, 59 625 jetons de KV (un prompt de 54 855 jetons au ' +
       'plus), 67,2 tok/s en médiane gloutonne, mesurés avec un budget de 64 Go sur la machine de référence.',
-    method: './bench.sh, deux passages, et 4 et 8 requêtes de 1 024 jetons en entrée et 512 en sortie, sur la lane que sert la v1.61.0, 2026-12-02, horloge GPU plafonnée à 2 000 MHz',
+    method: './bench/bench.sh, deux passages, et 4 et 8 requêtes de 1 024 jetons en entrée et 512 en sortie, sur la lane que sert la v1.61.0, 2026-12-02, horloge GPU plafonnée à 2 000 MHz',
   },
   'qwen3-8-flash-next-176b': {
     kind: "Un mélange d'experts de 176B sur une seule machine",
@@ -85,7 +108,7 @@ const fr: Record<string, Text> = {
     cockpit: '17 à 19 minutes avant de répondre la première fois, environ 5 minutes et demie ensuite',
     // le titre sous 77 caractères (65 plus « | Alzeo ») : sans « , mesuré », que la page dit déjà
     titleFact: '55,4 tok/s',
-    method: "./bench.sh à l'effort xhigh",
+    method: "./bench/bench.sh à l'effort xhigh",
   },
   'nemotron-3-5-bolt': {
     kind: 'Un 74B qui lit les images et la vidéo',
@@ -127,7 +150,7 @@ const fr: Record<string, Text> = {
     cockpit: '4 à 5 minutes la première fois depuis un disque USB, moins d\'une minute ensuite',
     // le titre sous 77 caractères (65 plus « | Alzeo ») : sans « , mesuré », que la page dit déjà
     titleFact: '64,1 tok/s',
-    method: './bench.sh',
+    method: './bench/bench.sh',
   },
   'ornith-1-5-122b': {
     kind: "Un mélange d'experts de 122B avec la vision",
@@ -143,7 +166,7 @@ const fr: Record<string, Text> = {
     build: 'NVFP4 avec sa tête MTP, sur vLLM b12x build 8244d1c',
     fits64: NO_64,
     cockpit: '5 minutes et demie la première fois, 2 à 4 ensuite',
-    method: './bench.sh',
+    method: './bench/bench.sh',
   },
   'kolibri-1': {
     kind: 'Allemand et anglais',

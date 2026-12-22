@@ -65,7 +65,7 @@ No. Its benchmarks cover SGLang, vLLM and llama.cpp on one reference box, an ASU
 
 Single-stream decode on this chip is bound by memory bandwidth: the GB10 advertises 273 GB/s, about 225 GB/s is measurable, and each decode step of a dense model reads all its weights. [Ollama's own Spark table](https://ollama.com/blog/nvidia-spark-performance) shows the pattern: qwen3 32B at q4_K_M decodes at 9.411 tok/s, while the mixtures of experts gpt-oss 20B and 120B, in MXFP4, reach 58.27 and 41.14, measured with Ollama v0.12.6 on firmware 580.95.05 in October 2025.
 
-One way past that limit on a dense model is speculative decoding: a drafter proposes several tokens and the model checks them in one step, so one read of the weights yields more than one token. That is how this project's dense Qwen3.8 27B lane reaches a 74.1 to 77.4 tok/s greedy median on its `./bench.sh` probes, the GPU clock capped at 2,000 MHz. Compare like with like, too: on the reference box free prose ran slower than code with every engine and drafter tried, about 2x slower with a block drafter.
+One way past that limit on a dense model is speculative decoding: a drafter proposes several tokens and the model checks them in one step, so one read of the weights yields more than one token. That is how this project's dense Qwen3.8 27B lane reaches a 74.1 to 77.4 tok/s greedy median on its `./bench/bench.sh` probes, the GPU clock capped at 2,000 MHz. Compare like with like, too: on the reference box free prose ran slower than code with every engine and drafter tried, about 2x slower with a block drafter.
 
 ## What should you check first?
 
