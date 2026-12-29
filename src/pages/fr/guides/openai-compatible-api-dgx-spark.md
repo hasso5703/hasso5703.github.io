@@ -69,7 +69,15 @@ Dans cet exemple, remplacez `qwen3.8-27b` par le nom renvoyé par `GET /v1/model
 
 ## Pourquoi le proxy et pas le moteur ?
 
-Le proxy envoie les keepalives qui empêchent les chiens de garde des clients de tuer les longs préremplissages, interrompt les décodages quand un client disparaît, et refuse, avant qu'elles ne l'atteignent, les requêtes qui feraient tomber le moteur, avec une réponse sur laquelle un client peut agir. Le port du moteur parle les mêmes API sans cette protection, et depuis la v1.17 il ne répond que sur la machine.
+Le proxy maintient la connexion pendant que le modèle lit une longue consigne. Il peut interrompre une génération quand le client se déconnecte et refuser une requête qui dépasse les limites configurées. L’accès direct au moteur est local au Spark et ignore ces contrôles.
+
+## Que signifie `reasoning_loop` ?
+
+Alzeo a interrompu une requête parce que Mistral 5 Nano répétait son raisonnement. Le modèle reste chargé. Vérifiez ce qui a déjà été fait, en particulier les écritures de fichiers et les appels d’outils. Envoyez ensuite un seul message dans la même session.
+
+> Reprends au dernier résultat vérifié. Essaie une autre approche et évite de refaire les actions terminées.
+
+Depuis la v1.74.0, ce [contrôle](https://github.com/hasso5703/alzeo/blob/v1.74.0/docs/clients.md#when-a-client-reports-a-reasoning-loop) est actif par défaut pour les flux Nano compatibles sur `/v1/chat/completions` et `/v1/messages`. Il nécessite un canal de raisonnement distinct. L’analyse cesse dès le début de la réponse visible ou d’un appel d’outil. Les répétitions courtes et les reformulations peuvent passer inaperçues. Le proxy ne relance jamais la requête. Les sessions Codex CLI sur `/v1/responses` restent hors du périmètre.
 
 ## Quels clients sont mesurés, et lesquels sont configurés ?
 

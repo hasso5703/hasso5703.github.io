@@ -68,7 +68,15 @@ In this example, replace `qwen3.8-27b` with the name returned by `GET /v1/models
 
 ## Why the proxy and not the engine?
 
-The proxy sends the keepalives that stop client watchdogs from killing long prefills, aborts decodes when a client disappears, and refuses the requests that would take the engine down before they reach it, with an answer a client can act on. The engine port speaks the same APIs without that protection, and since v1.17 it answers on the box only.
+The proxy keeps the connection alive while the model reads a long prompt. It can stop a generation when the client disconnects and reject requests that exceed the configured limits. Direct access to the engine is local to the Spark and skips those checks.
+
+## What does `reasoning_loop` mean?
+
+Alzeo stopped one request because Mistral 5 Nano kept repeating its reasoning. The model stays loaded. Check which actions finished, especially file writes or tool calls. Then send one message in the same session.
+
+> Resume from the last verified result. Try a different approach and skip completed actions.
+
+Since v1.74.0, this [check](https://github.com/hasso5703/alzeo/blob/v1.74.0/docs/clients.md#when-a-client-reports-a-reasoning-loop) is on by default for eligible Nano streams on `/v1/chat/completions` and `/v1/messages`. It needs a separate reasoning channel. It stops watching when the answer or a tool call begins. Short repeats and paraphrases can slip through. The proxy never retries for you. Codex CLI sessions on `/v1/responses` are outside its scope.
 
 ## Which clients are measured, and which are configured?
 
