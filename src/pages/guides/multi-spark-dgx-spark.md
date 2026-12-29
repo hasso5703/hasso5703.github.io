@@ -12,7 +12,7 @@ faq:
   - q: "Can I try the beta with one Spark?"
     a: "Yes. Multi-Spark shows your local machine. Enable controls to switch between text models already installed on that Spark."
   - q: "What happens to active requests?"
-    a: "By default, a switch waits up to 30 minutes for the current requests to finish. Either cockpit can choose Cancel change during the checks or while waiting. Interrupting requests requires a separate choice for each affected Spark."
+    a: "By default, a switch waits up to 30 minutes for the current requests to finish. During checks or while waiting, choose Cancel change on the initiating or receiving Spark. Interrupting requests requires a separate choice for each affected Spark."
   - q: "How do I stop remote control?"
     a: "Choose Release control on the controller or Revoke control on the receiving Spark. A change already accepted can still finish. Choosing Turn off controls leaves shared routing in place. Removing the pair also ends shared routing."
 sources:
@@ -29,9 +29,11 @@ related:
 
 ## Set up the machines
 
-The **Multi-Spark** tab is part of Alzeo v1.75.0. [Install the same stable release](https://github.com/hasso5703/alzeo/blob/v1.75.0/docs/multi-spark.md#install-or-update-alzeo) on every machine. Pause requests before updating because the proxy restarts. Start in **Lanes** on each Spark. Install the text model you want it to serve and finish any pending update.
+The **Multi-Spark** tab is part of Alzeo v1.75.0. [Install the same stable release](https://github.com/hasso5703/alzeo/blob/v1.75.0/docs/multi-spark.md#install-or-update-alzeo) on every machine. Before updating, pause traffic from clients and other Sparks. Wait for running jobs to finish. The update can restart the proxy. Start in **Lanes** on each Spark. Install the text model you want it to serve and finish any pending update.
 
 Choose one Spark as the controller. For two Sparks, pair it with one other machine. For four, pair it with three. For eight, pair it with seven. Only direct pairs appear in that cockpit.
+
+Pairing in Alzeo requires network access between the machines. You can use an existing network. If you connect the QSFP ports with [NVIDIA Sync 0.162.0-9](https://docs.nvidia.com/sync/latest/release-notes.html), its [Cluster Assistant](https://docs.nvidia.com/sync/latest/cluster-assistant.html) supports a single cable between two Sparks, a ring of three or four, or a switch for two to eight. Older versions of Sync support fewer layouts. Check that the controller can reach each Spark individually, including those on the other side of a ring.
 
 ## Pair first, then approve control
 

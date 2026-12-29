@@ -13,7 +13,7 @@ faq:
   - q: "Puis-je essayer la bêta avec un seul Spark ?"
     a: "Oui. Multi-Spark affiche votre machine. Choisissez Enable controls pour passer d’un modèle de texte déjà installé à un autre."
   - q: "Que deviennent les requêtes en cours ?"
-    a: "Par défaut, le changement attend leur fin pendant 30 minutes au maximum. Les deux cockpits proposent Cancel change pendant les vérifications et l’attente. L’interruption des requêtes demande une confirmation pour chaque Spark concerné."
+    a: "Par défaut, le changement attend leur fin pendant 30 minutes au maximum. Pendant les vérifications et l’attente, vous pouvez choisir Cancel change sur le Spark qui demande le changement ou sur celui qui le reçoit. L’interruption des requêtes demande une confirmation pour chaque Spark concerné."
   - q: "Comment retirer l’autorisation ?"
     a: "Choisissez Release control sur le Spark qui pilote ou Revoke control sur la machine pilotée. Une opération déjà acceptée peut se terminer. Le bouton Turn off controls conserve le routage des requêtes. Supprimer l’association y met fin."
 sources:
@@ -30,9 +30,11 @@ related:
 
 ## Préparer les machines
 
-L’onglet **Multi-Spark** fait partie d’Alzeo depuis la v1.75.0. [Installez la même version stable](https://github.com/hasso5703/alzeo/blob/v1.75.0/docs/multi-spark.md#install-or-update-alzeo) partout. Mettez les requêtes en pause avant une mise à jour car le proxy redémarre. Sur chaque Spark, ouvrez **Lanes** pour installer le modèle de texte voulu et terminer les mises à jour en attente.
+L’onglet **Multi-Spark** fait partie d’Alzeo depuis la v1.75.0. [Installez la même version stable](https://github.com/hasso5703/alzeo/blob/v1.75.0/docs/multi-spark.md#install-or-update-alzeo) partout. Avant la mise à jour, suspendez les envois des clients et des autres Spark. Attendez la fin des tâches en cours. La mise à jour peut redémarrer le proxy. Sur chaque Spark, ouvrez **Lanes** pour installer le modèle de texte voulu et terminer les mises à jour en attente.
 
 Choisissez le Spark qui pilotera les autres. Pour deux machines, associez-lui le second Spark. Pour quatre, associez-lui les trois autres. Pour huit, associez-lui les sept autres. Le cockpit affiche uniquement les machines qui lui sont directement associées.
+
+Vous pouvez associer les Spark sur votre réseau existant si les machines communiquent déjà entre elles. Pour relier les ports QSFP avec [NVIDIA Sync 0.162.0-9](https://docs.nvidia.com/sync/latest/release-notes.html), son [assistant](https://docs.nvidia.com/sync/latest/cluster-assistant.html) accepte un câble entre deux Spark, un anneau de trois ou quatre ou un commutateur pour deux à huit machines. Les anciennes versions de Sync proposent moins de configurations. Vérifiez que le Spark pilote peut joindre chaque machine, y compris à l’autre bout d’un anneau.
 
 ## Associer les Spark puis autoriser le pilotage
 
