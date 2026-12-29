@@ -3,16 +3,17 @@ layout: ../../../layouts/Guide.astro
 slug: speech-recognition-and-text-to-speech-dgx-spark
 lang: fr
 title: "Reconnaissance et synthèse vocales sur DGX Spark, sur le CPU"
-description: "Qwen3-ASR comprend 30 langues et Kokoro en parle sept, sur le CPU d'un DGX Spark à côté de n'importe quel modèle, derrière des routes audio compatibles OpenAI."
+description: "Sur le CPU d’un DGX Spark, Qwen3-ASR reconnaît 30 langues et Kokoro en parle sept. Le service Speech expose des routes audio compatibles OpenAI."
 h1: "Reconnaissance et synthèse vocales sur un DGX Spark"
 published: "2026-10-26"
+updated: "2026-12-29"
 installNote: "Une seule commande installe la voix avec le reste, arrêtée. Démarrez-la avec la commande ci-dessous quand vous en avez besoin."
-answer: "Installez la pile, puis lancez <code>sudo systemctl start qwen38-speech.service</code> : Qwen3-ASR reconnaît la parole dans 30 langues et Kokoro-82M parle avec 41 voix dans sept langues, derrière des routes audio compatibles OpenAI. Tout tourne sur le CPU seul, et cohabite donc avec la lane (un modèle prêt à servir) qui sert, quelle qu'elle soit."
+answer: "Installez la pile, puis lancez <code>sudo systemctl start qwen38-speech.service</code> : Qwen3-ASR reconnaît la parole dans 30 langues et Kokoro-82M parle avec 41 voix dans sept langues, derrière des routes audio compatibles OpenAI. Le service Speech tourne sur le CPU et peut rester actif avec Nano. Il ne peut pas démarrer si DeepSeek V4.1 Flash 1214 est actif ou sélectionné pour le démarrage."
 faq:
   - q: "Un DGX Spark peut-il transcrire la parole en local ?"
     a: "Oui. Qwen3-ASR reconnaît la parole dans 30 langues sur le CPU de la machine, derrière une route audio compatible OpenAI, et répond au SDK officiel d'OpenAI sans modification."
   - q: "La voix ralentit-elle le modèle qui sert ?"
-    a: "Non. Elle utilise cinq petits cœurs du CPU pour chaque moteur et aucune mémoire GPU. Avec les deux moteurs vocaux occupés, le décodage de la lane flash n'a pas bougé (47,5 tok/s)."
+    a: "Lors de l’essai sur Flash, aucun ralentissement n’a été mesuré. Elle utilise cinq petits cœurs du CPU pour chaque moteur et aucune mémoire GPU. Avec les deux moteurs vocaux occupés, le décodage de la lane flash n'a pas bougé (47,5 tok/s)."
   - q: "Quels fichiers audio lit-elle ?"
     a: "Tout audio que lit ffmpeg, comme le m4a d'un téléphone ou le webm d'un navigateur. Les longs enregistrements sont coupés en morceaux de 30 s à leurs moments de silence."
   - q: "La voix fait-elle partie de l'installation en une seule commande ?"

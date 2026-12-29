@@ -42,3 +42,19 @@ and `icons/mistral-color.svg` of 1.106.0, sha256
 722f74b289d95486b43662fe24fa883b333701296f618406cd0ed502299170b6 as published), the same three attributes removed: the
 embeddings lane serves Perplexity's pplx-embed-v1-0.6b, and the Clipstral lane Mistral AI's Multimodal Embed 1B. The marks
 belong to their owners, and the site shows them only to say which model a lane runs.
+
+`meta-models.svg` is the same set's colour Meta icon (`icons/meta-color.svg` of 1.107.0, sha256
+adf9f2c1a646ccd3a37ca8c2e7e5985d64630cd633f4b95fba393d1d44e0578c as published), the same three attributes removed, for the
+Muse Glimmer 1.5 lane, whose model Meta publishes as meta-models on Hugging Face. It replaces the plain badge of Meta Models'
+initials, MM, that the cockpit drew for the lane in v1.72.0. The mark belongs to Meta, and the site shows it only to say
+which model the lane runs.
+
+`blackfrost.svg` is no maker's mark either: a plain badge of Blackfrost AI's initials, BF, drawn for the cockpit like the
+Thinking Machines one, for the Cyber-Frost 35B FP8 lane. Lobe Icons has no Blackfrost AI icon, and the banner its model's
+repository ships (ASSETS/BLACKFROST-AI-BANNER.png at the lane's pinned revision) is no mark. The name belongs to its owner,
+and the site shows it only to say which model the lane runs.
+
+`deepseek.svg` is the same set's colour DeepSeek icon, its blue whale (`icons/deepseek-color.svg` of 1.107.0, sha256
+deba5f98a5c1796e20fcac3149bcd7eb8a32f0bdd04d048819400b1f28bd1439 as published), the same three attributes removed, for the
+DeepSeek V4.1 Flash 1214 lane (beta). It replaces the plain badge of DeepSeek's initials, DS, that the cockpit drew for the
+lane in v1.69.0. The mark belongs to DeepSeek, and the site shows it only to say which model the lane runs.

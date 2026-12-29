@@ -22,7 +22,7 @@ const guides = getGuides(lang);
 const title = "Alzeo : une seule commande, un serveur d'IA privé sur DGX Spark";
 const description =
   'Installeur open source pour le DGX Spark et toutes les machines GB10 : Qwen4-35B-A3B à 118 tok/s avec un ' +
-  'contexte de 1M, dix-neuf autres modèles mesurés, les API OpenAI et Anthropic.';
+  'contexte de 1M, vingt-trois autres modèles mesurés, les API OpenAI et Anthropic.';
 
 const faq = [
   {
@@ -136,7 +136,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={SITE.repo}>Ouvrir le dépôt sur GitHub</a>
-          <a class="btn btn-ghost" href="#lanes">Voir les vingt lanes</a>
+          <a class="btn btn-ghost" href="#lanes">Voir les vingt-quatre lanes</a>
         </div>
       </div>
       <Tour lang="fr" />
@@ -146,13 +146,12 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="section" id="lanes" aria-labelledby="lanes-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="lanes-h">Vingt lanes, une machine</h2>
+        <h2 id="lanes-h">Vingt-quatre lanes, une machine</h2>
         <p>
-          Une recette démarre un modèle. Ce dépôt installe vingt lanes, vingt modèles prêts à servir, épinglés et
-          mesurés, chacun avec sa page ici. Seize se relaient dans le même pool de 128&nbsp;Go&nbsp;: chargez-en une depuis
-          le cockpit, elle sert pendant que les autres attendent sur disque. Deux, pour les embeddings, tournent sur le CPU à
-          côté de celle qui sert, et OvisOCR3 lit des documents sur le GPU à côté d'elle quand la machine tient les deux. La
-          lane de la voix, sur le CPU, vient avec elles.
+          Alzeo propose vingt-quatre lanes, des modèles prêts à servir. Chacune a sa fiche de mesures.
+          Les grands modèles se relaient dans les 128&nbsp;Go de mémoire unifiée. Le cockpit indique les services à arrêter
+          avant de charger un modèle. DeepSeek V4.1 Flash 1214 occupe la machine à lui seul. Mistral 5 Nano
+          peut tourner avec le service de voix et les embeddings de texte. Ni Clipstral ni OvisOCR3 ne peuvent tourner en même temps que Nano.
         </p>
       </div>
       <LanePool lang={lang} />
@@ -174,9 +173,9 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
         </table>
       </div>
       <p class="muted" style="margin-top:16px">
-        Aussi sur la machine&nbsp;: la voix sur le CPU, à côté de n'importe quelle lane (Qwen3-ASR comprend 30 langues,
-        Kokoro en parle sept), et un point de terminaison System One qui répond par des probabilités calibrées au lieu de
-        texte.
+        En plus de ces modèles, le cockpit propose la carte <a href="/fr/guides/speech-recognition-and-text-to-speech-dgx-spark/" lang="en">Speech</a>.
+        Sur le CPU, Qwen3-ASR comprend 30 langues et Kokoro en parle sept. Le point de terminaison System One
+        répond par des probabilités calibrées au lieu de texte.
       </p>
     </div>
   </section>
@@ -184,7 +183,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="section" aria-labelledby="why-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="why-h">Ce qui permet à vingt lanes de vivre sur une seule machine</h2>
+        <h2 id="why-h">Ce qui permet à vingt-quatre lanes de vivre sur une seule machine</h2>
       </div>
       <div class="trap">
         <h3>Le piège de la mémoire unifiée du GB10</h3>
@@ -306,7 +305,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
           <li><a href={`/fr/guides/${g.slug}/`}><span class="g-title">{g.h1}</span><span class="muted">{g.description}</span></a></li>
         ))}
       </ul>
-      <p style="margin-top:22px"><a href="/fr/guides/">Tous les guides</a> et <a href="/fr/models/">les vingt lanes</a>.</p>
+      <p style="margin-top:22px"><a href="/fr/guides/">Tous les guides</a> et <a href="/fr/models/">les vingt-quatre lanes</a>.</p>
     </div>
   </section>
 

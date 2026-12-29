@@ -40,6 +40,13 @@ const jsonld = [
       <Crumbs lang={lang} items={[{ label: SITE.name, href: home }, { label: t.crumb }]} />
       <h1>{t.h1}</h1>
       <p class="lead">{t.lead(box)}</p>
+      <p class="muted">
+        {lang === 'fr' ? 'Le cockpit propose aussi la carte ' : 'The cockpit also has a '}
+        <a href={localePath('/guides/speech-recognition-and-text-to-speech-dgx-spark/', lang)} lang="en">Speech</a>
+        {lang === 'fr'
+          ? ' pour la reconnaissance et la synthèse vocales sur le CPU. Ce service, disponible aussi sur 64 Go, est compté à part.'
+          : ' card for speech recognition and synthesis on the CPU. This service also runs on 64 GB machines and is counted separately.'}
+      </p>
     </header>
     <div class="table-wrap">
       <table class="data" role="table">

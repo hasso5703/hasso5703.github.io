@@ -2,15 +2,16 @@
 layout: ../../layouts/Guide.astro
 slug: openai-compatible-api-dgx-spark
 title: "An OpenAI-compatible API on a DGX Spark: Open WebUI, Cursor, SDKs"
-description: "Point Open WebUI, Cursor, Continue, Zed or the OpenAI SDK at your DGX Spark: one base URL on port 30001 and an API key. Any model name works."
+description: "Connect Open WebUI, Cursor, Continue, Zed or the OpenAI SDK to your DGX Spark with one base URL on port 30001 and an API key."
 h1: "An OpenAI-compatible API on a DGX Spark"
 published: "2026-10-26"
-answer: "Anything that takes a <code>base_url</code> and an API key points at <code>http://&lt;your-spark&gt;:30001/v1</code>, with the box's API key as the token. It may send any model name: the lane that serves answers it."
+updated: "2026-12-29"
+answer: "Set your client’s base URL to <code>http://&lt;your-spark&gt;:30001/v1</code> and use the box’s API key. Check <code>GET /v1/models</code> for the name of the active model."
 faq:
   - q: "What base URL do I give Open WebUI for a DGX Spark?"
     a: "OPENAI_API_BASE_URL=http://&lt;your-spark&gt;:30001/v1, with the box's API key. Model discovery through GET /v1/models answers through the proxy."
   - q: "Which model name should my client send?"
-    a: "Any. The lane that serves answers it, for example qwen3.8-27b on the 27B."
+    a: "Use the active model’s name, for example qwen3.8-27b on the 27B. On a single box, sending a different name does not load a different model."
   - q: "Does the box speak the Anthropic API too?"
     a: "Yes. The same port serves the Anthropic route, /v1/messages, which Claude Code uses."
   - q: "Do I need an API key?"
@@ -18,9 +19,13 @@ faq:
   - q: "Can I reach the engine directly on port 30000?"
     a: "Only on the box itself: since v1.17 the engine binds 127.0.0.1. Clients connect to the proxy on 30001, which adds keepalives and refuses what would take the engine down."
 sources:
+  - label: "Model name routing"
+    href: "https://github.com/hasso5703/alzeo/blob/v1.73.11/servers/keepalive-proxy.py#L6288-L6321"
   - label: "docs/clients.md, Standard OpenAI-compatible clients"
     href: "https://github.com/hasso5703/alzeo/blob/main/docs/clients.md"
 related:
+  - label: "Mistral 5 Nano with Codex CLI"
+    href: "/guides/mistral-5-nano-on-dgx-spark/"
   - label: "Claude Code with a local model on a DGX Spark"
     href: "/guides/claude-code-local-model-dgx-spark/"
   - label: "opencode with a local model on a DGX Spark"
@@ -34,7 +39,9 @@ base_url = http://<your-spark>:30001/v1
 api_key  = the API key the installer created on the box
 ```
 
-Port 30001 is the keepalive proxy in front of the engine. It speaks the OpenAI routes (`/v1/chat/completions`, `/v1/completions`, `/v1/models`) and the Anthropic route (`/v1/messages`).
+The proxy on port 30001 serves the OpenAI routes `/v1/chat/completions`, `/v1/completions` and `/v1/models`, plus the Anthropic route `/v1/messages`. Codex CLI uses the OpenAI route `/v1/responses` with Nano.
+
+For [Codex CLI on Nano](/guides/mistral-5-nano-on-dgx-spark/), send the full text history with `"store": false`. We recommend the name `mistral-5-nano`. On a single box serving Nano, the proxy can replace another name with the active model’s name before adapting the request. On paired boxes the name can route a request to the other box.
 
 ## How do I connect Open WebUI?
 
@@ -57,7 +64,7 @@ reply = client.chat.completions.create(
 print(reply.choices[0].message.content)
 ```
 
-Any model name works: the lane that serves answers it.
+In this example, replace `qwen3.8-27b` with the name returned by `GET /v1/models`.
 
 ## Why the proxy and not the engine?
 

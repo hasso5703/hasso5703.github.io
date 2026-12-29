@@ -5,7 +5,7 @@ title: "SGLang vs vLLM vs llama.cpp on DGX Spark: measured on one box"
 description: "SGLang, vLLM and llama.cpp on one DGX Spark: the drafter and the content matter more than the engine. Code: 28-32 tok/s SGLang with DSpark, 25-26 llama.cpp."
 h1: "Which inference engine should you run on a DGX Spark?"
 published: "2026-10-26"
-updated: "2026-12-07"
+updated: "2026-12-29"
 answer: "On a DGX Spark the drafter and what you generate matter more than the engine: with the same Qwen3.8-27B checkpoint and the same drafter, an owner's vLLM run and this repo's SGLang landed in the same band. On the same battery, a block drafter on SGLang led on code (<strong>28-32 tok/s</strong>, against 25-26 for tuned llama.cpp), while plain MTP heads held up better on free prose. This installer runs Qwen3.8-27B and Flash-Next on SGLang and five other lanes on vLLM, chosen model by model."
 faq:
   - q: "Is vLLM or SGLang faster on a DGX Spark?"
@@ -117,7 +117,7 @@ The two Flash-Next lanes also split the wins (different builds of the model, so 
 | Nemotron 3.5 Bolt, Super VL | vLLM | the way NVIDIA's model cards serve them on a DGX Spark |
 | Ornith 1.5 122B | vLLM | the whole million-token window, a speed that holds on any text, a shorter boot |
 | Qwen-Image 2.1, MiniMax-H3 video | SGLang | video follows the SGLang cookbook's recipe, verified on the DGX Spark |
-| Speech recognition | llama.cpp `llama-server`, on the CPU | no GPU memory, so it runs beside any lane |
+| Speech recognition | llama.cpp `llama-server`, on the CPU | CPU only, unavailable if DeepSeek V4.1 Flash 1214 is running or selected for boot |
 
 ## Which engine should you pick?
 

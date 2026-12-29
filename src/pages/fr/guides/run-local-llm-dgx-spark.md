@@ -6,7 +6,7 @@ title: "Faire tourner un LLM local sur DGX Spark : quatre façons mesurées"
 description: "Ollama, les playbooks NVIDIA, un moteur à régler ou un installeur en une commande : ce que chacun exige sur DGX Spark, et les vitesses mesurées."
 h1: "Comment faire tourner un LLM local sur un DGX Spark"
 published: "2026-10-26"
-updated: "2026-12-07"
+updated: "2026-12-29"
 rank: 1
 answer: "Quatre façons, de la plus rapide à mettre en route à la plus rapide à l'usage : Ollama, les playbooks de NVIDIA, un moteur que vous réglez vous-même, ou un installeur qui l'épingle et le règle pour vous. La vitesse dépend moins du moteur que de la quantification, du modèle brouillon et des réglages mémoire : sans décodage spéculatif, un 32B dense lit tous ses poids à chaque jeton (le tableau d'Ollama lui-même : 9,411 tok/s pour qwen3 32B), alors que ce projet mesure Qwen3.8 27B entre <strong>74,1 et 77,4 tok/s</strong> avec NVFP4 et un modèle brouillon DFlash2, horloge GPU plafonnée à 2 000 MHz."
 faq:
@@ -17,7 +17,7 @@ faq:
   - q: "Quel moteur est le plus rapide sur un DGX Spark ?"
     a: "Aucun sur toutes les tâches. Sur le même Qwen3.8-27B, SGLang avec un modèle brouillon par blocs menait sur le code, et de simples têtes MTP tenaient mieux sur la prose libre. Ce que vous générez et le modèle brouillon comptent plus que le moteur."
   - q: "Un DGX Spark peut-il faire tourner plusieurs modèles à la fois ?"
-    a: "Ils partagent un seul pool de mémoire unifiée avec le système d'exploitation. Cet installeur sert une lane à la fois et garde les autres sur disque, à un clic sur Load, avec la voix à côté de n'importe quelle lane, sur le CPU. Deux moteurs à la fois, c'est possible sur votre propre configuration si leurs réglages mémoire laissent de la place, et le piège mémoire du GB10 s'applique."
+    a: "Les grands modèles se relaient dans la mémoire unifiée, partagée avec le système. Certains services peuvent rester actifs. Mistral 5 Nano peut tourner avec la voix et les embeddings de texte sur le CPU. DeepSeek V4.1 Flash 1214 occupe la machine à lui seul."
   - q: "NVIDIA a-t-elle son propre lanceur ?"
     a: "NVIDIA a annoncé NVIDIA Sync Model Launcher le 2026-10-02 pour la fin octobre : il télécharge et lance Qwen3.8 27B sur un DGX Spark ou un cluster, le rend accessible depuis un ordinateur portable, et configure OpenCode dans le navigateur."
 sources:
@@ -49,7 +49,7 @@ related:
 | Ollama | Le démarrage le plus rapide : une installation, des modèles appelés par leur nom | Dans le test d'un possesseur, plus lent que vLLM sur trois modèles sur quatre, et un débit qui ne monte pas avec les requêtes simultanées |
 | Les playbooks de NVIDIA | Des guides officiels pas à pas sur build.nvidia.com/spark pour Open WebUI, vLLM, SGLang, llama.cpp, LM Studio, NIM et un agent de code | Un moteur et un modèle par guide. Les réglages mémoire, les modèles brouillons et les mises à jour sont à votre charge |
 | Un moteur que vous réglez | La meilleure vitesse pour un modèle, quand la quantification, le modèle brouillon et la fraction de mémoire sont justes | Le piège mémoire du GB10, et les épinglages et mises à jour à suivre |
-| Cet installeur | Vingt lanes mesurées (des modèles prêts à servir), épinglées et prouvées, les API OpenAI et Anthropic, un cockpit, en une seule commande | Une seule lane sert à la fois, sur NVIDIA DGX OS et une machine GB10 |
+| Cet installeur | Vingt-quatre lanes mesurées (des modèles prêts à servir), épinglées et prouvées, les API OpenAI et Anthropic, un cockpit, en une seule commande | Un seul grand modèle à la fois sur GB10 avec NVIDIA DGX OS. Certains services peuvent rester actifs |
 
 ## Qu'est-ce qui décide de la vitesse ?
 
@@ -69,7 +69,7 @@ La mémoire. Un GB10 n'a pas de mémoire vidéo séparée : ce qu'alloue le GPU
 
 ## Que fait cet installeur de différent ?
 
-Il installe vingt lanes, chacune un modèle épinglé (les images de moteur par leur empreinte, les checkpoints par leur révision) et mesurée sur la machine de référence, et les fait se relayer dans la mémoire unifiée : chargez-en une depuis le cockpit, elle sert pendant que les autres attendent sur disque. Chaque lane répond à travers un proxy keepalive qui parle les API OpenAI et Anthropic, si bien que Claude Code, opencode et les SDK pointent vers la machine au lieu d'un cloud.
+Alzeo propose vingt-quatre lanes mesurées sur la machine de référence. Depuis le cockpit, installez celles dont vous avez besoin et chargez le modèle à utiliser. Les grands modèles se relaient en mémoire unifiée. Certains services peuvent rester actifs à côté du modèle choisi. Le proxy expose les API OpenAI et Anthropic sur la machine pour Claude Code, opencode et les SDK.
 
 | Lane | Mesuré |
 |---|---|
@@ -78,7 +78,7 @@ Il installe vingt lanes, chacune un modèle épinglé (les images de moteur par 
 | Nemotron 3.5 Bolt, avec son modèle brouillon, sur vLLM | 140 tok/s en réécriture de code, une requête, raisonnement désactivé |
 | Qwen3.8 Flash-Next (176B), sur SGLang nightly 53295c6 | 47,9 tok/s sur du code, avec FLASH_TIER=context |
 
-[Les vingt lanes, avec leurs méthodes](/fr/models/).
+[Les vingt-quatre lanes, avec leurs méthodes](/fr/models/).
 
 ## Et le lanceur de NVIDIA ?
 

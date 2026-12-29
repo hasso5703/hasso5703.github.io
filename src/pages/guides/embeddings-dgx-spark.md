@@ -1,18 +1,18 @@
 ---
 layout: ../../layouts/Guide.astro
 slug: embeddings-dgx-spark
-title: "Text and image embeddings on a DGX Spark, beside your LLM"
-description: "pplx-embed v1 0.6B and Mistral Multimodal Embed 1B on a DGX Spark's CPU, beside the LLM that serves: 1,024 tokens/s, 0.91 s a photo, one OpenAI-shaped route."
+title: "Text and image embeddings on a DGX Spark CPU"
+description: "pplx-embed v1 0.6B and Mistral Multimodal Embed 1B on a DGX Spark CPU. Mistral reaches 1,024 tokens/s on text and takes 0.91 s for one photo."
 h1: "How do I serve embeddings on a DGX Spark?"
 published: "2026-12-01"
-updated: "2026-12-07"
+updated: "2026-12-29"
 checked: "2026-12-01"
 checkedVersion: "v1.60.0"
 installNote: "One command installs both embeddings lanes, stopped. Each downloads its model at its first Load in the cockpit."
-answer: "Install the stack, then Load an embeddings lane in the cockpit: <strong>pplx-embed v1 0.6B</strong> for texts alone, <strong>Mistral Multimodal Embed 1B</strong> for texts and images in one space. Both run on the CPU, so the model on the GPU goes on serving, and both answer <code>/v1/embeddings</code> on the same port and with the same key as the chat."
+answer: "Install the stack, then Load an embeddings lane in the cockpit: <strong>pplx-embed v1 0.6B</strong> for texts alone, <strong>Mistral Multimodal Embed 1B</strong> for texts and images in one space. Both run on the CPU and answer <code>/v1/embeddings</code> on the same port and with the same key as the chat."
 faq:
   - q: "Can a DGX Spark serve embeddings and an LLM at the same time?"
-    a: "Yes. Both embeddings lanes run on the ten A725 cores and never touch the GPU, so they sit beside whichever model serves. Loading one stops nothing."
+    a: "It depends on the model. Both services use the ten A725 cores and share memory with the GPU. Mistral 5 Nano can run with Perplexity’s text embeddings. It cannot run at the same time as Clipstral."
   - q: "How fast are embeddings on a DGX Spark's CPU?"
     a: "Mistral Multimodal Embed 1B indexes 1,024 tokens/s and 1.2 photos/s, and one photo takes 0.91 s. pplx-embed v1 0.6B runs 736 to 741 tokens/s over 16 texts of 512 tokens. Both were measured on an ASUS Ascent GX10."
   - q: "Which one for documents and code?"
@@ -59,7 +59,7 @@ On Mistral's lane, a short text passes between two layers of what is being compu
 
 ## Does it take memory from the model that serves?
 
-It takes none from a model already loaded, and some from one loaded after it: a GB10 has one memory, and an SGLang lane sizes its KV cache by what is free when it starts. Qwen3.8 27B got 895,242 tokens loaded alone and 771,373 loaded while both embeddings lanes ran. Load the text lane first when its context matters. The two hold about 2.9 and 5.0 GiB. Each starts with 11 or 12 GiB of memory available at least, and refuses otherwise. Mistral's does not start beside the lanes that leave the least: Flash-Next on SGLang, Nemotron 3.5 Super VL and Kolibri-1 FP8 (Bienenelfe-1 on Hugging Face since December 2026).
+The CPU and GPU share memory on GB10. An SGLang lane sizes its KV cache according to the memory free at startup. Qwen3.8 27B got 895,242 tokens loaded alone and 771,373 loaded while both embeddings lanes ran. Load the text lane first when its context matters. The two hold about 2.9 and 5.0 GiB. Each starts with 11 or 12 GiB of memory available at least, and refuses otherwise. Qwen4 35B-A3B NVFP4 and DeepSeek V4.1 Flash 1214 block both services. Clipstral also cannot run with Nano, Flash-Next on SGLang, Nemotron 3.5 Super VL and Kolibri-1 FP8 (Bienenelfe-1 on Hugging Face since December 2026).
 
 ## Are the vectors the published ones?
 

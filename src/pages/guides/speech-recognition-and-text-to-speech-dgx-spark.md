@@ -2,16 +2,17 @@
 layout: ../../layouts/Guide.astro
 slug: speech-recognition-and-text-to-speech-dgx-spark
 title: "Speech recognition and text to speech on a DGX Spark, on the CPU"
-description: "Qwen3-ASR hears 30 languages and Kokoro speaks seven, on a DGX Spark's CPU beside any model, behind OpenAI-compatible audio routes."
+description: "Qwen3-ASR recognizes 30 languages and Kokoro speaks seven on a DGX Spark’s CPU. The Speech service offers OpenAI-compatible audio routes."
 h1: "Speech recognition and text to speech on a DGX Spark"
 published: "2026-10-26"
+updated: "2026-12-29"
 installNote: "One command installs speech with the rest, stopped. Start it with the command below when you want it."
-answer: "Install the stack, then run <code>sudo systemctl start qwen38-speech.service</code>: Qwen3-ASR recognizes speech in 30 languages and Kokoro-82M speaks with 41 voices in seven languages, behind OpenAI-compatible audio routes. It runs on the CPU alone, so it sits beside whichever lane serves."
+answer: "Install the stack, then run <code>sudo systemctl start qwen38-speech.service</code>: Qwen3-ASR recognizes speech in 30 languages and Kokoro-82M speaks with 41 voices in seven languages, behind OpenAI-compatible audio routes. The Speech service uses the CPU and can stay active with Nano. It cannot start while DeepSeek V4.1 Flash 1214 is running or selected for boot."
 faq:
   - q: "Can a DGX Spark do speech to text locally?"
     a: "Yes. Qwen3-ASR recognizes speech in 30 languages on the box's CPU, behind an OpenAI-compatible audio route, and answers the official OpenAI SDK as it is."
   - q: "Does speech slow down the model that serves?"
-    a: "No. It uses five small CPU cores for each engine and no GPU memory. With both speech engines busy, the flash lane's decode did not move (47.5 tok/s)."
+    a: "We measured no slowdown in the Flash test. It uses five small CPU cores for each engine and no GPU memory. With both speech engines busy, the flash lane's decode did not move (47.5 tok/s)."
   - q: "Which audio files does it read?"
     a: "Any audio ffmpeg reads, such as a phone's m4a or a browser's webm. Long recordings are cut into pieces of 30 s at their quiet moments."
   - q: "Is speech part of the one command?"

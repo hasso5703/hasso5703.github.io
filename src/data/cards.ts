@@ -20,7 +20,7 @@ export function cards(): Card[] {
       sub: 'Nemotron 3.5 Bolt at 110.8 tok/s and Qwen3.8-27B at 67.2 tok/s, measured at a 64 GB budget.',
       hue: '#84cc16',
     },
-    { key: 'models', kicker: 'Models', title: 'Twenty models, measured on a DGX Spark', sub: 'Mistral 5 Nano at twice its preview engine, Qwen4-35B-A3B at 118 tok/s with a 1M context, a 176B on one box, images and video.' },
+    { key: 'models', kicker: 'Models', title: 'Twenty-four models, measured on a DGX Spark', sub: 'Mistral 5 Nano at twice its preview engine, Qwen4-35B-A3B at 118 tok/s with a 1M context, a 176B on one box, images and video.' },
     ...lanes.map((l) => ({ key: `models-${l.slug}`, kicker: `A model by ${l.maker}`, title: `Run ${l.name} on a DGX Spark`, metric: `${l.value} ${l.unit}`, sub: l.what, hue: l.hue })),
     { key: 'machines', kicker: 'Machines', title: 'Every GB10 machine runs it', sub: 'DGX Spark, ASUS, Dell, HP, Lenovo, MSI, GIGABYTE and Acer, with 128 GB or 64 GB.' },
     ...machines.map((m) => ({ key: `machines-${m.slug}`, kicker: m.maker, title: `Local AI on the ${m.short}`, sub: 'Measured lanes, OpenAI and Anthropic APIs and a local cockpit, in one command.' })),

@@ -6,7 +6,7 @@ title: "Génération d'images et de vidéos sur DGX Spark, mesurée"
 description: "Sur DGX Spark, Qwen-Image 2.1 fait une image 1024×1024 en 7,5 s avec son Turbo, et MiniMax-H3 4 s de vidéo sonore en deux minutes environ."
 h1: "Génération d'images et de vidéos sur un DGX Spark"
 published: "2026-10-26"
-updated: "2026-12-07"
+updated: "2026-12-29"
 answer: "Cet installeur sert Qwen-Image 2.1 sur SGLang Diffusion : une image 1024×1024 prend 34,3 s en 40 étapes et <strong>7,5 s</strong> avec son Turbo en huit étapes. MiniMax-H3 fait 4 s de vidéo 480P avec sa bande sonore en 126,2 à 127,9 s avec son adaptateur Turbo, et en 622,8 à 632,5 s en 50 étapes sans lui. Les deux tournent sur un DGX Spark de 128 Go et se pilotent depuis le cockpit."
 faq:
   - q: "Combien de temps un DGX Spark met-il pour faire une image ?"
@@ -16,7 +16,7 @@ faq:
   - q: "Ai-je besoin de ComfyUI ?"
     a: "Non. Cet installeur sert les deux modèles sur SGLang Diffusion, derrière les vues Image et Video du cockpit. ComfyUI est l'autre voie courante, avec ses propres modèles et workflows."
   - q: "Faire des images arrête-t-il le modèle de conversation ?"
-    a: "Oui. Une seule lane sert à la fois : charger la lane d'images change la lane lancée au démarrage, arrête la lane qui sert et démarre la lane d'images. Charger une lane de texte ramène le modèle de conversation."
+    a: "Oui. Les modèles de texte et d’image se relaient. Charger la lane d'images change la lane lancée au démarrage, arrête la lane qui sert et démarre la lane d'images. Charger une lane de texte ramène le modèle de conversation."
   - q: "Un DGX Spark de 64 Go peut-il faire des images ou de la vidéo avec cet installeur ?"
     a: "Non. Les deux lanes demandent un DGX Spark de 128 Go, et une machine de 64 Go les refuse avant tout téléchargement."
 sources:

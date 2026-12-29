@@ -2,18 +2,18 @@
 layout: ../../../layouts/Guide.astro
 slug: embeddings-dgx-spark
 lang: fr
-title: "Vecteurs de textes et d'images sur DGX Spark, à côté de votre LLM"
-description: "pplx-embed v1 0.6B et Mistral Multimodal Embed 1B sur le CPU d'un DGX Spark, à côté du LLM qui sert : 1 024 jetons/s, 0,91 s par photo, une seule route."
+title: "Vecteurs de textes et d’images sur le CPU d’un DGX Spark"
+description: "pplx-embed v1 0.6B et Mistral Multimodal Embed 1B sur le CPU d’un DGX Spark. Mistral atteint 1 024 jetons/s pour le texte et prend 0,91 s pour une photo."
 h1: "Comment servir des embeddings sur un DGX Spark ?"
 published: "2026-12-01"
-updated: "2026-12-07"
+updated: "2026-12-29"
 checked: "2026-12-01"
 checkedVersion: "v1.60.0"
 installNote: "Une seule commande installe les deux lanes d'embeddings, arrêtées. Chacune télécharge son modèle à son premier Load dans le cockpit."
-answer: "Installez la pile, puis chargez une lane d'embeddings dans le cockpit : <strong>pplx-embed v1 0.6B</strong> pour les textes seuls, <strong>Mistral Multimodal Embed 1B</strong> pour des textes et des images dans un même espace. Les deux tournent sur le CPU, donc le modèle du GPU continue de servir, et les deux répondent sur <code>/v1/embeddings</code>, au même port et avec la même clé que le chat."
+answer: "Installez la pile, puis chargez une lane d'embeddings dans le cockpit : <strong>pplx-embed v1 0.6B</strong> pour les textes seuls, <strong>Mistral Multimodal Embed 1B</strong> pour des textes et des images dans un même espace. Les deux tournent sur le CPU et répondent sur <code>/v1/embeddings</code>, au même port et avec la même clé que le chat."
 faq:
   - q: "Un DGX Spark peut-il servir des embeddings et un LLM en même temps ?"
-    a: "Oui. Les deux lanes d'embeddings tournent sur les dix cœurs A725 et ne touchent jamais au GPU : elles cohabitent avec le modèle qui sert, quel qu'il soit. En charger une n'arrête rien."
+    a: "Cela dépend du modèle. Les deux services utilisent les dix cœurs A725 et partagent la mémoire avec le GPU. Mistral 5 Nano peut tourner avec les embeddings de texte de Perplexity. Il ne peut pas tourner en même temps que Clipstral."
   - q: "Quelle vitesse pour les embeddings sur le CPU d'un DGX Spark ?"
     a: "Mistral Multimodal Embed 1B indexe 1 024 jetons/s et 1,2 photo/s, et une photo prend 0,91 s. pplx-embed v1 0.6B fait 736 à 741 jetons/s sur 16 textes de 512 jetons. Les deux ont été mesurés sur un ASUS Ascent GX10."
   - q: "Lequel choisir pour des documents et du code ?"
@@ -60,7 +60,7 @@ Sur la lane de Mistral, un texte court passe entre deux couches de ce qui est en
 
 ## Prennent-elles de la mémoire au modèle qui sert ?
 
-Rien à un modèle déjà chargé, et une part à celui qu'on charge après elles : un GB10 n'a qu'une mémoire, et une lane SGLang taille son cache KV sur ce qui est libre à son démarrage. Qwen3.8 27B a obtenu 895 242 jetons chargé seul, et 771 373 chargé pendant que les deux lanes d'embeddings tournaient. Chargez d'abord la lane texte quand son contexte compte. Elles tiennent environ 2,9 et 5,0 Gio. Chacune démarre avec 11 ou 12 Gio de mémoire disponible au moins, et refuse sinon. Celle de Mistral ne démarre pas à côté des lanes qui en laissent le moins : Flash-Next sur SGLang, Nemotron 3.5 Super VL et Kolibri-1 FP8 (Bienenelfe-1 sur Hugging Face depuis décembre 2026).
+Le CPU et le GPU partagent la mémoire du GB10. Une lane SGLang dimensionne son cache KV en fonction de la mémoire libre au démarrage. Qwen3.8 27B a obtenu 895 242 jetons chargé seul, et 771 373 chargé pendant que les deux lanes d'embeddings tournaient. Chargez d'abord la lane texte quand son contexte compte. Elles tiennent environ 2,9 et 5,0 Gio. Chacune démarre avec 11 ou 12 Gio de mémoire disponible au moins, et refuse sinon. Qwen4 35B-A3B NVFP4 et DeepSeek V4.1 Flash 1214 bloquent les deux services. Clipstral est également incompatible avec Nano, Flash-Next sur SGLang, Nemotron 3.5 Super VL et Kolibri-1 FP8 (Bienenelfe-1 sur Hugging Face depuis décembre 2026).
 
 ## Les vecteurs sont-ils ceux qui sont publiés ?
 

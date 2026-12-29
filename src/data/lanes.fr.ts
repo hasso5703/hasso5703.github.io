@@ -319,31 +319,85 @@ const fr: Record<string, Text> = {
     cockpit: '163 à 226\u00a0s avant de répondre le 2026-12-01, après un premier Load qui récupère 75\u00a0Go avec son image',
     method: "la propre unité de la lane le 2026-11-24, ses réglages de la v1.60.0 en conteneur le 2026-12-01 et le conteneur de la recette du 2026-11-22 au 24",
   },
+  'muse-glimmer-1-5-30b': {
+    kind: "Raisonnement sur du texte, des images et des vidéos avec une fenêtre allant jusqu'à 1M de jetons",
+    about: "Muse Glimmer 1.5 lit du texte, des images et des vidéos. Le modèle raisonne avant chaque réponse. Vous choisissez la mémoire que se partagent les requêtes. Les mesures portent sur le checkpoint de Meta Models.",
+    what: 'une requête, médiane gloutonne de trois essais le 2026-12-25',
+    facts: [
+      '354 tok/s au total pour 16 requêtes simultanées de génération de code',
+      '197 tok/s au total pour 16 requêtes simultanées de rédaction',
+      'La fenêtre par défaut autorise 1 048 576 jetons par requête. Les requêtes simultanées se partagent le cache disponible',
+    ],
+    build: "Poids NVFP4 avec l'assistant DFlash-2 sur SGLang",
+    fits64: NO_64,
+    method: 'horloge GPU plafonnée à 2 000 MHz, avant les deux derniers correctifs de lancement, avec un cache de 1 064 960 jetons',
+  },
+  'qwen4-35b-a3b-fp8': {
+    kind: 'Un modèle FP8 facultatif pour le texte et les images',
+    about: "Cette lane en bêta utilise TensorFold et un modèle brouillon DFlash2. Elle accepte jusqu'à 16 requêtes avec une fenêtre configurée de 524 288 jetons par requête. La lane Qwen4 par défaut utilise le format NVFP4 sur SGLang.",
+    what: 'une requête à la fois, code et raisonnement, médiane en décodage glouton sur trois essais',
+    facts: [
+      '49,6 tok/s sur un flux de rédaction',
+      '266,2 tok/s au total sur un essai à 16 requêtes. Le débit variait beaucoup entre les essais',
+      "Ces essais n'ont ni mesuré la qualité ni rempli toute la fenêtre de 524 288 jetons",
+    ],
+    build: "Checkpoint FP8 de Qwen avec le brouillon de RadixArk sur TensorFold, d'après la configuration de MiaAI-Lab",
+    fits64: 'Non. Cette lane en bêta est disponible sur les machines de 128 Go.',
+    cockpit: "61 Go pour le checkpoint et le brouillon, auxquels s'ajoute l'image du moteur",
+    method: 'bench.sh sur le service TensorFold installé avec les révisions épinglées, avant la v1.65.0, horloge GPU plafonnée à 2 000 MHz',
+  },
+  'deepseek-v4-1-flash-1214': {
+    kind: 'Une lane en bêta pour le texte, les images et les outils, qui mobilise toute la machine',
+    about: 'DeepSeek V4.1 Flash 1214 utilise une fenêtre de 524 288 jetons. Le moteur lit les tables Engram sur disque à la demande. Le chargement arrête aussi les embeddings, l’OCR et la voix.',
+    what: 'une requête, médiane de trois essais de décodage avec une horloge GPU plafonnée à 2 000 MHz',
+    facts: [
+      'Le premier jeton arrive en 0,47 à 0,50 s',
+      '1 434 tok/s à la lecture d’un prompt de 518 269 jetons, avec les tables Engram sur un disque NVMe',
+      'Prévoyez 322 Go sur disque pour la lane et jusqu’à 16 Gio supplémentaires en fonctionnement',
+    ],
+    build: 'Pack hVQ de Baekpica sur ds4-dfm-rs',
+    fits64: 'Non. À lui seul, le modèle occupe 105,8 Gio.',
+    method: 'fichiers et réglages du moteur épinglés, 2026-12-16 et 2026-12-17, tables Engram sur le disque NVMe interne',
+  },
+  'cyber-frost-35b-fp8': {
+    kind: 'Une variante facultative de Qwen4 pour la recherche autorisée en sécurité informatique',
+    about: 'Cette lane en bêta exécute une variante de Qwen4-35B-A3B sur TensorFold. Son éditeur indique avoir réduit les refus. Elle nécessite une sélection explicite.',
+    what: 'une requête à la fois, code et raisonnement, médiane en décodage glouton sur trois essais',
+    facts: [
+      '52,3 tok/s sur un flux de rédaction',
+      '523,6 tok/s au total sur un essai à 16 requêtes. Le débit variait beaucoup entre les essais',
+      "Ces essais n'ont ni mesuré la qualité ni rempli toute la fenêtre de 524 288 jetons",
+    ],
+    build: "Poids FP8 avec le tokenizer de Qwen et un brouillon DFlash2 sur TensorFold, d'après la configuration de MiaAI-Lab",
+    fits64: 'Non. Cette lane en bêta est disponible sur les machines de 128 Go.',
+    cockpit: "62 Go pour le checkpoint, le brouillon et le tokenizer, auxquels s'ajoute l'image du moteur",
+    method: 'bench.sh sur le service TensorFold installé avec les révisions épinglées, avant la v1.65.0, horloge GPU plafonnée à 2 000 MHz',
+  },
   'pplx-embed-v1-0-6b': {
-    kind: 'Vecteurs de textes, sur le CPU à côté de la lane qui sert',
+    kind: 'Vecteurs de textes, sur le CPU',
     about:
       "Le pplx-embed-v1-0.6b de Perplexity, 0,6B avec moyenne des jetons, servi sur le CPU par le serveur d'Alzeo, ses produits " +
       "en bf16 sur les dix cœurs A725, derrière le proxy du port 30001 avec la clé de la machine, sur /v1/embeddings. Il ne touche " +
-      "jamais au GPU\u00a0: son Load n'arrête rien, et rien ne s'arrête pour lui.",
+      "jamais au GPU et peut rester actif avec Nano. Il ne peut pas démarrer si Qwen4 35B-A3B NVFP4 ou DeepSeek V4.1 Flash 1214 est actif ou sélectionné pour le démarrage.",
     what: "16 textes de 512 jetons en une requête, sur les dix cœurs A725, 2026-12-02 (TEI, qui la servait jusqu'à la v1.61.0, faisait 368)",
     facts: [
       "1024 dimensions, cosinus de 0,99969 au moins avec les vecteurs int8 de l'export ONNX du modèle sur 29 textes, chaque plus proche voisin le même",
       'Prête 7,1\u00a0s après son démarrage, et 1,1\u00a0Gio à elle au plus, à côté de ses 2,3\u00a0Gio de poids, 2026-12-02',
-      'Elle tourne à côté de la lane qui sert, sur le CPU seul',
+      'Les embeddings de texte peuvent rester actifs avec Mistral 5 Nano',
       'MIT',
     ],
     build: "le serveur d'Alzeo (pplx-server.py) sur le PyTorch de l'image SGLang de la lane 27B, épinglée par son empreinte, les poids à la révision épinglée",
     fits64: 'Non\u00a0: un DGX Spark de 64\u00a0Go la refuse, comme toute lane jamais lancée sur une telle machine.',
-    cockpit: "son premier Load récupère environ 2,4\u00a0Go, et l'image de la lane 27B (environ 17\u00a0Go) sur une machine qui ne l'a pas, pendant que la lane qui sert continue de servir",
-    beside: " tourne sur le CPU à côté de la lane qui occupe les 128\u00a0Go de mémoire unifiée\u00a0: son Load n'arrête rien, et rien ne s'arrête pour lui.",
+    cockpit: "son premier Load récupère environ 2,4\u00a0Go, et l'image de la lane 27B (environ 17\u00a0Go) sur une machine qui ne l'a pas",
+    beside: " tourne sur le CPU. Charger Qwen4 35B-A3B NVFP4 ou DeepSeek V4.1 Flash 1214 l’arrête.",
     method: "l'image de la lane avec les options de son unité, les dix cœurs A725 à leur travail et rien d'autre en marche, 2026-12-02",
   },
   'mistral-multimodal-embed-1b': {
-    kind: 'Vecteurs de textes et d\u2019images dans un même espace, sur le CPU à côté de la lane qui sert',
+    kind: 'Vecteurs de textes et d\u2019images dans un même espace, sur le CPU',
     about:
       "Le Multimodal Embed 1B de Mistral (nom de code Clipstral), 1,24B paramètres, donne aux textes et aux images des vecteurs " +
       "d'un même espace de 1\u00a0024 dimensions\u00a0: une phrase trouve les photos qu'elle décrit. Servi par le serveur de ce projet sur " +
-      "le CPU, derrière le proxy du port 30001 avec la clé de la machine, sous la forme de l'API d'embeddings de Mistral. Aucun moteur ne le sert.",
+      "le CPU, derrière le proxy du port 30001 avec la clé de la machine, sous la forme de l'API d'embeddings de Mistral. Il ne peut pas tourner en même temps que Mistral 5 Nano ou DeepSeek V4.1 Flash 1214.",
     what: 'indexation de photos, 8 par requête, sur les dix cœurs A725, 2026-12-01',
     facts: [
       '1\u00a0024 jetons/s en indexant des textes, 0,91\u00a0s pour une photo, prête en 7 à 9\u00a0s, 2026-12-01',
@@ -354,19 +408,19 @@ const fr: Record<string, Text> = {
     ],
     build: "Le checkpoint de Mistral à sa révision épinglée, sur le serveur de ce projet et le torch de l'image de la lane 27B, épinglée par son empreinte",
     fits64: 'Non\u00a0: un DGX Spark de 64\u00a0Go la refuse, comme toute lane jamais lancée sur une telle machine.',
-    cockpit: "son premier Load récupère environ 2,5\u00a0Go sur une machine qui a la lane 27B, pendant que la lane qui sert continue de servir",
-    beside: " tourne sur le CPU à côté de la lane qui occupe les 128\u00a0Go de mémoire unifiée\u00a0: son Load n'arrête rien.",
+    cockpit: "son premier Load récupère environ 2,5\u00a0Go sur une machine qui a la lane 27B",
+    beside: " tourne sur le CPU. Il ne peut pas tourner en même temps que Mistral 5 Nano ou DeepSeek V4.1 Flash 1214.",
     method: "l'image de la lane avec les options de son unité, rien d'autre en marche, 2026-12-01",
   },
   ovisocr3: {
-    kind: 'Des documents lus sur le GPU, à côté de la lane qui sert',
+    kind: 'Reconnaissance de documents sur le GPU',
     about:
       "L'OvisOCR3 d'ATH-MaaS, 0,8B paramètres construits sur Qwen3.5 (Apache-2.0), lit une page en Markdown\u00a0: son texte dans " +
       "l'ordre de lecture, ses tableaux, ses formules en LaTeX, chaque bloc placé sur la page, et les valeurs de champs nommés à " +
       "l'avance. Il lit les PDF, les scans et les photos, servi par SGLang 1.0.0 sur le GPU derrière le serveur frontal de ce projet, " +
       "sur un port à lui (30032), dans la vue OCR du cockpit et sur la route /v1/ocr de Mistral, que le proxy du port 30001 relaie " +
-      "avec la clé de la machine. Il lit à côté de la lane qui sert quand la machine tient les deux, avec une part de la mémoire à " +
-      'lui, et à son tour sinon.',
+      "avec la clé de la machine. Il peut partager le GPU avec des modèles compatibles si la mémoire disponible suffit. " +
+      'Il ne peut pas tourner en même temps que Mistral 5 Nano ou DeepSeek V4.1 Flash 1214.',
     what: 'seul, huit pages à la fois comme la lane les lit, sur un banc de 40 pages, horloge GPU plafonnée à 2\u00a0000 MHz, 2026-12-02',
     facts: [
       "0,22 page par seconde, huit à la fois, à côté de la 27B sous 24 agents de 4 tours, sans erreur, 2026-12-02\u00a0; la 27B est passée de 103,4 à 41,7\u00a0tok/s pendant qu'il lisait",
@@ -378,7 +432,7 @@ const fr: Record<string, Text> = {
     build: "Le checkpoint d'ATH-MaaS à sa révision épinglée, sur l'image de SGLang 1.0.0 (celle de la lane 27B), épinglée par son empreinte, derrière le serveur frontal de ce projet",
     fits64: 'Non\u00a0: un DGX Spark de 64\u00a0Go le refuse, comme toute lane jamais lancée sur une telle machine.',
     cockpit: "son premier Load récupère le modèle (1,7\u00a0Go), son lecteur de PDF et, sur une machine sans l'image de la lane 27B, l'image de SGLang (16,8\u00a0Go à télécharger)\u00a0; il démarre en 77\u00a0s",
-    beside: " lit sur le GPU à côté de la lane qui occupe les 128\u00a0Go de mémoire unifiée, avec une part à lui, quand la machine tient les deux\u00a0; sinon son Load arrête d'abord cette lane, et dit pourquoi.",
+    beside: " peut partager le GPU si la mémoire le permet. Il ne peut pas tourner en même temps que Mistral 5 Nano ou DeepSeek V4.1 Flash 1214.",
     method: "la lane à côté de la 27B telle que la sert la v1.61.0, sous 24 agents de 4 tours, 2026-12-02, et seule sur un banc de 40 pages, horloge GPU plafonnée à 2\u00a0000 MHz, le même jour",
   },
 };

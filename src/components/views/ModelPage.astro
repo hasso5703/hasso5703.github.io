@@ -91,6 +91,9 @@ const h1 = t.headline(l.name).split(/(\S*\w-\w\S*)/);
       )}
       {l.load.variants && <p>{t.variants}<code>{l.load.variants}</code>.</p>}
 
+      {l.id === 'nano' && (
+        <p><a href={to('/guides/mistral-5-nano-on-dgx-spark/')}>{lang === 'fr' ? 'Charger Nano et utiliser Codex CLI' : 'Load Nano and use Codex CLI'}</a></p>
+      )}
       <h2>{t.on64}</h2>
       <p><Words text={l.fits64} lang={lang} /> {fits ? <a href={to('/dgx-spark-64gb/')}>{t.fitsLink}</a> : <>{t.notFits}<a href={to('/dgx-spark-64gb/')}>{t.notFitsLink}</a>.</>}</p>
 

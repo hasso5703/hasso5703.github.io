@@ -5,7 +5,7 @@ title: "Image and video generation on a DGX Spark, measured"
 description: "Qwen-Image 2.1 makes a 1024×1024 image in 7.5 s with its Turbo on a DGX Spark, and MiniMax-H3 4 s of video with its sound in about two minutes."
 h1: "Image and video generation on a DGX Spark"
 published: "2026-10-26"
-updated: "2026-12-07"
+updated: "2026-12-29"
 answer: "This installer serves Qwen-Image 2.1 on SGLang Diffusion: a 1024×1024 image takes 34.3 s at 40 steps and <strong>7.5 s</strong> with its eight-step Turbo. MiniMax-H3 makes 4 s of 480P video with its sound in 126.2 to 127.9 s with its Turbo adapter, and 622.8 to 632.5 s at 50 steps without it. Both run on a 128 GB DGX Spark and are driven from the cockpit."
 faq:
   - q: "How long does a DGX Spark take to make an image?"
@@ -15,7 +15,7 @@ faq:
   - q: "Do I need ComfyUI?"
     a: "No. This installer serves both models on SGLang Diffusion, behind the cockpit's Image and Video views. ComfyUI is the other common route, with its own models and workflows."
   - q: "Does making images stop the chat model?"
-    a: "Yes. One lane serves at a time: loading the image lane switches the boot, stops the lane that serves and starts the image lane. Loading a text lane brings the chat model back."
+    a: "Yes. Text and image generation take turns. Loading the image lane switches the boot, stops the lane that serves and starts the image lane. Loading a text lane brings the chat model back."
   - q: "Can a 64 GB DGX Spark make images or video with this installer?"
     a: "No. Both lanes need a 128 GB DGX Spark, and a 64 GB box refuses them before anything is downloaded."
 sources:

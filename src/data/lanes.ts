@@ -1,8 +1,7 @@
 import { gh } from './site';
 
-// Every number here is copied from the repo's BENCHMARKS.md table « Every lane today, on the reference box »
-// (v1.45.0) or the README section it links, never rounded and never improved. The receipt says where. The
-// load steps are the README's own, lane by lane (cockpit Load times included).
+// Each receipt names the source of the measurements for that lane. Keep the original conditions and
+// values from the benchmark, lane documentation or release notes, including the version tested.
 export type Lane = {
   id: string;
   slug: string;
@@ -305,32 +304,92 @@ export const lanes: Lane[] = [
     receipt: { method: "the lane's own unit on 2026-11-24, its flags of v1.60.0 in a container on 2026-12-01 and the recipe's container of 2026-11-22 to 24", source: 'docs/inkling-lane.md', href: gh('docs/inkling-lane.md') },
   },
   {
+    id: 'muse-glimmer', slug: 'muse-glimmer-1-5-30b', name: 'Muse Glimmer 1.5 30B', maker: 'Meta Models', logo: '/img/logos/meta-models.svg', hue: '#38bdf8',
+    kind: 'Reasoning on text, images and video with a window of up to 1M tokens',
+    about: 'Muse Glimmer 1.5 reads text, images and video. It reasons before every answer and lets you choose the memory shared by requests. These measurements use the Meta Models checkpoint.',
+    value: '57.7', unit: 'tok/s', what: 'one request, greedy median of three runs on 2026-12-25',
+    facts: [
+      '354 tok/s in total with 16 requests writing code at once',
+      '197 tok/s in total with 16 requests writing prose',
+      'The default window allows 1,048,576 tokens per request. Concurrent requests share the available cache',
+    ],
+    build: 'NVFP4 weights with the DFlash-2 assistant on SGLang',
+    fits64: 'No. This lane needs a 128 GB DGX Spark.',
+    load: { prepare: 'muse-glimmer', target: 'muse-glimmer' },
+    receipt: { method: 'GPU capped at 2,000 MHz, before the final two launch fixes, with a cache of 1,064,960 tokens', source: 'docs/muse-glimmer-lane.md', href: gh('docs/muse-glimmer-lane.md') },
+  },
+  {
+    id: 'qwen4-35b-fp8', slug: 'qwen4-35b-a3b-fp8', name: 'Qwen4 35B-A3B FP8', maker: 'Qwen', logo: '/img/logos/qwen.svg', hue: '#a78bfa',
+    kind: 'An optional FP8 model for text and images',
+    about: 'This beta lane uses TensorFold and a DFlash2 draft. It supports up to 16 requests with a configured window of 524,288 tokens each. The default Qwen4 lane uses NVFP4 on SGLang.',
+    value: '112.1', unit: 'tok/s', what: 'one request at a time, code and reasoning, greedy median over three runs',
+    facts: [
+      '49.6 tok/s on one stream of prose',
+      '266.2 tok/s in total on a run with 16 requests. Throughput varied widely between runs',
+      'These tests did not assess quality or fill the entire 524,288-token window',
+    ],
+    build: "Qwen's FP8 checkpoint with RadixArk's draft on TensorFold, based on the MiaAI-Lab recipe",
+    fits64: 'No. This beta lane is available on 128 GB machines.',
+    load: { cockpit: '61 GB for the checkpoint and draft, plus the engine image', prepare: 'qwen4-35b-fp8', target: 'qwen4-35b-fp8' },
+    receipt: { method: 'bench.sh on the installed TensorFold service with pinned revisions before v1.65.0, GPU capped at 2,000 MHz', source: 'CHANGELOG.md (v1.65.0)', href: 'https://github.com/hasso5703/alzeo/blob/v1.73.11/CHANGELOG.md?plain=1#L1187-L1197' },
+  },
+  {
+    id: 'deepseek-v41', slug: 'deepseek-v4-1-flash-1214', name: 'DeepSeek V4.1 Flash 1214', maker: 'DeepSeek', logo: '/img/logos/deepseek.svg', hue: '#60a5fa',
+    kind: 'A beta lane for text, images and tools that needs the whole box',
+    about: 'DeepSeek V4.1 Flash 1214 uses a 524,288-token window. The engine reads the Engram tables from disk as needed. Loading it also stops embeddings, OCR and speech.',
+    value: '32.2', unit: 'tok/s', what: 'one request, median of three decode runs with the GPU capped at 2,000 MHz',
+    facts: [
+      'The first token arrived in 0.47 to 0.50 s',
+      '1,434 tok/s reading a prompt of 518,269 tokens from a setup with the Engram tables on NVMe',
+      'Allow 322 GB of disk space for the lane and up to 16 GiB more while it runs',
+    ],
+    build: "Baekpica's hVQ pack on ds4-dfm-rs",
+    fits64: 'No. The model alone occupies 105.8 GiB.',
+    load: { prepare: 'deepseek-v41', target: 'deepseek-v41' },
+    receipt: { method: 'pinned files and engine settings, 2026-12-16 and 2026-12-17, with the Engram tables on the internal NVMe drive', source: 'docs/deepseek-v41-lane.md', href: gh('docs/deepseek-v41-lane.md') },
+  },
+  {
+    id: 'cyber-frost-35b', slug: 'cyber-frost-35b-fp8', name: 'Cyber-Frost 35B FP8', maker: 'Blackfrost AI', logo: '/img/logos/blackfrost.svg', hue: '#67e8f9',
+    kind: 'An optional Qwen4 variant for authorized security research',
+    about: 'This beta lane runs a Qwen4-35B-A3B variant on TensorFold. The publisher reports reducing its refusals. It runs only when explicitly selected.',
+    value: '135.7', unit: 'tok/s', what: 'one request at a time, code and reasoning, greedy median over three runs',
+    facts: [
+      '52.3 tok/s on one stream of prose',
+      '523.6 tok/s in total on a run with 16 requests. Throughput varied widely between runs',
+      'These tests did not assess quality or fill the entire 524,288-token window',
+    ],
+    build: "FP8 weights with Qwen's tokenizer and a DFlash2 draft on TensorFold, based on the MiaAI-Lab recipe",
+    fits64: 'No. This beta lane is available on 128 GB machines.',
+    load: { cockpit: '62 GB for the checkpoint, draft and tokenizer, plus the engine image', prepare: 'cyber-frost-35b', target: 'cyber-frost-35b' },
+    receipt: { method: 'bench.sh on the installed TensorFold service with pinned revisions before v1.65.0, GPU capped at 2,000 MHz', source: 'CHANGELOG.md (v1.65.0)', href: 'https://github.com/hasso5703/alzeo/blob/v1.73.11/CHANGELOG.md?plain=1#L1187-L1197' },
+  },
+  {
     id: 'embeddings', slug: 'pplx-embed-v1-0-6b', name: 'pplx-embed v1 0.6B', maker: 'Perplexity', logo: '/img/logos/perplexity.svg', hue: '#a3e635',
-    kind: 'Embeddings of texts, on the CPU beside whichever lane serves',
+    kind: 'Embeddings of texts, on the CPU',
     about:
       "Perplexity's pplx-embed-v1-0.6b, 0.6B with mean pooling, served on the CPU by Alzeo's own server, its products in bf16 " +
-      'on the ten A725 cores, behind the proxy on :30001 with the box key, answering /v1/embeddings. It never touches the GPU: ' +
-      'its Load stops nothing, and nothing stops for it.',
+      'on the ten A725 cores, behind the proxy on :30001 with the box key, answering /v1/embeddings. It never uses the GPU and ' +
+      'can stay active with Nano. It cannot start while Qwen4 35B-A3B NVFP4 or DeepSeek V4.1 Flash 1214 is running or selected for boot.',
     value: '736 to 741', unit: 'tokens/s', what: '16 texts of 512 tokens in one request, on the ten A725 cores, 2026-12-02 (TEI, which served it until v1.61.0, made 368)',
     facts: [
       "1024 dimensions, cosine 0.99969 at the least with the int8 vectors of the model's ONNX export over 29 texts, every nearest neighbour the same",
       'Ready 7.1 s after its start, and 1.1 GiB of its own at the most beside its 2.3 GiB of weights, 2026-12-02',
-      'It runs beside whichever lane serves, on the CPU alone',
+      'Text embeddings can stay active with Mistral 5 Nano',
       'MIT',
     ],
     build: "Alzeo's own server (pplx-server.py) on the PyTorch of the 27B lane's SGLang image, pinned by digest, the weights at the pinned revision",
     fits64: 'No: a 64 GB DGX Spark refuses it, as every lane never run on one.',
-    load: { cockpit: "its first Load fetches about 2.4 GB, and the 27B lane's image (about 17 GB) on a box that lacks it, while whatever serves goes on serving", install: './install.sh --with-embeddings' },
-    beside: ' runs on the CPU beside whichever lane holds the 128 GB of unified memory: its Load stops nothing, and nothing stops for it.',
+    load: { cockpit: "its first Load fetches about 2.4 GB, and the 27B lane's image (about 17 GB) on a box that lacks it", install: './install.sh --with-embeddings' },
+    beside: " runs on the CPU. Loading Qwen4 35B-A3B NVFP4 or DeepSeek V4.1 Flash 1214 stops it.",
     receipt: { method: "the lane's image with its unit's flags, the ten A725 cores at their work and nothing else running, 2026-12-02", source: 'docs/embed-lane.md', href: gh('docs/embed-lane.md') },
   },
   {
     id: 'clipstral', slug: 'mistral-multimodal-embed-1b', name: 'Mistral Multimodal Embed 1B', maker: 'Mistral AI', logo: '/img/logos/mistral.svg', hue: '#ff8a3d',
-    kind: 'Embeddings of texts and images in one space, on the CPU beside whichever lane serves',
+    kind: 'Embeddings of texts and images in one space, on the CPU',
     about:
       "Mistral's Multimodal Embed 1B (codename Clipstral), 1.24B parameters, gives texts and images vectors of one space of " +
       "1,024 dimensions: a sentence finds the photos it describes. Served by this project's own server on the CPU, behind " +
-      'the proxy on :30001 with the box key, in the shape of Mistral\'s own embeddings API. No engine serves it.',
+      'the proxy on :30001 with the box key, in the shape of Mistral\'s own embeddings API. It cannot run at the same time as Mistral 5 Nano or DeepSeek V4.1 Flash 1214.',
     value: '1.2', unit: 'photos/s', what: 'indexing photos, 8 a request, on the ten A725 cores, 2026-12-01',
     facts: [
       '1,024 tokens/s when indexing texts, 0.91 s for one photo, ready in 7 to 9 s, 2026-12-01',
@@ -341,19 +400,19 @@ export const lanes: Lane[] = [
     ],
     build: "Mistral's checkpoint at its pinned revision, on this project's own server and the torch of the 27B lane's image, pinned by digest",
     fits64: 'No: a 64 GB DGX Spark refuses it, as every lane never run on one.',
-    load: { cockpit: 'its first Load fetches about 2.5 GB on a box that has the 27B lane, while whatever serves goes on serving', install: './install.sh --with-clipstral' },
-    beside: ' runs on the CPU beside whichever lane holds the 128 GB of unified memory: its Load stops nothing.',
+    load: { cockpit: 'its first Load fetches about 2.5 GB on a box that has the 27B lane', install: './install.sh --with-clipstral' },
+    beside: " runs on the CPU. It cannot run at the same time as Mistral 5 Nano or DeepSeek V4.1 Flash 1214.",
     receipt: { method: "the lane's image with its unit's flags, nothing else running, 2026-12-01", source: 'docs/clipstral-lane.md', href: gh('docs/clipstral-lane.md') },
   },
   {
     id: 'ocr', slug: 'ovisocr3', name: 'OvisOCR3', maker: 'ATH-MaaS', logo: '/img/logos/ovis.svg', hue: '#e7b77a',
-    kind: 'Documents read on the GPU, beside the lane that serves',
+    kind: 'Document recognition on the GPU',
     about:
       "ATH-MaaS's OvisOCR3, 0.8B parameters built on Qwen3.5 (Apache-2.0), reads a page as Markdown: its text in reading order, " +
       'its tables, its formulas in LaTeX, each block placed on the page, and the values of fields named in advance. It reads ' +
       "PDFs, scans and photos, served by SGLang 1.0.0 on the GPU behind this project's own front on a port of its own (30032), " +
-      "in the cockpit's OCR view and on Mistral's /v1/ocr, which the proxy on :30001 relays with the box key. It reads beside " +
-      'the lane that serves when the box holds both, with a share of the memory of its own, and in its turn otherwise.',
+      "in the cockpit's OCR view and on Mistral's /v1/ocr, which the proxy on :30001 relays with the box key. It can share the GPU with " +
+      'compatible models if enough memory is available. It cannot run at the same time as Mistral 5 Nano or DeepSeek V4.1 Flash 1214.',
     value: '0.67', unit: 'pages/s', what: 'alone, eight pages at a time as the lane reads them, on a bench of 40 pages, the GPU clock capped at 2,000 MHz, 2026-12-02',
     facts: [
       '0.22 pages a second, eight at a time, beside the 27B under 24 agents of 4 turns, with no error, 2026-12-02; the 27B went from 103.4 to 41.7 tok/s while it read',
@@ -366,7 +425,7 @@ export const lanes: Lane[] = [
     fits64: 'No: a 64 GB DGX Spark refuses it, as every lane never run on one.',
     load: { cockpit: "its first Load fetches the model (1.7 GB), its PDF reader and, on a box without the 27B lane's image, SGLang's image (16.8 GB to download); it starts in 77 s", install: './install.sh --with-ocr' },
     api: { view: 'OCR', route: '/v1/ocr' },
-    beside: ' reads on the GPU beside the lane that holds the 128 GB of unified memory, with a share of its own, when the box holds both; otherwise its Load stops that lane first, and says why.',
+    beside: " can share the GPU when memory permits. It cannot run at the same time as Mistral 5 Nano or DeepSeek V4.1 Flash 1214.",
     receipt: { method: "the lane beside the 27B as v1.61.0 serves it, under 24 agents of 4 turns, 2026-12-02, and alone on a bench of 40 pages, the GPU clock capped at 2,000 MHz, the same day", source: 'docs/ocr-lane.md', href: gh('docs/ocr-lane.md') },
   },
 ];

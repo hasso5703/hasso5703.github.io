@@ -14,7 +14,7 @@ const guides = Object.values(import.meta.glob<{ frontmatter: Fm }>('./guides/*.m
 const title = 'Alzeo: one command, a private AI server on DGX Spark';
 const description =
   'Open-source installer for the DGX Spark and every GB10 machine: Qwen4-35B-A3B at 118 tok/s with a 1M context, ' +
-  'nineteen more measured models, OpenAI and Anthropic APIs.';
+  'twenty-three more measured models, OpenAI and Anthropic APIs.';
 
 const faq = [
   {
@@ -122,7 +122,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={SITE.repo}>Open the repo on GitHub</a>
-          <a class="btn btn-ghost" href="#lanes">See the twenty lanes</a>
+          <a class="btn btn-ghost" href="#lanes">See the twenty-four lanes</a>
         </div>
       </div>
       <Tour />
@@ -132,12 +132,12 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="section" id="lanes" aria-labelledby="lanes-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="lanes-h">Twenty lanes, one box</h2>
+        <h2 id="lanes-h">Twenty-four lanes, one box</h2>
         <p>
-          A recipe starts one model. This repo installs twenty lanes, twenty models pinned and measured, each with its
-          page here. Sixteen take turns in the same 128 GB pool: load one from the cockpit, and it serves while the others
-          wait on disk. Two, for embeddings, run on the CPU beside whichever serves, and OvisOCR3 reads documents on the GPU
-          beside it when the box holds both. The speech lane, on the CPU, comes with them.
+          Alzeo offers twenty-four lanes, each with a page of measurements. Large models take turns in 128 GB
+          of unified memory. The cockpit lists the services it needs to stop before loading a model.
+          DeepSeek V4.1 Flash 1214 needs the whole box. Mistral 5 Nano can run alongside speech and text
+          embeddings. Neither Clipstral nor OvisOCR3 can run at the same time as Nano.
         </p>
       </div>
       <LanePool />
@@ -159,8 +159,9 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
         </table>
       </div>
       <p class="muted" style="margin-top:16px">
-        Also on the box: speech on the CPU, beside any lane (Qwen3-ASR hears 30 languages, Kokoro speaks seven), and a
-        System One endpoint that answers with calibrated probabilities instead of text.
+        In addition to these models, the cockpit has a <a href="/guides/speech-recognition-and-text-to-speech-dgx-spark/">Speech</a> card.
+        On the CPU, Qwen3-ASR hears 30 languages and Kokoro speaks seven. The System One endpoint
+        answers with calibrated probabilities instead of text.
       </p>
     </div>
   </section>
@@ -168,7 +169,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="section" aria-labelledby="why-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="why-h">What lets twenty lanes live on one box</h2>
+        <h2 id="why-h">What lets twenty-four lanes live on one box</h2>
       </div>
       <div class="trap">
         <h3>The GB10 unified-memory trap</h3>
@@ -289,7 +290,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
           <li><a href={`/guides/${g.slug}/`}><span class="g-title">{g.h1}</span><span class="muted">{g.description}</span></a></li>
         ))}
       </ul>
-      <p style="margin-top:22px"><a href="/guides/">All guides</a> and <a href="/models/">all twenty lanes</a>.</p>
+      <p style="margin-top:22px"><a href="/guides/">All guides</a> and <a href="/models/">all twenty-four lanes</a>.</p>
     </div>
   </section>
 
