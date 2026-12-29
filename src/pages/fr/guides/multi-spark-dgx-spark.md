@@ -36,7 +36,7 @@ Choisissez le Spark qui pilotera les autres. Pour deux machines, associez-lui le
 
 ## Associer les Spark puis autoriser le pilotage
 
-1. Donnez un nom différent à chaque Spark. Vérifiez [les prérequis réseau](https://github.com/hasso5703/alzeo/blob/v1.75.0/docs/pair.md#before-you-start) et la connexion SSH depuis le Spark qui pilote vers chacun des autres. Sur votre réseau de confiance, autorisez le port TCP 30002 dans les deux sens.
+1. Donnez un nom différent à chaque Spark. Vérifiez [les prérequis réseau](https://github.com/hasso5703/alzeo/blob/v1.75.0/docs/pair.md#before-you-start) et assurez-vous que la connexion SSH du premier Spark à chacun des autres fonctionne sans saisie au clavier. Sur votre réseau de confiance, autorisez le port TCP 30002 dans les deux sens.
 2. Sur le premier Spark, choisissez **Multi-Spark → Pair a Spark**. Entrez l’adresse IPv4 du Spark à associer. Cliquez sur **Copy command** et exécutez la commande dans un terminal du premier Spark. Les deux machines peuvent maintenant se transmettre des requêtes.
 3. Choisissez **Enable controls** dans les deux cockpits. Sur le premier, cliquez sur **Request control** dans la carte de l’autre machine.
 4. Comparez les huit caractères affichés dans les deux cockpits. S’ils correspondent et que vous faites confiance à toutes les personnes ayant accès au premier cockpit, cliquez sur **Allow control** sur la machine à piloter. Répétez les étapes 2 à 4 pour chaque machine à piloter.
@@ -50,6 +50,8 @@ L’autorisation fonctionne dans un seul sens. Elle expire au bout de quatre heu
 Sélectionnez Qwen sur la première carte et Mistral 5 Nano sur la seconde. Cliquez sur **Review changes**, vérifiez les noms des modèles et le nombre de requêtes en cours, puis confirmez. Quand chaque carte affiche **Ready**, vérifiez **Now** sur les deux machines.
 
 Dans votre client, utilisez le proxy du premier Spark et les deux identifiants distincts renvoyés par `GET /v1/models`. Envoyez une question courte à chaque modèle. Vérifiez ensuite **Traffic** sur les deux Spark. Une faute dans l’identifiant peut faire répondre le modèle local.
+
+**Si seuls les autres Spark ont chargé un modèle**, le premier renvoie une erreur HTTP 503 pour `GET /v1/models`. Récupérez alors chaque identifiant sur le Spark qui exécute le modèle. Vous pouvez toujours envoyer vos questions via le premier Spark en précisant cet identifiant.
 
 ## Participer à la bêta
 

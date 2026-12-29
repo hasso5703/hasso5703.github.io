@@ -35,7 +35,7 @@ Choose one Spark as the controller. For two Sparks, pair it with one other machi
 
 ## Pair first, then approve control
 
-1. Give each Spark a different name. Check [the connection requirements](https://github.com/hasso5703/alzeo/blob/v1.75.0/docs/pair.md#before-you-start) and set up SSH from the controller to each peer. Allow TCP port 30002 in both directions on your trusted network.
+1. Give each Spark a different name. Check [the connection requirements](https://github.com/hasso5703/alzeo/blob/v1.75.0/docs/pair.md#before-you-start) and make sure you can sign in to each peer over SSH from the controller without a prompt. Allow TCP port 30002 in both directions on your trusted network.
 2. On the controller, choose **Multi-Spark → Pair a Spark**. Enter the other Spark’s IPv4 address. Choose **Copy command** and run it in a terminal on the controller. Pairing lets the machines route requests to each other.
 3. Choose **Enable controls** in both cockpits. On the controller, choose **Request control** on the other machine’s card.
 4. Compare the eight characters in both cockpits. If they match and you trust everyone with access to the controller, choose **Allow control** on the other Spark. Repeat steps 2 to 4 for each additional machine.
@@ -49,6 +49,8 @@ Approval works in one direction. It ends after four hours, 256 changes or a rest
 Select Qwen on the first card and Mistral 5 Nano on the second. Choose **Review changes**, check the models and request counts, then apply. Once each card says **Ready**, check **Now** on both machines.
 
 From your client, use the controller’s proxy and the two distinct model IDs returned by `GET /v1/models`. Send a short prompt to each and check **Traffic** on the intended machines. A mistyped model ID can fall back to the local model.
+
+**If only the other Sparks have models loaded**, the controller returns HTTP 503 for `GET /v1/models`. Get the model ID from each Spark that has a model running. You can still send a prompt with that ID through the controller.
 
 ## Help test the beta
 
