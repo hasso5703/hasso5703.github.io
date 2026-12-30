@@ -103,7 +103,7 @@ An engine that earlyoom killed shows in `journalctl -u earlyoom` (exit -15, no t
 
 Linux keeps recently read files in RAM. If **Free now** is low but **MemAvailable** is still comfortable, you can usually let Linux reuse that memory as needed.
 
-If a load ran short of memory, Alzeo v1.77.0 adds a manual check. With GPU lanes stopped and no action running, select **Machine → Check model cache**. If a model appears, review its name and cached size. **Release pages** asks Linux to release clean cached pages for that model. Compare the readings before and after. The files stay on disk and the next load may take longer. The check skips models with a hard-linked weight file.
+If a load ran short of memory, Alzeo v1.77.0 adds a manual check. Wait for GPU work and any running actions to finish. Stop GPU lanes and both CPU embedding lanes, then select **Machine → Check model cache**. If a model appears, review its name and cached size. **Release pages** asks Linux to release clean cached pages for that model. Compare the readings before and after. The files stay on disk and the next load may take longer. The check skips models with a hard-linked weight file.
 
 After a memory guard stop, a card may suggest this check once available memory recovers. **Review** opens the setting without changing it. The [cockpit guide](https://github.com/hasso5703/alzeo/blob/main/docs/cockpit.md#machine-suggestions) explains when each suggestion appears, including clock limits when the GPU stays hot.
 
