@@ -6,25 +6,27 @@ title: "Une API compatible OpenAI sur DGX Spark : Open WebUI, Cursor, SDK"
 description: "Reliez Open WebUI, Cursor, Continue, Zed ou le SDK OpenAI à votre DGX Spark avec une adresse sur le port 30001 et une clé API."
 h1: "Une API compatible OpenAI sur un DGX Spark"
 published: "2026-10-26"
-updated: "2026-12-29"
+updated: "2026-12-30"
 answer: "Configurez le client avec l’adresse <code>http://&lt;your-spark&gt;:30001/v1</code> et la clé API de la machine. Consultez <code>GET /v1/models</code> pour connaître le nom du modèle actif."
 faq:
   - q: "Quelle URL de base donner à Open WebUI pour un DGX Spark ?"
-    a: "OPENAI_API_BASE_URL=http://&lt;your-spark&gt;:30001/v1, avec la clé API de la machine. La découverte des modèles par GET /v1/models répond à travers le proxy."
+    a: "Utilisez http://&lt;your-spark&gt;:30001/v1 et la clé API du Spark. Le proxy renvoie la liste des modèles via GET /v1/models."
   - q: "Quel nom de modèle mon client doit-il envoyer ?"
-    a: "Utilisez le nom du modèle actif, par exemple qwen3.8-27b pour la 27B. Sur une machine seule, un autre nom ne charge pas un autre modèle."
-  - q: "La machine parle-t-elle aussi l'API Anthropic ?"
+    a: "Utilisez l’identifiant exact, par exemple qwen3.8-27b. Sur des Spark associés, cet identifiant peut diriger la requête vers une autre machine. Un nom inconnu peut aboutir au modèle local."
+  - q: "Alzeo prend-il aussi en charge l’API Anthropic ?"
     a: "Oui. Le même port sert la route Anthropic, /v1/messages, qu'utilise Claude Code."
   - q: "Ai-je besoin d'une clé API ?"
     a: "Oui. Le proxy vérifie la clé avant de lire le corps d'une requête, et une requête sans clé reçoit une réponse 401. Les routes de santé et de métriques restent ouvertes."
   - q: "Puis-je joindre le moteur directement sur le port 30000 ?"
-    a: "Seulement depuis la machine elle-même : depuis la v1.17, le moteur écoute sur 127.0.0.1. Les clients se connectent au proxy sur 30001, qui ajoute des keepalives et refuse ce qui ferait tomber le moteur."
+    a: "Uniquement depuis le Spark lui-même. Le moteur écoute sur 127.0.0.1. Pour accéder à votre modèle depuis un autre appareil, utilisez le proxy sur le port 30001."
 sources:
   - label: "Routage des noms de modèles"
-    href: "https://github.com/hasso5703/alzeo/blob/v1.73.11/servers/keepalive-proxy.py#L6288-L6321"
+    href: "https://github.com/hasso5703/alzeo/blob/v1.76.0/servers/keepalive-proxy.py#L6299-L6331"
   - label: "docs/clients.md, clients standard compatibles OpenAI"
-    href: "https://github.com/hasso5703/alzeo/blob/main/docs/clients.md"
+    href: "https://github.com/hasso5703/alzeo/blob/v1.76.0/docs/clients.md"
 related:
+  - label: "Piloter plusieurs DGX Spark"
+    href: "/fr/guides/multi-spark-dgx-spark/"
   - label: "Mistral 5 Nano avec Codex CLI"
     href: "/fr/guides/mistral-5-nano-on-dgx-spark/"
   - label: "Claude Code avec un modèle local sur un DGX Spark"
@@ -35,22 +37,22 @@ related:
 
 ## Quelles sont l'URL de base et la clé ?
 
-```bash
+```text
 base_url = http://<your-spark>:30001/v1
 api_key  = the API key the installer created on the box
 ```
 
 Le proxy du port 30001 expose les routes OpenAI `/v1/chat/completions`, `/v1/completions` et `/v1/models`, ainsi que la route Anthropic `/v1/messages`. Codex CLI utilise la route OpenAI `/v1/responses` avec Nano.
 
-Pour [Codex CLI sur Nano](/fr/guides/mistral-5-nano-on-dgx-spark/), envoyez l’historique texte complet avec `"store": false`. Le nom `mistral-5-nano` est recommandé. Sur une machine seule qui sert Nano, le proxy peut remplacer un autre nom par celui du modèle actif avant d’adapter la requête. Si deux machines sont appairées, le nom peut diriger la requête vers l’autre machine.
+Pour [Codex CLI sur Nano](/fr/guides/mistral-5-nano-on-dgx-spark/), envoyez l’historique texte complet avec `"store": false`. Le nom `mistral-5-nano` est recommandé. Sur une machine seule qui sert Nano, le proxy peut remplacer un autre nom par celui du modèle actif avant d’adapter la requête. Si deux machines sont associées, le nom peut diriger la requête vers l’autre machine.
 
 ## Comment connecter Open WebUI ?
 
-Réglez `OPENAI_API_BASE_URL=http://<your-spark>:30001/v1` et la clé comme ci-dessus. La découverte des modèles par `GET /v1/models` répond à travers le proxy : la lane qui sert apparaît donc comme un modèle.
+Réglez `OPENAI_API_BASE_URL=http://<your-spark>:30001/v1` et saisissez la clé du Spark. Open WebUI peut alors demander au proxy la liste des modèles via `GET /v1/models`.
 
 ## Comment connecter Cursor, Continue ou Zed ?
 
-Utilisez leur fournisseur OpenAI avec la même URL de base et la même clé. Pour les requêtes avec des images, le proxy compte les jetons de chaque image à partir de l'en-tête de l'image elle-même et de la géométrie de l'encodeur de vision.
+Choisissez le fournisseur compatible OpenAI et indiquez la même URL de base et la même clé. Pour commencer, essayez une courte demande de texte avec l’identifiant exact du modèle.
 
 ## Et le SDK OpenAI ?
 
@@ -73,12 +75,16 @@ Le proxy maintient la connexion pendant que le modèle lit une longue consigne. 
 
 ## Que signifie `reasoning_loop` ?
 
-Alzeo a interrompu une requête parce que Mistral 5 Nano répétait son raisonnement. Le modèle reste chargé. Vérifiez ce qui a déjà été fait, en particulier les écritures de fichiers et les appels d’outils. Envoyez ensuite un seul message dans la même session.
+Alzeo a interrompu une requête après avoir détecté une longue répétition dans le raisonnement du modèle. Le modèle reste chargé. Vérifiez ce qui a déjà été fait, en particulier les écritures de fichiers et les appels d’outils. Envoyez ensuite un seul message dans la même session.
 
 > Reprends au dernier résultat vérifié. Essaie une autre approche et évite de refaire les actions terminées.
 
-Depuis la v1.74.0, ce [contrôle](https://github.com/hasso5703/alzeo/blob/v1.74.0/docs/clients.md#when-a-client-reports-a-reasoning-loop) est actif par défaut pour les flux Nano compatibles sur `/v1/chat/completions` et `/v1/messages`. Il nécessite un canal de raisonnement distinct. L’analyse cesse dès le début de la réponse visible ou d’un appel d’outil. Les répétitions courtes et les reformulations peuvent passer inaperçues. Le proxy ne relance jamais la requête. Les sessions Codex CLI sur `/v1/responses` restent hors du périmètre.
+Dans la v1.76.0, le [garde anti-boucle](https://github.com/hasso5703/alzeo/blob/v1.76.0/docs/clients.md#which-streams-can-stop) est actif par défaut pour les réponses en streaming de `/v1/chat/completions` sur les 17 lanes de texte. Sur `/v1/messages`, il couvre les 11 lanes qui utilisent un autre moteur que SGLang. Le modèle doit envoyer son raisonnement séparément. L’analyse cesse dès le début de la réponse visible ou d’un appel d’outil. Les répétitions courtes et les reformulations peuvent passer inaperçues. Une répétition volontaire peut aussi déclencher le garde.
 
-## Quels clients sont mesurés, et lesquels sont configurés ?
+Le proxy ne relance jamais la requête. Les réponses sans flux et la route `/v1/responses`, utilisée notamment par Codex CLI, restent hors du périmètre. Chaque client gère ses propres tentatives. Au démarrage, le lanceur Claude local désactive la relance sans streaming si la liste des modèles ou la sélection explicite contient un modèle compatible avec le garde sur Messages. Cette règle s’applique à toute la session, y compris si le modèle est sur un Spark associé. Si la boucle revient, vérifiez la tâche et son contexte avant de continuer.
 
-Claude Code et opencode sont mesurés sur la machine de référence. Open WebUI, Cursor, Continue et Zed sont configurés avec les champs OpenAI standard de leurs éditeurs, et ne sont pas mesurés ici. Si l'un d'eux contredit cette page, c'est un ticket box-report avec le corps exact de la requête du client qui la fera évoluer.
+Pour désactiver les interruptions, définissez `ALZEO_REASONING_GUARD=off` dans le service du proxy. Pour rétablir le comportement par défaut, retirez ce réglage. Après chaque modification, redémarrez le proxy au repos sur le Spark qui sert le modèle.
+
+## Quels clients avons-nous testés ?
+
+Nous avons testé Claude Code, OpenCode et Mistral Vibe CLI avec Nano sur un GB10. Les exemples pour Open WebUI, Cursor, Continue et Zed utilisent leurs champs OpenAI standard. Pour signaler un écart, indiquez la version du client, le point d’accès et un exemple minimal avec des données fictives. Omettez les clés, les requêtes privées et les journaux.
