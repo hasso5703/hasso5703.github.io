@@ -5,7 +5,7 @@ title: "DGX Spark freezes when loading a model: the unified-memory trap"
 description: "SGLang misses 25-40 GB of transient allocations on a DGX Spark, and a pool pushed to zero freezes it. Why it happens, how to see it coming and how to avoid it."
 h1: "Why does my DGX Spark freeze when a model loads?"
 published: "2026-10-26"
-updated: "2026-12-07"
+updated: "2026-12-30"
 answer: "On a GB10, SGLang's memory accounting does not see <strong>25-40 GB</strong> of transient allocations (the flashinfer fp8 autotuner and CUDA graph capture), so a memory fraction set too high can drive host available memory to zero and take SSH down with it until a power cycle. The installer pins the 27B at <strong>0.76</strong> in its default 1M mode, with the autotuner disabled (0.80 was measured crashing under 3 concurrent requests), which leaves <strong>21.30 GiB</strong> of GPU-side headroom after graph capture, and adds a start guard and a 3 GiB memory floor."
 faq:
   - q: "Why does SSH stop answering on my DGX Spark while a model loads?"
@@ -15,9 +15,9 @@ faq:
   - q: "Does docker --memory stop a DGX Spark from running out of memory?"
     a: "No. It bounds host RSS, but the cgroup does not see CUDA unified allocations: at fraction 0.76 the container held 7.15 GiB of its 100 GiB while the engine generated. The memory fraction is the real guard."
   - q: "Are NVRM NV_ERR_NO_MEMORY lines in the kernel log a sign of a coming freeze?"
-    a: "Not by themselves. The reference box logged 4,286 of them in three weeks, two thirds during ordinary engine boots, and the engine's own allocations still succeed. Host MemAvailable is the number to watch."
+    a: "A single refusal does not predict a freeze. Check that the model responds and MemAvailable recovers. Investigate if refusals continue during requests."
   - q: "What does the cockpit's memory floor do?"
-    a: "When host MemAvailable drops under 3 GiB while requests are running, the cockpit aborts every generation in flight, never twice within 60 s and never when nothing runs. COCKPIT_MEM_FLOOR_GIB sets the threshold."
+    a: "When requests are running and available memory falls below the floor, the cockpit asks to stop them. It waits at least 60 seconds between attempts. The default is 3 GiB, or 2 GiB with DeepSeek V4.1."
   - q: "Why does my engine wait instead of starting after a crash?"
     a: "The start guard holds it while what is left of an engine holds more than 2 GiB of GPU memory, or the driver keeps more than 16 GiB that no process accounts for. systemd tries again every 15 s, and the lane starts by itself once the memory is back."
 sources:
@@ -88,16 +88,24 @@ systemd tries again 15 s later, so the lane starts by itself once the memory is 
 
 ## How do I see a DGX Spark freeze coming?
 
-Watch host `MemAvailable` in `/proc/meminfo`, not RSS. The cockpit, installed by default, reads it and carries a memory floor: when `MemAvailable` drops under 3 GiB while requests are running, it aborts every generation in flight, never twice within 60 s and never when nothing runs (`COCKPIT_MEM_FLOOR_GIB` sets the threshold).
+Watch `MemAvailable` in `/proc/meminfo` on the Spark. If it falls below the floor while requests are running, the cockpit asks to stop them. It waits at least 60 seconds between attempts. The default is 3 GiB (`COCKPIT_MEM_FLOOR_GIB`), or 2 GiB while DeepSeek V4.1 is serving (`COCKPIT_DS4_MEM_FLOOR_GIB`). When the proxy cuts a generation at the memory floor, it rejects new generations for 60 seconds by default. If memory stays low, that pause can last up to five minutes in total.
 
-Long prompts can push it too. On the flash lane as release v1.5 served it (2026-08-29), a 177K-token prompt took `MemAvailable` down to 0.8 GiB while the process RSS stayed at 5.7 GiB. That is why the proxy caps one prompt on that lane. The engine has trimmed that growth since v1.8, and v1.10.2 measured 1.52 GiB of host headroom spent on a 249,500-token prompt.
+Long prompts can also reduce `MemAvailable`. On the flash lane as release v1.5 served it (2026-08-29), a 177K-token prompt took `MemAvailable` down to 0.8 GiB while the process RSS stayed at 5.7 GiB. That is why the proxy caps one prompt on that lane. The engine has trimmed that growth since v1.8, and v1.10.2 measured 1.52 GiB of host headroom spent on a 249,500-token prompt.
 
-Two things look alarming and are not:
+Two common observations are worth checking in context.
 
-- `NVRM: ... NV_ERR_NO_MEMORY` lines in the kernel log are routine on GB10: 4,286 on the reference box in three weeks, two thirds during ordinary engine boots. The cockpit counts them as "GPU driver refused N allocations at the edge of memory" and takes no action.
+- A driver allocation refusal (`NV_ERR_NO_MEMORY`) can occur during a successful load. Check that the engine becomes ready and available memory recovers. If refusals continue during requests or the engine exits, inspect its logs before increasing the load.
 - While an engine serves, a new CUDA context (another GPU program starting) can fail with `CUDA_ERROR_OUT_OF_MEMORY` while `MemAvailable` reads 15 to 19 GiB. The truly free memory is then about 1 GiB with no free block of 2 MiB or more, and the engine's own allocations still succeed.
 
 An engine that earlyoom killed shows in `journalctl -u earlyoom` (exit -15, no traceback).
+
+## Should I release the model file cache?
+
+Linux keeps recently read files in RAM. If **Free now** is low but **MemAvailable** is still comfortable, you can usually let Linux reuse that memory as needed.
+
+If a load ran short of memory, Alzeo v1.77.0 adds a manual check. With GPU lanes stopped and no action running, select **Machine → Check model cache**. If a model appears, review its name and cached size. **Release pages** asks Linux to release clean cached pages for that model. Compare the readings before and after. The files stay on disk and the next load may take longer. The check skips models with a hard-linked weight file.
+
+After a memory guard stop, a card may suggest this check once available memory recovers. **Review** opens the setting without changing it. The [cockpit guide](https://github.com/hasso5703/alzeo/blob/main/docs/cockpit.md#machine-suggestions) explains when each suggestion appears, including clock limits when the GPU stays hot.
 
 ## Can a model's boot dip memory even at a safe setting?
 

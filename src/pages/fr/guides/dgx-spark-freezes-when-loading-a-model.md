@@ -6,7 +6,7 @@ title: "DGX Spark figé au chargement d'un modèle : la mémoire unifiée"
 description: "Sur DGX Spark, SGLang ne voit pas 25 à 40 Go d'allocations transitoires, et un pool poussé à zéro le fige. Pourquoi, comment le voir venir et comment l'éviter."
 h1: "Pourquoi mon DGX Spark se fige-t-il au chargement d'un modèle ?"
 published: "2026-10-26"
-updated: "2026-12-07"
+updated: "2026-12-30"
 answer: "Sur un GB10, la comptabilité mémoire de SGLang ne voit pas <strong>25 à 40 Go</strong> d'allocations transitoires (l'autotuner fp8 de flashinfer et la capture des graphes CUDA) : une fraction mémoire réglée trop haut peut donc faire tomber à zéro la mémoire disponible de l'hôte et emporter SSH avec elle, jusqu'à un redémarrage électrique. L'installeur épingle la 27B à <strong>0,76</strong> dans son mode 1M par défaut, avec l'autotuner désactivé (à 0,80, un plantage a été mesuré sous 3 requêtes simultanées), ce qui laisse <strong>21,30 Gio</strong> de marge côté GPU après la capture des graphes, et il ajoute une garde de démarrage et un plancher mémoire de 3 Gio."
 faq:
   - q: "Pourquoi SSH cesse-t-il de répondre sur mon DGX Spark pendant qu'un modèle se charge ?"
@@ -16,9 +16,9 @@ faq:
   - q: "L'option docker --memory empêche-t-elle un DGX Spark de manquer de mémoire ?"
     a: "Non. Elle borne la mémoire RSS de l'hôte, mais le cgroup ne voit pas les allocations unifiées de CUDA : à la fraction 0,76, le conteneur occupait 7,15 Gio de ses 100 Gio pendant que le moteur générait. La fraction mémoire est la vraie garde."
   - q: "Les lignes NVRM NV_ERR_NO_MEMORY du journal du noyau annoncent-elles un gel à venir ?"
-    a: "Pas à elles seules. La machine de référence en a journalisé 4 286 en trois semaines, dont deux tiers pendant des démarrages ordinaires du moteur, et les allocations du moteur lui-même réussissent toujours. Le MemAvailable de l'hôte est le chiffre à surveiller."
+    a: "Un refus isolé ne suffit pas à prévoir un gel. Vérifiez que le modèle répond et que MemAvailable se rétablit. Des refus répétés pendant les requêtes méritent un examen."
   - q: "Que fait le plancher mémoire du cockpit ?"
-    a: "Quand le MemAvailable de l'hôte passe sous 3 Gio alors que des requêtes s'exécutent, le cockpit interrompt toutes les générations en cours, jamais deux fois en 60 s et jamais quand rien ne tourne. COCKPIT_MEM_FLOOR_GIB fixe le seuil."
+    a: "Si des requêtes sont en cours et que la mémoire disponible passe sous le seuil, le cockpit demande de les interrompre. Il attend au moins 60 secondes entre deux tentatives. Par défaut, le seuil est de 3 Gio, ou 2 Gio avec DeepSeek V4.1."
   - q: "Pourquoi mon moteur attend-il au lieu de démarrer après un plantage ?"
     a: "La garde de démarrage le retient tant que ce qui reste d'un moteur occupe plus de 2 Gio de mémoire GPU, ou que le pilote garde plus de 16 Gio qui ne sont attribués à aucun processus. systemd réessaie toutes les 15 s, et la lane démarre d'elle-même une fois la mémoire revenue."
 sources:
@@ -89,16 +89,24 @@ systemd réessaie 15 s plus tard : la lane démarre donc d'elle-même une fois
 
 ## Comment voir venir un gel du DGX Spark ?
 
-Surveillez le `MemAvailable` de l'hôte dans `/proc/meminfo`, pas la mémoire RSS. Le cockpit, installé par défaut, le lit et applique un plancher mémoire : quand `MemAvailable` passe sous 3 Gio alors que des requêtes s'exécutent, il interrompt toutes les générations en cours, jamais deux fois en 60 s et jamais quand rien ne tourne (`COCKPIT_MEM_FLOOR_GIB` fixe le seuil).
+Surveillez `MemAvailable` dans `/proc/meminfo` sur le Spark. Si cette valeur passe sous le seuil pendant des requêtes, le cockpit demande leur interruption. Il attend au moins 60 secondes entre deux tentatives. Le seuil par défaut est de 3 Gio (`COCKPIT_MEM_FLOOR_GIB`), ou de 2 Gio quand DeepSeek V4.1 sert les requêtes (`COCKPIT_DS4_MEM_FLOOR_GIB`). Si le proxy interrompt une génération à cause de ce seuil, il refuse par défaut les nouvelles générations pendant 60 secondes. Si la mémoire reste sous le seuil, cette pause peut durer jusqu'à cinq minutes au total.
 
-Les longs prompts peuvent le faire baisser eux aussi. Sur la lane flash telle que la version v1.5 la servait (2026-08-29), un prompt de 177K jetons a fait descendre `MemAvailable` à 0,8 Gio alors que la mémoire RSS du processus restait à 5,7 Gio. C'est pourquoi le proxy plafonne chaque prompt sur cette lane. Le moteur a réduit cette croissance depuis la v1.8, et la v1.10.2 a mesuré 1,52 Gio de marge de l'hôte consommés par un prompt de 249 500 jetons.
+Les longs prompts peuvent aussi faire baisser `MemAvailable`. Sur la lane flash telle que la version v1.5 la servait (2026-08-29), un prompt de 177K jetons a fait descendre `MemAvailable` à 0,8 Gio alors que la mémoire RSS du processus restait à 5,7 Gio. C'est pourquoi le proxy plafonne chaque prompt sur cette lane. Le moteur a réduit cette croissance depuis la v1.8, et la v1.10.2 a mesuré 1,52 Gio de marge de l'hôte consommés par un prompt de 249 500 jetons.
 
-Deux choses paraissent alarmantes et ne le sont pas :
+Deux observations courantes sont à vérifier dans leur contexte.
 
-- Les lignes `NVRM: ... NV_ERR_NO_MEMORY` du journal du noyau sont courantes sur GB10 : 4 286 sur la machine de référence en trois semaines, dont deux tiers pendant des démarrages ordinaires du moteur. Le cockpit les compte sous la forme « GPU driver refused N allocations at the edge of memory » et n'entreprend rien.
+- Une ligne `NV_ERR_NO_MEMORY` signale un refus d'allocation du pilote. Cela peut arriver pendant un chargement réussi. Vérifiez que le moteur devient prêt et que la mémoire disponible se rétablit. Si les refus se poursuivent pendant les requêtes ou que le moteur s'arrête, examinez les journaux avant d'augmenter la charge.
 - Pendant qu'un moteur sert, un nouveau contexte CUDA (un autre programme GPU qui démarre) peut échouer avec `CUDA_ERROR_OUT_OF_MEMORY` alors que `MemAvailable` indique 15 à 19 Gio. La mémoire réellement libre est alors d'environ 1 Gio, sans aucun bloc libre de 2 Mio ou plus, et les allocations du moteur lui-même réussissent toujours.
 
 Un moteur tué par earlyoom apparaît dans `journalctl -u earlyoom` (code de sortie -15, sans trace d'appels).
+
+## Faut-il libérer le cache de fichiers du modèle ?
+
+Linux garde en RAM des copies des fichiers récemment lus. Quand **Free now** est bas mais que **MemAvailable** reste confortable, vous pouvez généralement laisser Linux réutiliser cette mémoire à la demande.
+
+Depuis Alzeo v1.77.0, vous pouvez vérifier le cache après un manque de mémoire au chargement. Une fois les lanes GPU arrêtées et les actions terminées, choisissez **Machine → Check model cache**. Si un modèle est proposé, vérifiez son nom et la quantité en cache. **Release pages** demande à Linux de libérer les pages propres en cache de ce modèle. Comparez les valeurs avant et après. Les fichiers restent sur le disque et le prochain chargement peut prendre plus de temps. La vérification ignore les modèles dont un fichier de poids possède plusieurs liens physiques.
+
+Après un arrêt par la protection mémoire, une carte peut proposer cette vérification lorsque la mémoire s'est rétablie. **Review** ouvre le réglage sans rien modifier. [Le guide du cockpit](https://github.com/hasso5703/alzeo/blob/main/docs/cockpit.md#machine-suggestions) détaille les conditions de chaque suggestion, y compris les limites de fréquence quand le GPU reste chaud.
 
 ## Le démarrage d'un modèle peut-il creuser la mémoire même avec un réglage sûr ?
 
