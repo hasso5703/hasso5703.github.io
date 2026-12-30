@@ -108,6 +108,8 @@ Depuis Alzeo v1.77.0, vous pouvez vérifier le cache après un manque de mémoir
 
 Après un arrêt par la protection mémoire, une carte peut proposer cette vérification lorsque la mémoire s'est rétablie. **Review** ouvre le réglage sans rien modifier. [Le guide du cockpit](https://github.com/hasso5703/alzeo/blob/main/docs/cockpit.md#machine-suggestions) détaille les conditions de chaque suggestion, y compris les limites de fréquence quand le GPU reste chaud.
 
+**Vous manquez de place sur le SSD ?** Dans **Library**, supprimer les anciennes révisions proposées efface des fichiers du disque. Vérifiez les noms et le gain estimé avant de confirmer. Pour conserver toutes les révisions d’un dépôt, ajoutez son identifiant `auteur/modèle` à `~/.config/qwen38/library-keep`. Depuis la [v1.77.1](https://github.com/hasso5703/alzeo/releases/tag/v1.77.1), cette protection s’applique aussi au nettoyage groupé. Si la sélection a changé, vérifiez la nouvelle liste.
+
 ## Le démarrage d'un modèle peut-il creuser la mémoire même avec un réglage sûr ?
 
 Oui, et la lane Qwen3.8 Flash-Next FP4-Local l'a montré. À chacun de ses douze démarrages des 2026-10-19 et 20, `MemAvailable` est tombé entre 0,5 et 3,5 Gio, et au dernier il est passé de 37 à 1,05 Gio en 8 secondes. Le cache de l'allocateur de PyTorch grossissait pendant la préparation des poids, et sur un GB10 ce cache est la mémoire de la machine. L'unité fixe désormais à l'allocateur un plafond mémoire et un seuil de ramasse-miettes. Avec ce réglage, deux démarrages ont atteint leur point bas à 19,1 et 18,7 Gio, et sur quatre démarrages ultérieurs, relevés toutes les 0,2 ou 0,5 s, il est resté à 11,7 Gio ou plus : le réglage supprime le creux.

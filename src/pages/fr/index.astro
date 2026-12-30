@@ -277,13 +277,13 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="section" aria-labelledby="proof-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="proof-h">Prouvé avant chaque sortie</h2>
+        <h2 id="proof-h">Alzeo en chiffres</h2>
       </div>
       <div class="proof">
-        <div><div class="big">181</div><p>versions depuis le {SITE.firstRelease}, chacune avec ses notes</p></div>
-        <div><div class="big">57</div><p>étapes de CI que chaque version passe sur GitHub</p></div>
-        <div><div class="big">32 sur 32</div><p>vérifications avec de vrais clients sur les lanes&nbsp;: 8 clients sur 4 lanes</p></div>
-        <div><div class="big">24&nbsp;877</div><p>vues du fil du projet sur le forum de NVIDIA</p></div>
+        <div><div class="big">200+</div><p>versions avec des <a href={SITE.repo + '/releases'}>notes de publication</a> sur GitHub</p></div>
+        <div><div class="big">1M</div><p>de jetons de <a href="/fr/guides/dgx-spark-1m-token-context/#quels-modèles-servent-un-contexte-de-1m-de-jetons-sur-un-dgx-spark">contexte</a> avec Qwen4 35B-A3B sur une machine de 128 Go</p></div>
+        <div><div class="big">17</div><p>lanes texte avec <a href="/fr/guides/openai-compatible-api-dgx-spark/#que-signifie-reasoning_loop">détection des boucles</a> quand le flux Chat sépare le raisonnement</p></div>
+        <div><div class="big">8</div><p>clients testés sur six lanes dans les <a href={SITE.repo + '/releases/tag/v1.71.0'}>essais de la v1.71.0</a></p></div>
       </div>
       <ul class="cited">
         <li><a href="https://kevinwelter.com/en/blog/qwen-3-8-lokal">Le récit de Kevin Welter</a>, qui fait tourner Qwen3.8 sur un DGX Spark, suit cette recette.</li>

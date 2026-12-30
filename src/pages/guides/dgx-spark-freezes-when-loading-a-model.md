@@ -107,6 +107,8 @@ If a load ran short of memory, Alzeo v1.77.0 adds a manual check. Wait for GPU w
 
 After a memory guard stop, a card may suggest this check once available memory recovers. **Review** opens the setting without changing it. The [cockpit guide](https://github.com/hasso5703/alzeo/blob/main/docs/cockpit.md#machine-suggestions) explains when each suggestion appears, including clock limits when the GPU stays hot.
 
+**Need space on the SSD?** In **Library**, deleting stray revisions removes files from disk. Check the names and estimated space before confirming. To keep every revision of a repository, add its `owner/model` name to `~/.config/qwen38/library-keep`. Since [v1.77.1](https://github.com/hasso5703/alzeo/releases/tag/v1.77.1), this also protects it during grouped cleanup. If the selection has changed, review the new scan.
+
 ## Can a model's boot dip memory even at a safe setting?
 
 Yes, and the Qwen3.8 Flash-Next FP4-Local lane showed it. In each of its twelve boots on 2026-10-19 and 20, `MemAvailable` fell to between 0.5 and 3.5 GiB, and at the last one it went from 37 to 1.05 GiB in 8 seconds. PyTorch's allocator cache grew while the weights were prepared, and on a GB10 that cache is the machine's memory. The unit now sets the allocator a memory ceiling and a garbage-collection threshold. With it, two boots bottomed out at 19.1 and 18.7 GiB, and in four later boots, read every 0.2 or 0.5 s, it stayed at 11.7 GiB or more: the setting ends the dip.

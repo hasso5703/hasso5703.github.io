@@ -262,13 +262,13 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="section" aria-labelledby="proof-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="proof-h">Proven before it ships</h2>
+        <h2 id="proof-h">Alzeo in numbers</h2>
       </div>
       <div class="proof">
-        <div><div class="big">181</div><p>releases since {SITE.firstRelease}, each with its notes</p></div>
-        <div><div class="big">57</div><p>CI steps every release passes on GitHub</p></div>
-        <div><div class="big">32 of 32</div><p>real-client checks across the lanes: 8 clients on 4 lanes</p></div>
-        <div><div class="big">24,877</div><p>views of the project's thread on NVIDIA's forum</p></div>
+        <div><div class="big">200+</div><p>versions with <a href={SITE.repo + '/releases'}>release notes</a> on GitHub</p></div>
+        <div><div class="big">1M</div><p><a href="/guides/dgx-spark-1m-token-context/#which-models-serve-a-1m-token-context-on-a-dgx-spark">tokens of context</a> with Qwen4 35B-A3B on a 128 GB machine</p></div>
+        <div><div class="big">17</div><p>text lanes with a <a href="/guides/openai-compatible-api-dgx-spark/#what-does-reasoning_loop-mean">loop guard</a> for Chat streams that separate reasoning</p></div>
+        <div><div class="big">8</div><p>clients tested on six lanes in the <a href={SITE.repo + '/releases/tag/v1.71.0'}>v1.71.0 checks</a></p></div>
       </div>
       <ul class="cited">
         <li><a href="https://kevinwelter.com/en/blog/qwen-3-8-lokal">Kevin Welter's write-up</a> of running Qwen3.8 on a DGX Spark follows this recipe.</li>
