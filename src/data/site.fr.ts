@@ -8,7 +8,7 @@ const fr = {
     "Alzeo est un installeur open source qui transforme un NVIDIA DGX Spark, ou toute machine GB10 (ASUS, Dell, HP, " +
     "Lenovo, MSI, GIGABYTE, Acer), en serveur d'IA privé, en une seule commande : des lanes de modèles mesurées, " +
     'les API OpenAI et Anthropic, et un cockpit local.',
-  privacy: 'Aucun prompt, aucune image, aucune vidéo ne quitte la machine.',
+  privacy: 'Vos modèles tournent en local sur votre Spark.',
   referenceBox: 'un ASUS Ascent GX10 de 128 Go',
 };
 

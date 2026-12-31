@@ -10,7 +10,7 @@ export const SITE = {
     'Alzeo is an open-source installer that turns an NVIDIA DGX Spark, or any GB10 machine ' +
     '(ASUS, Dell, HP, Lenovo, MSI, GIGABYTE, Acer), into a private AI server in one command: measured ' +
     'model lanes, OpenAI and Anthropic APIs, and a local cockpit.',
-  privacy: 'No prompt, image or video leaves the box.',
+  privacy: 'Your Spark runs the models locally.',
   version: 'v1.78.0',            // the last release (gh release list -R hasso5703/alzeo)
   versionDate: '2026-12-31',
   // The pages and guides with no date of their own were read whole against checkedVersion on `checked`. A page read

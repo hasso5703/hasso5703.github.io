@@ -19,8 +19,8 @@ const description =
 const faq = [
   {
     q: 'Does anything leave the box?',
-    a: 'No prompt, image or video leaves the box. The installer downloads the pinned engine images and model weights, ' +
-      'and the cockpit asks GitHub whether a newer release exists. Every request you send is answered on the machine itself.',
+    a: 'The Spark processes prompts, images, video and Alzeo Live speech locally. The installer downloads the pinned engine images and model weights, ' +
+      'and the cockpit asks GitHub whether a newer release exists. Live setup downloads missing components. Tools can contact other services when allowed by your OpenCode settings or an on-screen approval.',
   },
   {
     q: 'Which machines does it run on?',
@@ -245,6 +245,8 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
       <div class="section-head">
         <h2 id="cockpit-h">Drive it from a laptop or a phone</h2>
         <p>The cockpit is installed by default. It shows what holds the memory, loads a lane with one button and runs a coding agent in the browser.</p>
+        <p><a href="/guides/alzeo-live-dgx-spark/">Talk to OpenCode with Alzeo Live (beta)</a>.
+          Ask about progress or change a task while it runs. The microphone is on your computer, and Mistral 5 Nano runs on the Spark.</p>
       </div>
       <div class="shots">
         <figure>

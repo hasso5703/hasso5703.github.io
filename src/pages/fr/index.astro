@@ -27,9 +27,9 @@ const description =
 const faq = [
   {
     q: 'Quelque chose quitte-t-il la machine ?',
-    a: "Aucun prompt, aucune image, aucune vidéo ne quitte la machine. L'installeur télécharge les images de moteur et " +
-      'les poids de modèles épinglés, et le cockpit demande à GitHub si une version plus récente existe. Chaque requête ' +
-      'que vous envoyez reçoit sa réponse sur la machine elle-même.',
+    a: "Le Spark traite vos prompts, vos images, vos vidéos et votre voix dans Alzeo Live en local. L'installeur télécharge les images de moteur et " +
+      'les poids de modèles épinglés, et le cockpit demande à GitHub si une version plus récente existe. Live télécharge les composants qui lui manquent. Les outils de l’agent ' +
+      'peuvent contacter des services externes si vos réglages OpenCode ou une validation à l’écran les y autorisent.',
   },
   {
     q: 'Sur quelles machines fonctionne-t-il ?',
@@ -259,6 +259,8 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
       <div class="section-head">
         <h2 id="cockpit-h">Pilotez-la depuis un ordinateur portable ou un téléphone</h2>
         <p>Le cockpit est installé par défaut. Il montre ce qui occupe la mémoire, charge une lane d'un seul bouton et fait tourner un agent de code dans le navigateur.</p>
+        <p><a href="/fr/guides/alzeo-live-dgx-spark/">Parlez à OpenCode avec Alzeo Live (bêta)</a>.
+          Demandez où en est le travail ou modifiez une consigne en cours de route. Le micro est sur votre ordinateur et Mistral 5 Nano tourne sur le Spark.</p>
       </div>
       <div class="shots">
         <figure>
