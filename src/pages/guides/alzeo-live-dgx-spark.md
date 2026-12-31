@@ -30,7 +30,7 @@ related:
 
 1. Open **Alzeo Live** below **Agent** in the cockpit. If Live shows a connection guide, follow the instructions in the next section first. In **Audio settings**, select **Test microphone**. Choose a language and listen to a sample voice.
 2. Leave **Project on this Spark** blank to work in `~/Alzeo Live`. For a project, choose a trusted folder you own under your home directory on the Spark. OpenCode can use tools there, including a terminal.
-3. Select **Start**. Review any downloads and model changes. If prompted, choose **Install and start** for missing components or **Switch and start** for a model change. Allow microphone access and wait for **Mic on**.
+3. Select **Start**. Review any downloads and model changes. If prompted, choose **Install and start** for missing components or **Switch and start** for a model change. After a long startup, select **Resume** if prompted. Allow microphone access and wait for **Mic on**.
 
 Try saying “Write the word violet in a new file called colour.txt.” Ask “What word did I ask for?” and compare the reply with the file. Check the transcript, especially names, numbers and paths.
 
@@ -50,4 +50,4 @@ Yes. Speak to interrupt a spoken answer. Ask about progress, change the instruct
 
 When OpenCode requests permission, select **Allow once** or **Deny** on screen. Saying “yes” does not grant permission. An approved tool can change files or contact other services.
 
-Select **End** to close the microphone. If work is active, choose whether to stop it too. You can review or delete a finished conversation in **Local history**.
+Select **End** to close the microphone. If work is active, choose whether to stop it too. Review conversations in **Local history**. To delete one, wait for the conversation and any tasks to finish.

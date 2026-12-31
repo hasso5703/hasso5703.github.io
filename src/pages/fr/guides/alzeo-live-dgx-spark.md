@@ -31,7 +31,7 @@ related:
 
 1. Dans le cockpit, ouvrez **Alzeo Live** juste après **Agent**. Si un guide de connexion apparaît, suivez d’abord les instructions de la section suivante. Dans **Réglages audio**, sélectionnez **Tester le micro**. Choisissez une langue et écoutez un extrait de la voix.
 2. Laissez **Projet sur ce Spark** vide pour travailler dans `~/Alzeo Live`. Pour un projet, choisissez un dossier de confiance qui vous appartient dans votre répertoire personnel sur le Spark. OpenCode peut y utiliser des outils, dont un terminal.
-3. Sélectionnez **Démarrer**. Vérifiez les téléchargements et les changements de modèle proposés. Si Live vous le propose, choisissez **Installer et démarrer** pour ajouter des composants ou **Basculer et démarrer** pour changer de modèle. Autorisez le micro et attendez que **Micro ouvert** s’affiche.
+3. Sélectionnez **Démarrer**. Vérifiez les téléchargements et les changements de modèle proposés. Si Live vous le propose, choisissez **Installer et démarrer** pour ajouter des composants ou **Basculer et démarrer** pour changer de modèle. Après un démarrage long, sélectionnez **Reprendre** si Live vous le demande. Autorisez le micro et attendez que **Micro ouvert** s’affiche.
 
 Essayez de dire « Écris le mot violet dans un nouveau fichier appelé colour.txt. » Demandez « Quel mot t’ai-je demandé ? » et comparez la réponse au contenu du fichier. Vérifiez la transcription, surtout les noms, les nombres et les chemins.
 
@@ -51,4 +51,4 @@ Oui. Prenez la parole pour interrompre la réponse parlée. Demandez où en est 
 
 Quand OpenCode demande une autorisation, sélectionnez **Autoriser une fois** ou **Refuser** à l’écran. Dire « oui » ne donne aucune autorisation. Un outil autorisé peut modifier des fichiers ou contacter des services externes.
 
-Sélectionnez **Terminer** pour fermer le micro. Si une tâche est en cours, vous pouvez aussi l’arrêter. Les échanges terminés sont consultables et effaçables dans **Historique local**.
+Sélectionnez **Terminer** pour fermer le micro. Si une tâche est en cours, vous pouvez aussi l’arrêter. Vous pouvez relire vos échanges dans **Historique local**. Pour en supprimer un, attendez que la conversation et les tâches en cours soient terminées.
