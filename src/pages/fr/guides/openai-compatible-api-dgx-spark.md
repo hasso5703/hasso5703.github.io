@@ -6,7 +6,7 @@ title: "Une API compatible OpenAI sur DGX Spark : Open WebUI, Cursor, SDK"
 description: "Reliez Open WebUI, Cursor, Continue, Zed ou le SDK OpenAI à votre DGX Spark avec une adresse sur le port 30001 et une clé API."
 h1: "Une API compatible OpenAI sur un DGX Spark"
 published: "2026-10-26"
-updated: "2026-12-30"
+updated: "2026-12-31"
 answer: "Configurez le client avec l’adresse <code>http://&lt;your-spark&gt;:30001/v1</code> et la clé API de la machine. Consultez <code>GET /v1/models</code> pour connaître le nom du modèle actif."
 faq:
   - q: "Quelle URL de base donner à Open WebUI pour un DGX Spark ?"
@@ -24,6 +24,8 @@ sources:
     href: "https://github.com/hasso5703/alzeo/blob/v1.76.0/servers/keepalive-proxy.py#L6299-L6331"
   - label: "docs/clients.md, clients standard compatibles OpenAI"
     href: "https://github.com/hasso5703/alzeo/blob/v1.76.0/docs/clients.md"
+  - label: "Tester le modèle dans le cockpit Alzeo"
+    href: "https://github.com/hasso5703/alzeo/blob/v1.78.0/README.md#first-local-answer"
 related:
   - label: "Piloter plusieurs DGX Spark"
     href: "/fr/guides/multi-spark-dgx-spark/"
@@ -34,6 +36,19 @@ related:
   - label: "opencode avec un modèle local sur un DGX Spark"
     href: "/fr/guides/opencode-local-model-dgx-spark/"
 ---
+
+## Comment vérifier que mon modèle répond ?
+
+1. Ouvrez l’adresse du cockpit affichée à la fin de l’installation et connectez-vous. Dans **Now**, attendez la fin de tout démarrage ou arrêt en cours.
+   - Si votre modèle de texte est actif, passez à l’étape 2.
+   - Si vous voyez **Nothing is serving**, choisissez **Load a lane** et sélectionnez un modèle de texte.
+   - Si un autre modèle est actif, vérifiez que personne ne l’utilise avant de choisir **Change lane**. Le changement arrête le modèle en cours.
+2. Une fois le modèle prêt, vérifiez la ligne **Model** dans **Connect a client**. Cliquez sur **Test this model**, puis sur **Send test**. Le Spark envoie une requête locale.
+3. **Test passed** confirme que le modèle attendu a renvoyé le texte demandé. Si vous voyez **Expected** et **Received**, le modèle a répondu avec un texte différent.
+
+Pour connecter une application, utilisez les boutons de copie des lignes **OpenAI API** et **Model**. La ligne **Key** indique où trouver la clé. Envoyez ensuite un message depuis l’application pour vérifier sa connexion au Spark.
+
+Le bouton existe depuis Alzeo v1.78.0. Après une mise à jour, rechargez la page du cockpit. Si vous utilisez des clés par client, le test local nécessite une clé nommée `cockpit`. Votre application utilise sa propre clé.
 
 ## Quelles sont l'URL de base et la clé ?
 

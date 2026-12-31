@@ -109,7 +109,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="stage">
     <div class="wrap hero">
       <div>
-        <p class="news"><a href="/models/mistral-5-nano/">New: Mistral 5 Nano in one click, Mistral's original weights at twice its preview engine's speed, up to a million tokens per request</a></p>
+        <p class="news"><a href="/models/mistral-5-nano/">Mistral 5 Nano on one GB10 · 60.68 tokens/s on one stream · See the test conditions</a></p>
         <h1>One command turns a DGX Spark into a private AI server</h1>
         <p class="lead">{SITE.sentence}</p>
         <p class="privacy">{SITE.privacy}</p>
@@ -118,7 +118,9 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
           Prefer to read it first? Clone the repo and run <code>./install.sh</code>: that is all the one-liner does.
         </p>
         <p class="read-first">
-          Alzeo was named {SITE.formerName} until 2026-11-01. A box installed before updates as it always did.
+          After installation, open the cockpit. Once your text model is ready, choose
+          <strong>Test this model</strong> in Now → Connect a client.
+          <a href="/guides/openai-compatible-api-dgx-spark/">Check the reply and connect an app</a>
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={SITE.repo}>Open the repo on GitHub</a>
@@ -306,6 +308,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
       <h2>Your own AI lab, in one box.</h2>
       <Command id="cmd-end" />
       <div class="hero-actions"><a class="btn btn-primary" href={SITE.repo}>Open the repo on GitHub</a></div>
+      <p class="read-first">Alzeo was called {SITE.formerName} until November 1, 2026. Existing installations update as before.</p>
     </div>
   </section>
 </Base>

@@ -6,7 +6,7 @@ title: "Faire tourner un LLM local sur DGX Spark : quatre façons mesurées"
 description: "Ollama, les playbooks NVIDIA, un moteur à régler ou un installeur en une commande : ce que chacun exige sur DGX Spark, et les vitesses mesurées."
 h1: "Comment faire tourner un LLM local sur un DGX Spark"
 published: "2026-10-26"
-updated: "2026-12-29"
+updated: "2026-12-31"
 rank: 1
 answer: "Quatre façons, de la plus rapide à mettre en route à la plus rapide à l'usage : Ollama, les playbooks de NVIDIA, un moteur que vous réglez vous-même, ou un installeur qui l'épingle et le règle pour vous. La vitesse dépend moins du moteur que de la quantification, du modèle brouillon et des réglages mémoire : sans décodage spéculatif, un 32B dense lit tous ses poids à chaque jeton (le tableau d'Ollama lui-même : 9,411 tok/s pour qwen3 32B), alors que ce projet mesure Qwen3.8 27B entre <strong>74,1 et 77,4 tok/s</strong> avec NVFP4 et un modèle brouillon DFlash2, horloge GPU plafonnée à 2 000 MHz."
 faq:
@@ -89,4 +89,4 @@ NVIDIA [a annoncé NVIDIA Sync Model Launcher](https://blogs.nvidia.com/blog/loc
 - **Pour essayer un modèle en cinq minutes :** Ollama.
 - **Pour apprendre un moteur pas à pas :** le playbook de NVIDIA consacré à ce moteur.
 - **Pour tirer le maximum d'un modèle et l'entretenir vous-même :** réglez le moteur, en partant du [guide des moteurs](/fr/guides/sglang-vs-vllm-vs-llama-cpp-on-dgx-spark/) et du [guide sur les gels au chargement](/fr/guides/dgx-spark-freezes-when-loading-a-model/).
-- **Pour servir des agents et des applications tous les jours sur des réglages mesurés :** cet installeur.
+- **Pour utiliser un modèle au quotidien avec vos applications**, installez Alzeo. [Testez votre modèle dans le cockpit et connectez votre première application](/fr/guides/openai-compatible-api-dgx-spark/).

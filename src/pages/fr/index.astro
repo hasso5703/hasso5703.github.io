@@ -121,7 +121,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
   <section class="stage">
     <div class="wrap hero">
       <div>
-        <p class="news"><a href="/fr/models/mistral-5-nano/">Nouveau&nbsp;: Mistral 5 Nano en un clic, les poids d'origine de Mistral deux fois plus vite que son moteur de préversion, jusqu'à un million de jetons par requête</a></p>
+        <p class="news"><a href="/fr/models/mistral-5-nano/">Mistral 5 Nano sur un seul GB10 · 60,68 jetons/s sur un flux · Voir les conditions du test</a></p>
         <h1>Une seule commande fait d'un DGX Spark un serveur d'IA privé</h1>
         <p class="lead">{text.sentence}</p>
         <p class="privacy">{text.privacy}</p>
@@ -131,8 +131,9 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
           que fait la commande en une ligne.
         </p>
         <p class="read-first">
-          Alzeo s'appelait {SITE.formerName} jusqu'au 2026-11-01. Une machine installée avant se met à jour comme elle
-          l'a toujours fait.
+          Après l'installation, ouvrez le cockpit. Une fois votre modèle de texte prêt, choisissez
+          <strong lang="en">Test this model</strong> dans <span lang="en">Now → Connect a client</span>.
+          <a href="/fr/guides/openai-compatible-api-dgx-spark/">Vérifier la réponse et connecter une application</a>
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={SITE.repo}>Ouvrir le dépôt sur GitHub</a>
@@ -321,6 +322,7 @@ const clients = ['Claude Code', 'opencode', 'Hermes Agent', 'Open WebUI', 'Curso
       <h2>Votre propre labo d'IA, dans une seule machine.</h2>
       <Command lang={lang} id="cmd-end" />
       <div class="hero-actions"><a class="btn btn-primary" href={SITE.repo}>Ouvrir le dépôt sur GitHub</a></div>
+      <p class="read-first">Jusqu'au 1er novembre 2026, Alzeo s'appelait {SITE.formerName}. Les installations existantes se mettent à jour comme avant.</p>
     </div>
   </section>
 </Base>
